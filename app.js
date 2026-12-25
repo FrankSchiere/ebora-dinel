@@ -250,6 +250,7 @@
       dia.nr = (dia.nr + 1) % ms.length;
       const m = ms[dia.nr], i = el("img"), oud = b.querySelectorAll("img");
       i.alt = ""; i.onload = () => { i.classList.add("actief"); oud.forEach((x) => { x.classList.remove("actief"); setTimeout(() => x.remove(), 700); }); n.textContent = "Dinel " + m.id; s2.textContent = lab(m.naam); };
+      i.onerror = () => i.remove();        // foto niet op te halen: de vorige blijft gewoon staan
       i.src = m.foto; b.prepend(i);
       b.setAttribute("aria-label", t("bekijk", { s: "Dinel " + m.id }));
       b.onclick = () => directNaar(m);
@@ -409,8 +410,10 @@
     b.append(k1, f);
     return b;
   }
+  const wakker = async () => { if (S.wakker && !(await S.wakker())) throw new Error("de Dinel-configurator start niet; open hem opnieuw via het dashboardoverzicht"); };
   async function vraagServer(pad, body) {
-    const r = await fetch(pad, body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : { cache: "no-store" }), d = await r.json();
+    if (pad === "api/offerte") await wakker();      // eerst zeker weten dat hij draait: een offerte sturen we maar een keer
+    const r = await fetch(pad, body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : { cache: "no-store" }).catch((e) => { throw pad === "api/offerte" ? Object.assign(new Error("de verbinding viel weg. Kijk eerst in Logic4 of de offerte toch is gemaakt"), { onzeker: true }) : e; }), d = await r.json();
     if (!d.ok) throw Object.assign(new Error(d.fout || "niet gelukt"), { onzeker: d.onzeker });
     return d;
   }
@@ -844,6 +847,7 @@
     const alleenToe = async () => { if (toeKlaar) return; toeKlaar = extra.length ? (await vraagServer("api/artikel-aanmaken", Object.assign(basis(), { alleen_toebehoren: true }))).toebehoren : []; if (toeKlaar.length) regel("Toebehoren:\n" + toeTekst(toeKlaar)); };
     const maak = async (bevestig) => {
       if (artikel) { await alleenToe(); return afronden(); }
+      await wakker();
       const r = await fetch("api/artikel-aanmaken", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(Object.assign(basis(), { bevestig })) }), d = await r.json();
       if (d.bestaat) {
         regel("Deze uitvoering staat al in Logic4. Gebruik liever het bestaande artikel.");

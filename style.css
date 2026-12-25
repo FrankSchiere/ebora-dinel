@@ -394,3 +394,43 @@ textarea.form-invoer { min-height: 140px; resize: vertical; }
 .oordeel-1 { color: #92400e; font-weight: 700; }
 .oordeel-0 { color: #b4233c; font-weight: 700; }
 .let-op { background: #fef3c7; color: #78350f; border-radius: 10px; padding: 10px 14px; font-size: .88rem; margin-bottom: 14px; }
+
+/* situatie en advies */
+.vraag h4 { margin: 0 0 8px; font-size: 1rem; }
+.vraag .prijs-noot, .vraag .let-op { margin: 8px 0 0; }
+.opties > .link-knop { align-self: flex-start; }
+.opties > .knop-verder { align-self: flex-start; }
+.knop-verder:disabled { opacity: .45; cursor: not-allowed; }
+.advieskaart { border: 2px solid var(--primair); border-radius: 18px; padding: 20px 22px; background: var(--vlak); }
+.advies-kop { display: flex; gap: 18px; align-items: center; }
+.advies-kop .media { flex: none; width: 120px; height: 120px; display: flex; align-items: center; justify-content: center; }
+.advies-kop .media img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.advies-kop h3 { margin: 6px 0 4px; font-size: 1.35rem; }
+.advies-kop p { margin: 0 0 4px; }
+.advies-label { display: inline-block; background: #047857; color: #fff; font-size: .78rem; font-weight: 700; border-radius: 999px; padding: 3px 11px; }
+.advies-kolommen { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; margin: 16px 0 18px; }
+.advies-kolommen h4 { margin: 0 0 4px; font-size: .92rem; }
+.oordeel-advies { color: var(--primair); font-weight: 700; }
+@media (max-width: 760px) { .advies-kop { align-items: flex-start; } .advies-kop .media { width: 72px; height: 72px; } .advieskaart { padding: 16px; } }
+
+/* foto's: op een wit kaartje binnen het blauwe vlak */
+.held:empty { display: none; }
+.held { left: calc(var(--zij-breedte) + var(--beeld-breedte) / 2); width: min(420px, calc(var(--beeld-breedte) - 48px)); height: auto; aspect-ratio: 1; background: #fff; border-radius: 22px; box-shadow: 0 18px 44px rgba(0, 0, 0, .28); }
+.held img { inset: 8%; width: 84%; height: 84%; filter: none; }
+.held img.actief { animation: none; }
+.media { background: #fff; overflow: hidden; }
+.media img { padding: 6px; }
+.kaart .media { align-self: flex-start; }
+@media (max-width: 760px) { .held { left: 50%; width: 150px; } }
+
+/* toebehoren met een klein fotootje */
+.kaart.meer { padding-top: 12px; padding-bottom: 12px; }
+.kaart.meer .media { width: 58px; min-width: 58px; height: 58px; border-radius: 12px; align-self: center; order: 1; }
+.kaart.meer .vinkje { order: 0; }
+.kaart.meer .details { order: 2; }
+.kaart.meer .meerprijs { order: 3; }
+.toe-lijst .samenvatting-item { display: flex; flex-direction: row; align-items: center; gap: 10px; }
+.toe-foto { flex: none; width: 42px; height: 42px; background: #fff; border: 1px solid var(--rand); border-radius: 9px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.toe-foto img { width: 100%; height: 100%; object-fit: contain; padding: 3px; }
+.toe-naam { flex: 1; font-size: .92rem; line-height: 1.35; }
+.toe-prijs { white-space: nowrap; font-weight: 700; font-size: .9rem; }

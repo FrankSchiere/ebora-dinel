@@ -94,7 +94,7 @@
   // ── model en rekenen (gelijk aan dinel_model.py) ──────────────────────────────────────────────
   // ── medium: geschiktheid volgens de Dinel-toepassingentabel (2 goed, 1 onder voorwaarden, 0 niet) ──
   const med = () => (medium ? data.media.find((m) => m.id === medium) : null);
-  const medNaam = () => { const n = lab(med().naam); return taal === "de" || /^[A-Z]{2}/.test(n) ? n : n[0].toLowerCase() + n.slice(1); };
+  const medNaam = () => { const n = lab(med().naam); return taal === "de" || /^[A-Z][a-z]*[A-Z]/.test(n) ? n : n[0].toLowerCase() + n.slice(1); };
   const oordeel = (m, el) => { const r = (data.geschikt[med().rij] || {})[m.id]; if (!r) return el == null ? 0 : null; if (el == null) return Math.max(...Object.values(r)); return r[el] != null ? r[el] : r["*"] != null ? r["*"] : null; };
   const past = (als, x) => Object.keys(als).every((s) => als[s].includes(x[s]));
   const segm = (m, key) => m.segmenten.find((s) => s.key === key);
@@ -281,6 +281,7 @@
       const l = data.media.filter((m) => TALEN.some(([c]) => kaal(m.naam[c]).includes(q)));
       l.slice(0, 12).forEach((m) => uit.append(mediumKaart(m)));
       if (!l.length) uit.append(el("p", "prijs-noot", t("zoekLeeg")));
+      if (S.intern && q.length > 2) uit.append(zoekAi(zoekterm.trim()));
     };
     i.oninput = zoeken;
     rij.append(i);
@@ -288,6 +289,41 @@
     const alle = el("button", "link-knop", t("alleSeries")); alle.type = "button"; alle.onclick = () => { branche = ""; medium = ""; nieuwBegin(); volgendeStart(); };
     doos.append(rij, uit, tegels, alle);
     zoeken();
+  }
+  // ── intern: onbekend medium laten opzoeken door Claude (dinel_medium_ai.py) ───────────────────
+  function zoekAi(naam) {
+    const b = el("div", "ai-vak"), k1 = el("button", "knop-verder", "Zoek \"" + naam + "\" op met Claude"), f = el("p", "prijs-noot", "Staat het medium er niet goed bij? Claude zoekt de eigenschappen op. Dat duurt ongeveer een halve minuut en hoeft maar een keer per medium.");
+    k1.type = "button"; f.setAttribute("role", "status");
+    k1.onclick = async () => {
+      k1.disabled = true; k1.textContent = "Claude zoekt…"; f.textContent = "Even geduld, dit duurt meestal 20 tot 60 seconden.";
+      try {
+        const d = await vraagServer("api/medium", { naam });
+        if (!data.media.some((m) => m.id === d.medium.id)) data.media.push(d.medium);
+        branche = d.medium.branches[0]; medium = null; stap = "medium"; kiesMedium(d.medium.id);
+      } catch (e) { f.textContent = e.message; k1.disabled = false; k1.textContent = "Opnieuw zoeken"; }
+    };
+    b.append(k1, f);
+    return b;
+  }
+  async function vraagServer(pad, body) {
+    const r = await fetch(pad, body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : { cache: "no-store" }), d = await r.json();
+    if (!d.ok) throw Object.assign(new Error(d.fout || "niet gelukt"), { onzeker: d.onzeker });
+    return d;
+  }
+  function aiBlok(m) {                 // wat Claude vond, met bronnen: de medewerker kan het nakijken
+    const a = m.ai, b = el("div", "ai-vak");
+    b.append(el("h4", null, "Opgezocht door Claude op " + a.op + " (zekerheid: " + a.zekerheid + ")"), el("p", null, a.uitleg), el("p", null, "Beoordeeld volgens de Dinel-tabel als: " + a.als.join(", ").toLowerCase() + "." + (a.temperatuur ? " Temperatuur: " + a.temperatuur + "." : "")));
+    if (a.let_op.length) b.append(...regels("min", "!", a.let_op));
+    const p = el("p", "prijs-noot", a.bronnen.length ? "Bronnen: " : "Geen bronnen gevonden: controleer dit zelf.");
+    a.bronnen.forEach((x, n) => { const l = el("a", null, x.titel); l.href = x.url; l.target = "_blank"; l.rel = "noopener noreferrer"; p.append(n ? ", " : "", l); });
+    const o = el("button", "link-knop", "Klopt dit niet? Opnieuw opzoeken"); o.type = "button";
+    o.onclick = async () => {
+      o.disabled = true; o.textContent = "Claude zoekt opnieuw…";
+      try { const d = await vraagServer("api/medium", { naam: m.naam.nl, opnieuw: true }); data.media = data.media.filter((x) => x.id !== m.id && x.id !== d.medium.id).concat(d.medium); branche = d.medium.branches[0]; medium = null; stap = "medium"; kiesMedium(d.medium.id); }
+      catch (e) { o.disabled = false; o.textContent = "Niet gelukt: " + e.message + " Nogmaals proberen"; }
+    };
+    b.append(p, o);
+    return b;
   }
   function tekenMedia(doos) {
     doos.classList.add("raster-2");
@@ -360,6 +396,7 @@
     const mm = med(), ds = doelen();
     if (ds.length === 1) sit.doel = ds[0].id;
     uitleg((mm ? lab(mm.naam) + ": " + mm.kenmerken.map(lab).join(", ") + ". " : "") + t("situatieUitleg"));
+    if (S.intern && mm && mm.ai) doos.append(aiBlok(mm));
     const vraag = (tekst, opties, nu, zet) => {
       const v = el("div", "vraag"), r = el("div", "bereik-suggesties");
       v.setAttribute("role", "group"); v.setAttribute("aria-label", tekst);
@@ -580,31 +617,112 @@
   }
 
   // ── interne versie (dinel_dashboard.py): artikel direct in Logic4 aanmaken ─────────────────────
-  function internKaart() {
-    const kk = el("div", "aanvraag-kaart"), knop = el("button", "knop-aanvraag", "Artikel aanmaken in Logic4"), los = el("button", "link-knop", "Alleen de toebehoren verwerken"), uit = el("div", "uitkomst-intern"), extra = gekozenToe();
-    let bevestig = false;
-    knop.type = los.type = "button"; los.hidden = true; uit.setAttribute("role", "status");
-    const toeTekst = (l) => (l || []).map((x) => "• " + x.naam + ": " + (x.fout ? "niet gelukt, " + x.fout : x.bestaat ? "bestaat al, artikel " + x.artikelcode + (x.status ? " (" + x.status + ")" : "") : "aangemaakt, artikel " + x.artikelcode) + ((x.todos || []).length ? "\n   nog doen: " + x.todos.join("; ") : "")).join("\n");
-    const stuur = async (alleenToe) => {
-      knop.disabled = los.disabled = true; knop.textContent = "Bezig…"; uit.textContent = "";
-      try {
-        const r = await fetch("api/artikel-aanmaken", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ model: model.id, keuzes: k, bevestig, toebehoren: extra.map((a) => a.code), alleen_toebehoren: alleenToe }) });
-        const d = await r.json();
-        if (d.bestaat) {
-          uit.textContent = "Deze uitvoering staat al in Logic4:\n" + d.bestaat.map((x) => "• " + x.code + " (" + x.naam + ")").join("\n") + "\nGebruik liever dat artikel. Klik nogmaals om toch een nieuw artikel te maken.";
-          bevestig = true; knop.disabled = los.disabled = false; los.hidden = !extra.length; knop.textContent = "Toch nieuw aanmaken";
-          return;
-        }
-        if (!d.ok) throw new Error(d.fout || r.statusText);
-        const r2 = [];
-        if (d.artikelcode) r2.push("Aangemaakt: artikel " + d.artikelcode + " (ProductId " + d.product_id + ")." + (d.todos.length ? "\nNog doen:\n• " + d.todos.join("\n• ") : ""));
-        if ((d.toebehoren || []).length) r2.push("Toebehoren:\n" + toeTekst(d.toebehoren));
-        uit.textContent = r2.join("\n\n");
-        knop.textContent = "Klaar ✓"; los.hidden = true;
-      } catch (e) { uit.textContent = "Niet gelukt: " + e.message; knop.disabled = los.disabled = false; knop.textContent = "Artikel aanmaken in Logic4"; }
+  const off = { aan: false, klant: null, contacten: [], contact: "", aantal: "1", toe: {}, referentie: "", opmerking: "", levertijd: "7", keuzes: null };
+  function rijInvoer(label, i) { const g = el("div", "form-groep"), l = el("label", null, label); i.classList.add("form-invoer"); i.id = l.htmlFor = "i-" + label.toLowerCase().replace(/[^a-z]+/g, "-"); g.append(l, i); return g; }
+  function invoer(waarde, zet, soort) { const i = el(soort === "vak" ? "textarea" : "input"); if (soort !== "vak") i.type = "text"; if (soort === "getal") i.inputMode = "decimal"; i.value = waarde; i.oninput = () => zet(i.value); return i; }
+  function keuze(opties, waarde, zet) { const s2 = el("select"); opties.forEach(([w, n]) => { const o = el("option", null, n); o.value = String(w); s2.append(o); }); s2.value = String(waarde); s2.onchange = () => zet(s2.value); return s2; }
+  function offerteVak(extra, bij) {     // klant, contactpersoon en aantallen; bij() = knoptekst bijwerken
+    const vak = el("div", "offerte-vak"), lab1 = el("label", "vinkregel"), v = el("input"), bin = el("div");
+    v.type = "checkbox"; v.checked = off.aan;
+    lab1.append(v, " Ook meteen een offerte maken in Logic4"); vak.append(lab1, bin);
+    const teken2 = () => {
+      bin.textContent = ""; bij();
+      if (!off.aan) return;
+      if (!off.klant) {
+        const z = el("form", "hulp-invoer"), i = invoer("", () => {}), b = el("button", "knop-verder", "Zoek"), uit = el("div", "klant-lijst");
+        i.classList.add("form-invoer"); i.placeholder = "Klantnaam, debiteurnummer of e-mail"; i.setAttribute("aria-label", i.placeholder); b.type = "submit"; uit.setAttribute("role", "status");
+        z.onsubmit = async (ev) => {
+          ev.preventDefault(); b.disabled = true; uit.textContent = "Zoeken…";
+          try {
+            const d = await vraagServer("api/klanten", { zoek: i.value }); uit.textContent = d.klanten.length ? "" : "Geen klant gevonden. Maak de debiteur eerst aan in Debiteur & Artikel.";
+            d.klanten.forEach((x) => { const kb = el("button", "klant-knop", x.naam + (x.plaats ? ", " + x.plaats : "") + " (" + x.id + ")" + (x.status_naam ? " · " + x.status_naam : "")); kb.type = "button"; kb.onclick = () => { off.klant = x; off.contact = ""; off.contacten = null; teken2(); }; uit.append(kb); });
+          } catch (e) { uit.textContent = e.message; }
+          b.disabled = false;
+        };
+        z.append(i, b); bin.append(z, uit);
+        return;
+      }
+      const kr = el("p", "klant-gekozen", off.klant.naam + (off.klant.plaats ? ", " + off.klant.plaats : "") + " (" + off.klant.id + ") "), w = el("button", "link-knop", "Andere klant");
+      w.type = "button"; w.onclick = () => { off.klant = null; teken2(); }; kr.append(w); bin.append(kr);
+      if (!off.keuzes) { bin.append(el("p", "prijs-noot", "Gegevens laden…")); vraagServer("api/offerte-keuzes").then((d) => { off.keuzes = d; teken2(); }).catch((e) => { bin.lastChild.textContent = e.message; }); return; }
+      if (!off.contacten) { bin.append(el("p", "prijs-noot", "Contactpersonen laden…")); const id = off.klant.id; vraagServer("api/contacten", { debtor_id: id }).then((d) => { if (off.klant && off.klant.id === id) { off.contacten = d.contacten; teken2(); } }).catch((e) => { bin.lastChild.textContent = e.message; }); return; }
+      let ik = ""; try { ik = localStorage.getItem("dinel-medewerker") || ""; } catch (e) { /* geen opslag */ }
+      if (!off.medewerker) off.medewerker = ik;
+      bin.append(rijInvoer("Contactpersoon", keuze([["", off.contacten.length ? "Kies een contactpersoon" : "Geen contactpersonen bij deze klant"]].concat(off.contacten.map((x) => [x.id, x.naam + (x.email ? " (" + x.email + ")" : "")]), off.contacten.length ? [["geen", "Zonder contactpersoon"]] : []), off.contact, (x) => { off.contact = x; })));
+      bin.append(rijInvoer("Aantal", invoer(off.aantal, (x) => { off.aantal = x; }, "getal")));
+      extra.forEach((a) => { if (off.toe[a.code] == null) off.toe[a.code] = "1"; bin.append(rijInvoer("Aantal " + lab(a.label), invoer(off.toe[a.code], (x) => { off.toe[a.code] = x; }, "getal"))); });
+      bin.append(rijInvoer("Levertijd", keuze([["", "Nog niet invullen"]].concat(off.keuzes.levertijden), off.levertijd, (x) => { off.levertijd = x; })));
+      bin.append(rijInvoer("Referentie van de klant", invoer(off.referentie, (x) => { off.referentie = x; })));
+      bin.append(rijInvoer("Medewerker", keuze([["", "Kies je naam"]].concat(off.keuzes.medewerkers), off.medewerker, (x) => { off.medewerker = x; try { localStorage.setItem("dinel-medewerker", x); } catch (e) { /* geen opslag */ } })));
+      bin.append(rijInvoer("Opmerking voor de klant (komt op de offerte)", invoer(off.opmerking, (x) => { off.opmerking = x; }, "vak")));
     };
-    knop.onclick = () => stuur(false); los.onclick = () => stuur(true);
-    kk.append(el("h3", null, "Artikel aanmaken in Logic4"), el("p", null, "Maakt deze uitvoering aan met het eerste vrije artikelnummer: prijs " + data.prijsjaar + ", leverancier Dinel, foto, teksten NL/EN/DE en kenmerken. " + (extra.length ? "De " + extra.length + " gekozen toebehoren worden aparte artikelen; wat al in Logic4 staat, wordt niet opnieuw aangemaakt." : "Gekozen toebehoren worden aparte artikelen als ze nog niet bestaan.")), knop, los, uit);
+    v.onchange = () => { off.aan = v.checked; teken2(); };
+    teken2();
+    return vak;
+  }
+  function offerteFout(extra) {
+    const goed = (x) => { const n = parseFloat(String(x).replace(",", ".")); return n > 0 && n <= 10000; };
+    if (!off.klant) return "Kies eerst de klant voor de offerte.";
+    if (!off.contacten || !off.keuzes) return "Wacht tot de gegevens van de klant geladen zijn.";
+    if (!off.contact && off.contacten.length) return "Kies een contactpersoon, of kies \"Zonder contactpersoon\".";
+    if (!goed(off.aantal) || !extra.every((a) => goed(off.toe[a.code]))) return "Vul bij elk artikel een aantal in.";
+    if (!off.medewerker) return "Kies je naam bij Medewerker.";
+    return "";
+  }
+  function internKaart() {
+    const kk = el("div", "aanvraag-kaart"), knop = el("button", "knop-aanvraag"), keuzes = el("div", "intern-keuzes"), uit = el("div", "uitkomst-intern"), extra = gekozenToe();
+    let artikel = null, toeKlaar = null, klaar = false;      // wat al gedaan is: opnieuw proberen maakt nooit iets dubbel
+    knop.type = "button"; uit.setAttribute("role", "status");
+    const tekstKnop = () => { if (!klaar) knop.textContent = artikel && off.aan ? "Offerte aanmaken" : off.aan ? "Artikel en offerte aanmaken" : "Artikel aanmaken in Logic4"; };
+    const regel = (x, cls) => uit.append(el("p", cls || "", x));
+    const toeTekst = (l) => l.map((x) => "• " + x.naam + ": " + (x.fout ? "niet gelukt, " + x.fout : x.bestaat ? "bestaat al, artikel " + x.artikelcode + (x.status ? " (" + x.status + ")" : "") : "aangemaakt, artikel " + x.artikelcode) + ((x.todos || []).length ? "\n   nog doen: " + x.todos.join("; ") : "")).join("\n");
+    const basis = () => ({ model: model.id, keuzes: k, toebehoren: extra.map((a) => a.code) });
+    const slot = (aan) => { knop.disabled = aan; keuzes.querySelectorAll("button").forEach((b) => { b.disabled = aan; }); vak.querySelectorAll("input,select,textarea,button").forEach((b) => { b.disabled = aan; }); };
+    const afronden = async () => {      // artikel is er; nu zo nodig de offerte
+      keuzes.textContent = "";
+      const mis = (toeKlaar || []).filter((x) => x.fout);
+      if (mis.length) { toeKlaar = null; throw new Error("niet alle toebehoren zijn gelukt" + (off.aan ? "; de offerte is nog niet gemaakt" : "") + ". Klik nogmaals om alleen de toebehoren opnieuw te proberen."); }
+      if (off.aan) {
+        const f = offerteFout(extra); if (f) throw new Error(f);
+        knop.textContent = "Offerte maken…";
+        const cp = off.contacten.find((x) => String(x.id) === off.contact);
+        const d = await vraagServer("api/offerte", { debtor_id: off.klant.id, user_id: off.medewerker, levertijd_id: off.levertijd, referentie: off.referentie, klant_opmerking: off.opmerking,
+          contact_id: cp ? cp.id : null, contact_naam: cp && cp.naam, contact_telefoon: cp && cp.telefoon, contact_email: cp && cp.email,
+          regels: [{ product_id: artikel.product_id, aantal: off.aantal }].concat(extra.map((a, n) => ({ product_id: toeKlaar[n].product_id, aantal: off.toe[a.code] }))) });
+        regel("Offerte " + (d.offerte_id || d.id || "") + " aangemaakt voor " + off.klant.naam + (d.totaal != null ? ", totaal " + euro(Number(d.totaal)) + " excl. btw" : "") + ".", "gelukt");
+        if ((d.waarschuwingen || []).length) regel("Nog nakijken:\n• " + d.waarschuwingen.join("\n• "));
+      }
+      klaar = true; knop.textContent = "Klaar ✓"; slot(true);
+    };
+    const doe = async (werk) => {
+      if (off.aan) { const f = offerteFout(extra); if (f) { uit.textContent = f; return; } }
+      slot(true); knop.textContent = "Bezig…"; uit.textContent = "";
+      try { await werk(); } catch (e) {
+        regel("Niet gelukt: " + e.message, "mislukt"); slot(false); tekstKnop();
+        if (e.onzeker) { klaar = true; knop.disabled = true; knop.textContent = "Kijk eerst in Logic4"; }
+      }
+    };
+    const alleenToe = async () => { if (toeKlaar) return; toeKlaar = extra.length ? (await vraagServer("api/artikel-aanmaken", Object.assign(basis(), { alleen_toebehoren: true }))).toebehoren : []; if (toeKlaar.length) regel("Toebehoren:\n" + toeTekst(toeKlaar)); };
+    const maak = async (bevestig) => {
+      if (artikel) { await alleenToe(); return afronden(); }
+      const r = await fetch("api/artikel-aanmaken", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(Object.assign(basis(), { bevestig })) }), d = await r.json();
+      if (d.bestaat) {
+        regel("Deze uitvoering staat al in Logic4. Gebruik liever het bestaande artikel.");
+        keuzes.textContent = "";
+        d.bestaat.forEach((x) => { const b = el("button", "klant-knop", "Gebruik artikel " + x.code + " (" + x.naam + ")"); b.type = "button"; b.onclick = () => doe(async () => { artikel = { product_id: x.id, artikelcode: x.code }; regel("Bestaand artikel " + x.code + " gebruikt."); await alleenToe(); await afronden(); }); keuzes.append(b); });
+        const n = el("button", "link-knop", "Toch een nieuw artikel aanmaken"); n.type = "button"; n.onclick = () => doe(() => maak(true)); keuzes.append(n);
+        slot(false); knop.disabled = true; tekstKnop();
+        return;
+      }
+      if (!d.ok) throw new Error(d.fout || r.statusText);
+      artikel = d; toeKlaar = d.toebehoren || [];
+      regel("Aangemaakt: artikel " + d.artikelcode + " (ProductId " + d.product_id + ")." + (d.todos.length ? "\nNog doen:\n• " + d.todos.join("\n• ") : ""), "gelukt");
+      if (toeKlaar.length) regel("Toebehoren:\n" + toeTekst(toeKlaar));
+      await afronden();
+    };
+    knop.onclick = () => doe(() => maak(false));
+    const vak = offerteVak(extra, tekstKnop);
+    kk.append(el("h3", null, "Artikel aanmaken in Logic4"), el("p", null, "Maakt deze uitvoering aan met het eerste vrije artikelnummer: prijs " + data.prijsjaar + ", leverancier Dinel, foto, teksten NL/EN/DE en kenmerken. " + (extra.length ? "Elk gekozen toebehoren wordt een apart artikel; wat al in Logic4 staat, wordt niet opnieuw aangemaakt." : "Gekozen toebehoren worden aparte artikelen als ze nog niet bestaan.")), vak, knop, keuzes, uit);
     return kk;
   }
 

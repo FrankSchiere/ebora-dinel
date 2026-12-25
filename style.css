@@ -434,3 +434,21 @@ textarea.form-invoer { min-height: 140px; resize: vertical; }
 .toe-foto img { width: 100%; height: 100%; object-fit: contain; padding: 3px; }
 .toe-naam { flex: 1; font-size: .92rem; line-height: 1.35; }
 .toe-prijs { white-space: nowrap; font-weight: 700; font-size: .9rem; }
+
+/* intern: medium opzoeken en offerte */
+.ai-vak { grid-column: 1 / -1; border: 1px solid #bfdbfe; background: #eff6ff; border-radius: 14px; padding: 14px 16px; }
+.ai-vak h4 { margin: 0 0 6px; font-size: 1rem; }
+.ai-vak p { margin: 6px 0; font-size: .92rem; line-height: 1.45; }
+.offerte-vak { margin: 0 0 18px; padding: 14px 16px; border: 1px solid var(--rand); border-radius: 14px; background: var(--vlak-2); }
+.offerte-vak .form-groep { margin: 12px 0 0; }
+.offerte-vak .form-groep label { margin-bottom: 5px; }
+.vinkregel { display: flex; gap: 9px; align-items: center; font-weight: 700; cursor: pointer; }
+.vinkregel input { width: 18px; height: 18px; accent-color: var(--primair); }
+.offerte-vak .hulp-invoer { margin-top: 12px; }
+.klant-lijst, .intern-keuzes { display: grid; gap: 7px; margin-top: 10px; font-size: .92rem; }
+.klant-knop { text-align: left; background: #fff; border: 1px solid var(--rand); border-radius: 10px; padding: 10px 12px; cursor: pointer; color: var(--tekst); font-size: .92rem; }
+.klant-knop:hover, .klant-knop:focus-visible { border-color: var(--primair); }
+.klant-gekozen { font-weight: 700; margin: 12px 0 0; }
+.uitkomst-intern p { white-space: pre-line; margin: 10px 0 0; overflow-wrap: anywhere; }
+.uitkomst-intern .gelukt { color: #047857; font-weight: 700; }
+.uitkomst-intern .mislukt { color: #b4233c; font-weight: 700; }

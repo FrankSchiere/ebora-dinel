@@ -1,0 +1,469 @@
+/* Dinel-configurator van Ebora (Frank 25-12-2026: "voor Dinel een configurator bouwen op basis van de prijslijst").
+ * Data: data/configurator.json (scripts/dinel_configurator_publiceer.py). Deze app kent geen series of bedragen: alle keuzes,
+ * regels en prijzen komen uit het model (dinel_model.py). bereken()/fouten()/code() rekenen gelijk aan de Python-versie;
+ * scripts/dinel_configurator_test.py vergelijkt beide. Alle bedragen in de data zijn Ebora-verkoopprijzen.
+ */
+(function () {
+  "use strict";
+  const S = window.DINEL || {};
+  const TALEN = [["nl", "Nederlands"], ["en", "English"], ["de", "Deutsch"]];
+  const T = {
+    nl: {
+      opnieuw: "Opnieuw beginnen", mailOns: "Vragen? Mail ons", distributeur: "Distributeur van", titel: "Dinel-configurator",
+      sub: "Stel uw niveaumeter, niveauschakelaar of sensor samen, met bestelcode en prijs", vorige: "← Vorige stap", voet: "Productgegevens: Dinel, prijslijst {j}",
+      offlineTitel: "Tijdelijk niet beschikbaar", offline: "De configurator kon niet laden. Mail ons gerust: ", bestelcode: "Bestelcode", prijs: "Prijs", verder: "Verder",
+      kiesSerie: "Welke meting heeft u nodig?", alles: "Alles", doel: "Doel", medium: "Medium", exzone: "Alleen ATEX", geenSerie: "Geen serie past bij deze keuzes. Zet een filter uit of mail ons.",
+      vanaf: "vanaf", geenMeerprijs: "geen meerprijs", nietMogelijk: "Niet mogelijk met uw eerdere keuze", opAanvraag: "prijs op aanvraag", exBtw: "excl. btw",
+      lengteUitleg: "Vul de lengte in, van {a} tot {b} mm.", lengteVast: "Kies een lengte.", bereikUitleg: "Vul het meetbereik in, van {a} tot {b} meter.",
+      bereikStap: "Kies een standaardbereik, of vul een ander bereik in (van {a} tot {b} meter, meerprijs {p}).", bereikFabriek: "Zonder instelmogelijkheid ligt het bereik af fabriek vast. Vul de maximale afstand in, van {a} tot {b} meter.",
+      kabelUitleg: "{n} m kabel is inbegrepen.", kabelMeter: "De kabel wordt per meter berekend ({p} per meter).", kabelExtra: "Extra kabel: {p} per meter.", buiten: "Vul een waarde in tussen {a} en {b}.",
+      toebehoren: "Toebehoren", toebehorenUitleg: "Passend bij uw keuze. U kunt er meerdere aanvinken.", geenToebehoren: "Geen toebehoren", configuratie: "Uw configuratie", serie: "Serie",
+      prijsNoot: "Ebora-prijs {j}, excl. btw en verzending. Levertijd {l}.", aanvraagNoot: "Voor deze uitvoering ontvangt u een offerte op maat.", kopieer: "Kopieer bestelcode", gekopieerd: "Gekopieerd",
+      direct: "Deze uitvoering staat in onze webshop", directKnop: "Direct bestellen", datablad: "Productinformatie", kenmerken: "Kenmerken", totaal: "Totaal",
+      aanvraagTitel: "Offerte aanvragen", aanvraagIntro: "Vul uw gegevens in; u ontvangt zo snel mogelijk een offerte van Ebora.", aanhef: "Aanhef", aanhefOpties: ["Dhr.", "Mevr.", "-"], voornaam: "Voornaam", achternaam: "Achternaam",
+      bedrijf: "Bedrijf", land: "Land", landPh: "bijv. Nederland", email: "E-mail", emailPh: "naam@bedrijf.nl", telefoon: "Telefoon", optioneel: "optioneel", aantal: "Aantal", bericht: "Bericht", berichtPh: "Toepassing, medium, temperatuur, druk …",
+      akkoord: ["Ik ga akkoord met de verwerking van mijn gegevens volgens de ", "privacyverklaring", " van Ebora."], knop: "Offerte aanvragen", bezig: "Bezig met versturen…", bedankt: "Bedankt!",
+      bedanktTekst: "Uw aanvraag is verstuurd (referentie {r}). U ontvangt zo snel mogelijk een offerte van ons.", mislukt: "Versturen is niet gelukt",
+    },
+    en: {
+      opnieuw: "Start again", mailOns: "Questions? Mail us", distributeur: "Distributor of", titel: "Dinel configurator",
+      sub: "Configure your level meter, level switch or sensor, with order code and price", vorige: "← Previous step", voet: "Product data: Dinel, price list {j}",
+      offlineTitel: "Temporarily unavailable", offline: "The configurator could not load. Please mail us: ", bestelcode: "Order code", prijs: "Price", verder: "Continue",
+      kiesSerie: "What do you need to measure?", alles: "All", doel: "Purpose", medium: "Medium", exzone: "ATEX only", geenSerie: "No series matches these choices. Switch off a filter or mail us.",
+      vanaf: "from", geenMeerprijs: "no surcharge", nietMogelijk: "Not possible with your earlier choice", opAanvraag: "price on request", exBtw: "excl. VAT",
+      lengteUitleg: "Enter the length, from {a} to {b} mm.", lengteVast: "Choose a length.", bereikUitleg: "Enter the measuring range, from {a} to {b} metres.",
+      bereikStap: "Choose a standard range, or enter another range (from {a} to {b} metres, surcharge {p}).", bereikFabriek: "Without set-up controls the range is fixed at the factory. Enter the maximum distance, from {a} to {b} metres.",
+      kabelUitleg: "{n} m cable is included.", kabelMeter: "The cable is charged per metre ({p} per metre).", kabelExtra: "Extra cable: {p} per metre.", buiten: "Enter a value between {a} and {b}.",
+      toebehoren: "Accessories", toebehorenUitleg: "Matching your choice. You can tick several.", geenToebehoren: "No accessories", configuratie: "Your configuration", serie: "Series",
+      prijsNoot: "Ebora price {j}, excl. VAT and shipping. Delivery time {l}.", aanvraagNoot: "You will receive a tailored quotation for this version.", kopieer: "Copy order code", gekopieerd: "Copied",
+      direct: "This version is available in our web shop", directKnop: "Order directly", datablad: "Product information", kenmerken: "Specifications", totaal: "Total",
+      aanvraagTitel: "Request a quotation", aanvraagIntro: "Enter your details; you will receive a quotation from Ebora as soon as possible.", aanhef: "Salutation", aanhefOpties: ["Mr", "Ms", "-"], voornaam: "First name", achternaam: "Last name",
+      bedrijf: "Company", land: "Country", landPh: "e.g. Germany", email: "E-mail", emailPh: "name@company.com", telefoon: "Phone", optioneel: "optional", aantal: "Quantity", bericht: "Message", berichtPh: "Application, medium, temperature, pressure …",
+      akkoord: ["I agree to the processing of my data according to Ebora's ", "privacy statement", "."], knop: "Request quotation", bezig: "Sending…", bedankt: "Thank you!",
+      bedanktTekst: "Your request has been sent (reference {r}). You will receive a quotation from us as soon as possible.", mislukt: "Sending failed",
+    },
+    de: {
+      opnieuw: "Neu beginnen", mailOns: "Fragen? Mailen Sie uns", distributeur: "Distributor von", titel: "Dinel-Konfigurator",
+      sub: "Konfigurieren Sie Ihr Füllstandmessgerät, Ihren Füllstandschalter oder Sensor, mit Bestellcode und Preis", vorige: "← Vorheriger Schritt", voet: "Produktdaten: Dinel, Preisliste {j}",
+      offlineTitel: "Vorübergehend nicht verfügbar", offline: "Der Konfigurator konnte nicht geladen werden. Mailen Sie uns gerne: ", bestelcode: "Bestellcode", prijs: "Preis", verder: "Weiter",
+      kiesSerie: "Was möchten Sie messen?", alles: "Alle", doel: "Zweck", medium: "Medium", exzone: "Nur ATEX", geenSerie: "Keine Serie passt zu dieser Auswahl. Schalten Sie einen Filter aus oder mailen Sie uns.",
+      vanaf: "ab", geenMeerprijs: "ohne Aufpreis", nietMogelijk: "Mit Ihrer vorherigen Auswahl nicht möglich", opAanvraag: "Preis auf Anfrage", exBtw: "zzgl. MwSt.",
+      lengteUitleg: "Geben Sie die Länge ein, von {a} bis {b} mm.", lengteVast: "Wählen Sie eine Länge.", bereikUitleg: "Geben Sie den Messbereich ein, von {a} bis {b} Meter.",
+      bereikStap: "Wählen Sie einen Standardbereich oder geben Sie einen anderen ein (von {a} bis {b} Meter, Aufpreis {p}).", bereikFabriek: "Ohne Einstellelemente ist der Bereich ab Werk fest. Geben Sie den maximalen Abstand ein, von {a} bis {b} Meter.",
+      kabelUitleg: "{n} m Kabel sind inbegriffen.", kabelMeter: "Das Kabel wird pro Meter berechnet ({p} pro Meter).", kabelExtra: "Zusätzliches Kabel: {p} pro Meter.", buiten: "Geben Sie einen Wert zwischen {a} und {b} ein.",
+      toebehoren: "Zubehör", toebehorenUitleg: "Passend zu Ihrer Auswahl. Mehrere möglich.", geenToebehoren: "Kein Zubehör", configuratie: "Ihre Konfiguration", serie: "Serie",
+      prijsNoot: "Ebora-Preis {j}, zzgl. MwSt. und Versand. Lieferzeit {l}.", aanvraagNoot: "Für diese Ausführung erhalten Sie ein individuelles Angebot.", kopieer: "Bestellcode kopieren", gekopieerd: "Kopiert",
+      direct: "Diese Ausführung ist in unserem Webshop erhältlich", directKnop: "Direkt bestellen", datablad: "Produktinformation", kenmerken: "Technische Daten", totaal: "Gesamt",
+      aanvraagTitel: "Angebot anfordern", aanvraagIntro: "Geben Sie Ihre Daten ein; Sie erhalten schnellstmöglich ein Angebot von Ebora.", aanhef: "Anrede", aanhefOpties: ["Herr", "Frau", "-"], voornaam: "Vorname", achternaam: "Nachname",
+      bedrijf: "Firma", land: "Land", landPh: "z. B. Deutschland", email: "E-Mail", emailPh: "name@firma.de", telefoon: "Telefon", optioneel: "optional", aantal: "Menge", bericht: "Nachricht", berichtPh: "Anwendung, Medium, Temperatur, Druck …",
+      akkoord: ["Ich bin mit der Verarbeitung meiner Daten gemäß der ", "Datenschutzerklärung", " von Ebora einverstanden."], knop: "Angebot anfordern", bezig: "Wird gesendet…", bedankt: "Vielen Dank!",
+      bedanktTekst: "Ihre Anfrage wurde gesendet (Referenz {r}). Sie erhalten schnellstmöglich ein Angebot von uns.", mislukt: "Senden fehlgeschlagen",
+    },
+  };
+  let data = null, taal = "nl", model = null, k = {}, toe = new Set(), toeGezien = false, stap = "model";
+  const filter = { doel: "", medium: "", ex: false };
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, cls, tekst) => { const e = document.createElement(tag); if (cls) e.className = cls; if (tekst != null) e.textContent = tekst; return e; };
+  const t = (s, v) => { let x = (T[taal] || T.nl)[s]; if (typeof x === "string" && v) Object.keys(v).forEach((n) => { x = x.replace("{" + n + "}", v[n]); }); return x; };
+  const lab = (o) => (o && (o[taal] || o.nl)) || "";
+  const euro = (x) => "€ " + x.toLocaleString(taal === "en" ? "en-GB" : "nl-NL", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const getal = (x) => String(x).replace(".", taal === "en" ? "." : ",");
+  const rond = (x) => Math.round((x + 1e-9) * 100) / 100;
+  const verkoop = rond;
+
+  // ── model en rekenen (gelijk aan dinel_model.py) ──────────────────────────────────────────────
+  const past = (als, x) => Object.keys(als).every((s) => als[s].includes(x[s]));
+  const segm = (m, key) => m.segmenten.find((s) => s.key === key);
+  const optie = (m, key, code) => { const s = segm(m, key); return s && s.opties.find((o) => o.code === code); };
+  const heeftKabel = (m, x) => !!m.kabel && past(m.kabel.alleen, x);
+  const lengteVan = (m, x) => m.lengte && (m.lengte.per[x.el] || m.lengte.per["*"]);
+  const optiePrijs = (o, x) => { const a = (o.prijsAls || []).find((p) => past(p.als, x)); return a ? a.prijs : o.prijs; };
+  const heeftBereik = (m, x) => !!m.bereik && (!m.bereik.optioneel || past(m.bereik.alleen, x));
+  function botst(m, key, o, x) {      // regels van optie o tegen de al gemaakte keuzes in x
+    for (const s of Object.keys(o.alleen || {})) if (s !== key && x[s] != null && segm(m, s) && !o.alleen[s].includes(x[s])) return true;
+    for (const s of Object.keys(o.niet || {})) if (s !== key && x[s] != null && o.niet[s].includes(x[s])) return true;
+    return false;
+  }
+  function verenigbaar(m, key, o, x) {
+    if (botst(m, key, o, x)) return false;
+    const met = Object.assign({}, x, { [key]: o.code });
+    return m.segmenten.every((s) => { if (s.key === key || x[s.key] == null) return true; const p = optie(m, s.key, x[s.key]); return !p || !botst(m, s.key, p, met); });
+  }
+  function haalbaar(m, x) {           // is er nog een complete uitvoering mogelijk?
+    const open = m.segmenten.find((s) => x[s.key] == null);
+    if (!open) return true;
+    return open.opties.some((o) => verenigbaar(m, open.key, o, x) && haalbaar(m, Object.assign({}, x, { [open.key]: o.code })));
+  }
+  const mogelijk = (m, key, o, x) => { const y = Object.assign({}, x); delete y[key]; return verenigbaar(m, key, o, y) && haalbaar(m, Object.assign(y, { [key]: o.code })); };
+  function kabelIncl(m, x) { const a = (m.kabel.inclAls || []).find((p) => past(p.als, x)); return a ? a.incl : m.kabel.incl; }
+  const kabelPrijs = (m, x) => m.kabel.prijzen.find((p) => past(p.als, x)).prijs;
+  function bereken(m, x) {            // prijs, of null = op aanvraag / nog niet compleet
+    let som = m.basis || 0;
+    for (const s of m.segmenten) { const o = optie(m, s.key, x[s.key]); if (!o) return null; som += optiePrijs(o, x); }
+    if (m.lengte) {
+      const p = lengteVan(m, x);
+      if (!p || x.E == null) return null;
+      if (p.vast) { const v = p.vast.find((y) => y.mm === x.E); if (!v) return null; som += v.prijs; }
+      else { som += x.E / 10 * p.p10; (p.kop || []).forEach((q) => { if (x.E > q.boven) som += (Math.ceil(x.E / q.stuk) - 1) * q.prijs; }); }
+    }
+    if (m.bereik && m.bereik.stappen && !m.bereik.stappen.includes(x.R)) som += m.bereik.afwijkend;
+    if (heeftKabel(m, x)) {
+      const meer = Math.max(0, (x.K || 0) - kabelIncl(m, x));
+      if (meer) { const v = kabelPrijs(m, x); if (v == null) return null; som += meer * v; }
+    }
+    return som;
+  }
+  function codeVan(m, x) {
+    const d = Object.assign({}, x), af = m.afgeleid || {};
+    Object.keys(af).forEach((n) => {
+      const a = af[n];
+      if (a.map) d[n] = a.map[x[a.seg]] || "?";
+      else if (a.kabel) d[n] = heeftKabel(m, x) && x.K ? a.kabel + x.K : "";
+      else if (a.bereik) d[n] = x.R && past(m.bereik.alleen, x) ? a.bereik + String(x.R).padStart(4, "0") : "";
+    });
+    if (x.R != null) d.R = String(x.R).padStart(4, "0");
+    return m.code.replace(/\{(\w+)\}/g, (_, n) => (d[n] != null ? d[n] : "?"));
+  }
+  window.DINEL_REKEN = { bereken, codeVan, haalbaar, mogelijk };      // voor dinel_configurator_test.py
+
+  // ── stappen ──────────────────────────────────────────────────────────────────────────────────
+  function stappen() {
+    if (!model) return ["model"];
+    const l = ["model"].concat(model.segmenten.map((s) => s.key));
+    if (model.lengte) l.push("E");
+    if (heeftBereik(model, k)) l.push("R");
+    if (heeftKabel(model, k)) l.push("K");
+    if (toebehorenLijst().length) l.push("toebehoren");
+    return l.concat("klaar");
+  }
+  const gekozen = (s) => (s === "model" ? !!model : s === "toebehoren" ? toeGezien : s === "klaar" ? false : k[s] != null);
+  const stapTitel = (s) => (s === "model" ? t("serie") : s === "klaar" ? t("configuratie") : s === "toebehoren" ? t("toebehoren") : s === "E" ? lab(model.lengte.titel) : s === "R" ? lab(model.bereik.titel) : s === "K" ? lab(model.kabel.titel) : lab(segm(model, s).titel));
+  function opschonen() {              // na een wijziging: keuzes die niet meer kunnen vervallen, enige mogelijkheid invullen
+    const x = {};
+    model.segmenten.forEach((s) => {
+      const o = optie(model, s.key, k[s.key]);
+      if (o && verenigbaar(model, s.key, o, x) && haalbaar(model, Object.assign({}, x, { [s.key]: o.code }))) x[s.key] = o.code;
+    });
+    model.segmenten.forEach((s) => {
+      if (x[s.key] != null) return;
+      const vrij = s.opties.filter((o) => mogelijk(model, s.key, o, x));
+      if (vrij.length === 1) x[s.key] = vrij[0].code;
+    });
+    const p = lengteVan(model, x);
+    if (k.E != null && p && (p.vast ? p.vast.some((v) => v.mm === k.E) : k.E >= p.min && k.E <= p.max)) x.E = k.E;
+    if (p && p.vast && p.vast.length === 1) x.E = p.vast[0].mm;
+    if (k.R != null && heeftBereik(model, x)) { const g = bereikGrens(x); if (k.R >= g[0] && k.R <= g[1]) x.R = k.R; }
+    if (k.K != null && heeftKabel(model, x)) x.K = k.K;
+    k = x;
+    const geldig = new Set(toebehorenLijst().map((a) => a.code));
+    toe.forEach((c) => { if (!geldig.has(c)) toe.delete(c); });
+  }
+  function bereikGrens(x) { const b = model.bereik; return b.per ? b.per[x[b.per.seg]] || [1, 1000] : [b.min, b.max]; }
+  function volgende() {
+    const l = stappen();
+    let i = l.indexOf(stap) + 1;
+    while (i < l.length - 1 && !["E", "R", "K", "toebehoren"].includes(l[i]) && gekozen(l[i]) && segm(model, l[i]).opties.filter((o) => mogelijk(model, l[i], o, k)).length === 1) i++;
+    if (l[i] === "E" && lengteVan(model, k) && lengteVan(model, k).vast && lengteVan(model, k).vast.length === 1) i++;
+    stap = l[Math.min(i, l.length - 1)];
+    teken();
+    document.querySelector(".configpaneel").scrollTop = 0;
+  }
+
+  // ── tekenen ──────────────────────────────────────────────────────────────────────────────────
+  function teken() {
+    const l = stappen();
+    if (!l.includes(stap)) stap = l[l.length - 1];
+    const nav = $("stappen");
+    nav.textContent = "";
+    l.forEach((s, i) => {
+      const b = el("button", "stapblok" + (s === stap ? " actief" : "") + (gekozen(s) ? " klaar" : ""));
+      b.type = "button"; b.title = stapTitel(s); b.append(el("span", null, String(i + 1)));
+      b.setAttribute("aria-label", (i + 1) + ". " + b.title);
+      b.disabled = i > 0 && !l.slice(0, i).every(gekozen);
+      b.onclick = () => { stap = s; teken(); };
+      nav.append(b);
+    });
+    tekenCode(); tekenHeld();
+    $("terug").hidden = stap === "model";
+    $("stap-uitleg").hidden = true;
+    $("stap-titel").textContent = stap === "model" ? t("kiesSerie") : stapTitel(stap);
+    const doos = $("opties");
+    doos.textContent = ""; doos.className = "opties";
+    ({ model: tekenSeries, E: tekenLengte, R: tekenBereik, K: tekenKabel, toebehoren: tekenToebehoren, klaar: tekenKlaar }[stap] || tekenSegment)(doos);
+  }
+  function uitleg(tekst) { const u = $("stap-uitleg"); u.hidden = false; u.textContent = tekst; }
+  function tekenCode() {
+    const b = $("bestelcode");
+    b.hidden = !model;
+    if (!model) return;
+    b.textContent = "";
+    const c = el("span", "bestelcode-code");
+    codeVan(model, k).split("").forEach((ch) => c.append(el("span", ch === "?" ? "bc-open" : ch === "-" ? "bc-streep" : "bc-gekozen", ch === "?" ? "·" : ch)));
+    b.append(el("span", "bestelcode-label", t("bestelcode") + ":"), c);
+    const compleet = stappen().slice(0, -1).filter((s) => s !== "toebehoren").every(gekozen);
+    if (compleet && S.toonPrijs) { const p = bereken(model, k); b.append(el("span", "bestelcode-noot", p == null ? t("opAanvraag") : t("prijs") + ": " + euro(verkoop(p)) + " " + t("exBtw"))); }
+  }
+  function tekenHeld() {
+    const h = $("held");
+    h.textContent = "";
+    if (model && model.foto) { const i = el("img", "actief"); i.src = model.foto; i.alt = "Dinel " + model.id; h.append(i); }
+  }
+  function kaart(titel, oms, nu, klik, x) {
+    x = x || {};
+    const b = el("button", "kaart" + (nu ? " gekozen" : "") + (x.blok ? " geblokkeerd" : "") + (x.meer ? " meer" : ""));
+    b.type = "button";
+    if (x.media) { const m = el("div", "media"), i = el("img"); i.src = x.media; i.alt = ""; i.loading = "lazy"; m.append(i); b.append(m); }
+    if (x.meer) b.append(el("span", "vinkje"));
+    const d = el("div", "details"), n = el("div", "naam");
+    if (x.code) n.append(el("span", "code-chip", x.code));
+    n.append(titel); d.append(n);
+    if (oms) d.append(el("div", "oms", oms));
+    if (x.meta) d.append(el("div", "model-meta", x.meta));
+    if (x.blok) d.append(el("div", "blokkade", x.blok));
+    b.append(d);
+    if (x.prijs) b.append(el("span", "meerprijs", x.prijs));
+    b.setAttribute("aria-pressed", nu ? "true" : "false");
+    if (x.blok) b.setAttribute("aria-disabled", "true");
+    b.onclick = () => { if (!x.blok) klik(); };
+    return b;
+  }
+  function chips(doos, titel, opties, nu, zet) {
+    const r = el("div", "bereik-suggesties filterrij");
+    r.append(el("span", "filterlabel", titel));
+    opties.forEach(([c, n]) => { const b = el("button", nu === c ? "actief" : "", n); b.type = "button"; b.setAttribute("aria-pressed", nu === c ? "true" : "false"); b.onclick = () => { zet(c); teken(); }; r.append(b); });
+    doos.append(r);
+  }
+  function tekenSeries(doos) {
+    chips(doos, t("doel"), [["", t("alles")]].concat(data.doelen.map((d) => [d.id, lab(d.naam)])), filter.doel, (c) => { filter.doel = c; });
+    chips(doos, t("medium"), [["", t("alles")]].concat(data.media.map((d) => [d.id, lab(d.naam)])), filter.medium, (c) => { filter.medium = c; });
+    chips(doos, "ATEX", [["", t("alles")], ["ex", t("exzone")]], filter.ex ? "ex" : "", (c) => { filter.ex = !!c; });
+    doos.classList.add("raster-2");
+    let n = 0;
+    data.groepen.forEach((g) => {
+      const ms = data.modellen.filter((m) => m.groep === g.id && (!filter.doel || m.doel === filter.doel) && (!filter.medium || m.media.includes(filter.medium)) && (!filter.ex || m.atex));
+      if (!ms.length) return;
+      doos.append(el("div", "groep", lab(g.naam)));
+      ms.forEach((m) => { n++; doos.append(kaart("Dinel " + m.id, lab(m.tekst), model === m, () => { if (model !== m) { model = m; k = {}; toe = new Set(); toeGezien = false; opschonen(); } volgende(); },
+        { media: m.foto, meta: lab(m.naam) + (m.atex ? " · ATEX" : "") + (S.toonPrijs && m.vanaf ? " · " + t("vanaf") + " " + euro(m.vanaf) : "") })); });
+    });
+    if (!n) doos.append(el("p", "prijs-noot", t("geenSerie")));
+  }
+  function tekenSegment(doos) {
+    const s = segm(model, stap);
+    const vrij = s.opties.filter((o) => mogelijk(model, s.key, o, eerder(s.key)));
+    const laagst = Math.min(...vrij.map((o) => optiePrijs(o, Object.assign({}, k, { [s.key]: o.code }))));
+    const verschil = vrij.some((o) => optiePrijs(o, Object.assign({}, k, { [s.key]: o.code })) !== laagst);
+    s.opties.forEach((o) => {
+      const kan = vrij.includes(o), d = optiePrijs(o, Object.assign({}, k, { [s.key]: o.code })) - laagst;
+      doos.append(kaart(lab(o.label), "", k[s.key] === o.code, () => { k[s.key] = o.code; k = Object.assign(eerder(s.key), { [s.key]: o.code }, later(s.key)); opschonen(); volgende(); },
+        { code: o.code, blok: kan ? "" : t("nietMogelijk"), prijs: !S.toonPrijs || !kan || !verschil ? "" : d < 0.005 ? t("geenMeerprijs") : "+ " + euro(verkoop(d)) }));
+    });
+  }
+  function eerder(key) { const x = {}; for (const s of model.segmenten) { if (s.key === key) break; if (k[s.key] != null) x[s.key] = k[s.key]; } return x; }
+  function later(key) { const x = {}; let na = false; model.segmenten.forEach((s) => { if (na && k[s.key] != null) x[s.key] = k[s.key]; if (s.key === key) na = true; }); ["E", "R", "K"].forEach((n) => { if (k[n] != null) x[n] = k[n]; }); return x; }
+  function invoerRij(doos, eenheid, waarde, a, b, omzet, zet) {
+    const rij = el("form", "hulp-invoer"), i = el("input", "form-invoer"), v = el("button", "knop-verder", t("verder")), f = el("p", "uitkomst");
+    i.type = "text"; i.inputMode = "decimal"; i.setAttribute("aria-label", stapTitel(stap) + " (" + eenheid + ")"); i.value = waarde == null ? "" : getal(waarde); v.type = "submit"; f.setAttribute("role", "alert");
+    rij.append(i, el("span", "invoer-eenheid", eenheid), v);
+    rij.onsubmit = (ev) => {
+      ev.preventDefault();
+      const w = parseFloat(i.value.trim().replace(",", "."));
+      if (!isFinite(w) || w < a || w > b) { f.textContent = t("buiten", { a: getal(a), b: getal(b) }); i.focus(); return; }
+      zet(omzet(w)); volgende();
+    };
+    doos.append(rij, f);
+    setTimeout(() => i.focus({ preventScroll: true }), 0);
+  }
+  function snel(doos, lijst, nu, tekst, zet) {
+    const r = el("div", "bereik-suggesties");
+    lijst.forEach((w) => { const b = el("button", nu === w ? "actief" : "", tekst(w)); b.type = "button"; b.onclick = () => { zet(w); volgende(); }; r.append(b); });
+    doos.append(r);
+  }
+  function tekenLengte(doos) {
+    const p = lengteVan(model, k);
+    if (p.vast) { uitleg(t("lengteVast")); return snel(doos, p.vast.map((v) => v.mm), k.E, (w) => w + " mm", (w) => { k.E = w; }); }
+    uitleg(t("lengteUitleg", { a: p.min, b: p.max }));
+    snel(doos, [100, 200, 300, 500, 750, 1000, 1500, 2000, 3000, 5000, 10000, 20000].filter((w) => w >= p.min && w <= p.max).slice(0, 9), k.E, (w) => w + " mm", (w) => { k.E = w; });
+    invoerRij(doos, "mm", k.E, p.min, p.max, (w) => Math.round(w), (w) => { k.E = w; });
+  }
+  function tekenBereik(doos) {
+    const b = model.bereik, g = bereikGrens(k), m = (w) => getal(w / 10) + " m";
+    const std = b.stappen || (b.per ? [g[0], Math.round(g[1] / 2), g[1]] : [10, 20, 25, 40, 50, 60, 100, 160, 250, 400, 600, 1000]);
+    uitleg(t(b.stappen ? "bereikStap" : b.per ? "bereikFabriek" : "bereikUitleg", { a: getal(g[0] / 10), b: getal(g[1] / 10), p: euro(verkoop(b.afwijkend || 0)) }));
+    snel(doos, std, k.R, m, (w) => { k.R = w; });
+    invoerRij(doos, "m", k.R == null ? null : k.R / 10, g[0] / 10, g[1] / 10, (w) => Math.round(w * 10), (w) => { k.R = w; });
+  }
+  function tekenKabel(doos) {
+    const kb = model.kabel, incl = kabelIncl(model, k), p = kabelPrijs(model, k);
+    uitleg(incl ? t("kabelUitleg", { n: incl }) + (p && S.toonPrijs ? " " + t("kabelExtra", { p: euro(verkoop(p)) }) : "") : t("kabelMeter", { p: euro(verkoop(p)) }));
+    const std = kb.keuze || [incl || 5, 5, 10, 15, 20, 25, 30, 50].filter((w, i, l) => l.indexOf(w) === i && w >= (incl || 1) && w <= kb.max);
+    snel(doos, std, k.K, (w) => w + " m", (w) => { k.K = w; });
+    if (!kb.keuze) invoerRij(doos, "m", k.K, 1, kb.max, (w) => Math.ceil(w), (w) => { k.K = w; });
+  }
+
+  // ── toebehoren: passend bij schroefdraad, connector en uitgang van de gekozen uitvoering ──────
+  function toebehorenLijst() {
+    if (!model) return [];
+    const draad = model.segmenten.map((s) => (optie(model, s.key, k[s.key]) || {}).draad).find(Boolean) || model.draad || "";
+    return (data.toebehoren || []).filter((a) => a.series.includes(model.id) && (!a.draad || a.draad === draad) && (!a.als || past(a.als, k)));
+  }
+  function tekenToebehoren(doos) {
+    toeGezien = true;
+    uitleg(t("toebehorenUitleg"));
+    toebehorenLijst().forEach((a) => doos.append(kaart(lab(a.label), "", toe.has(a.code), () => { if (toe.has(a.code)) toe.delete(a.code); else toe.add(a.code); teken(); }, { meer: true, prijs: S.toonPrijs ? euro(verkoop(a.prijs)) : "" })));
+    const v = el("button", "knop-verder", t("verder")); v.type = "button"; v.onclick = volgende;
+    doos.append(v);
+  }
+
+  // ── overzicht ────────────────────────────────────────────────────────────────────────────────
+  function samenvatting() {
+    const r = [[t("serie"), "Dinel " + model.id + ": " + lab(model.naam)]];
+    model.segmenten.forEach((s) => r.push([lab(s.titel), lab(optie(model, s.key, k[s.key]).label)]));
+    if (k.E != null) r.push([lab(model.lengte.titel), k.E + " mm"]);
+    if (k.R != null) r.push([lab(model.bereik.titel), getal(k.R / 10) + " m"]);
+    if (k.K != null) r.push([lab(model.kabel.titel), k.K + " m"]);
+    return r;
+  }
+  const gekozenToe = () => toebehorenLijst().filter((a) => toe.has(a.code));
+  function prijsTotaal() { const p = bereken(model, k); return p == null ? null : rond(verkoop(p) + gekozenToe().reduce((s, a) => s + verkoop(a.prijs), 0)); }
+  function lijstItems(rijen) { const ul = el("ul", "samenvatting-lijst"); rijen.forEach(([a, b]) => { const li = el("li", "samenvatting-item"); li.append(el("span", "samenvatting-label", a), el("span", "samenvatting-waarde", b)); ul.append(li); }); return ul; }
+  function tekenKlaar(doos) {
+    doos.className = "laatste-stap";
+    const c = codeVan(model, k), ks = el("div", "samenvatting-kaart"), kop = el("h3", null, t("bestelcode") + ": " + c), kn = el("button", "link-knop", t("kopieer"));
+    kn.type = "button";
+    kn.onclick = async () => { try { await navigator.clipboard.writeText(c); kn.textContent = t("gekopieerd"); } catch (e) { /* geen toegang tot klembord */ } };
+    ks.append(kop, kn, lijstItems(samenvatting()));
+    const p = bereken(model, k), extra = gekozenToe(), pt = el("div", "prijs-totaal");
+    if (extra.length) ks.append(el("div", "groep", t("toebehoren")), lijstItems(extra.map((a) => [lab(a.label), S.toonPrijs ? euro(verkoop(a.prijs)) : ""])));
+    if (S.toonPrijs && p != null) { const b = el("span", "prijs-vast", euro(prijsTotaal())); b.append(el("small", null, " " + t("exBtw"))); pt.append(b); ks.append(pt, el("p", "prijs-noot", t("prijsNoot", { j: data.prijsjaar, l: lab(S.levertijd) }))); }
+    else { pt.append(el("span", "prijs-aanvraag", t("opAanvraag"))); ks.append(pt, el("p", "prijs-noot", t("aanvraagNoot"))); }
+    const ws = data.webshop[c];
+    if (ws && S.artikelUrl) { const b = el("div", "webshop-blok"), a = el("a", "knop-bestellen", t("directKnop")); a.href = S.artikelUrl.replace("{id}", ws.id); a.target = "_top"; b.append(el("p", null, t("direct") + " (" + ws.code + ")."), a); ks.append(b); }
+    if (model.specs.length) ks.append(el("div", "groep", t("kenmerken")), lijstItems(model.specs.map((s) => [lab(s[0]), lab(s[1])])));
+    if (S.intern && p != null) { const lijst = rond(p * S.lijstFactor); ks.append(el("p", "prijs-noot", "Intern, zonder toebehoren: inkoop " + euro(rond(lijst * S.inkoopFactor)) + ", lijst Dinel " + euro(lijst) + ".")); }
+    const ouder = new URLSearchParams(location.search).get("ouder") || "";      // contactformulier alvast laden
+    if (window.parent !== window && (S.ouderOrigins || []).includes(ouder)) window.parent.postMessage({ type: "ebora-dinel-laatste-stap" }, ouder);
+    doos.append(ks, S.intern ? internKaart() : aanvraagKaart(c));
+  }
+
+  // ── interne versie (dinel_dashboard.py): artikel direct in Logic4 aanmaken ─────────────────────
+  function internKaart() {
+    const kk = el("div", "aanvraag-kaart"), knop = el("button", "knop-aanvraag", "Artikel aanmaken in Logic4"), uit = el("div", "uitkomst-intern");
+    let bevestig = false;
+    knop.type = "button"; uit.setAttribute("role", "status");
+    knop.onclick = async () => {
+      knop.disabled = true; knop.textContent = "Bezig…"; uit.textContent = "";
+      try {
+        const r = await fetch("api/artikel-aanmaken", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ model: model.id, keuzes: k, bevestig }) });
+        const d = await r.json();
+        if (d.bestaat) {
+          uit.textContent = "Deze uitvoering staat al in Logic4:\n" + d.bestaat.map((x) => "• " + x.code + " (" + x.naam + ")").join("\n") + "\nGebruik liever dat artikel. Klik nogmaals om toch een nieuw artikel te maken.";
+          bevestig = true; knop.disabled = false; knop.textContent = "Toch nieuw aanmaken";
+          return;
+        }
+        if (!d.ok) throw new Error(d.fout || r.statusText);
+        uit.textContent = "Aangemaakt: artikel " + d.artikelcode + " (ProductId " + d.product_id + ")." + (d.todos.length ? "\nNog doen:\n• " + d.todos.join("\n• ") : "");
+        knop.textContent = "Aangemaakt ✓";
+      } catch (e) { uit.textContent = "Niet gelukt: " + e.message; knop.disabled = false; knop.textContent = "Artikel aanmaken in Logic4"; }
+    };
+    kk.append(el("h3", null, "Artikel aanmaken in Logic4"), el("p", null, "Maakt deze uitvoering aan met het eerste vrije artikelnummer: prijs " + data.prijsjaar + ", leverancier Dinel, foto, teksten NL/EN/DE en kenmerken. Toebehoren worden niet meegenomen."), knop, uit);
+    return kk;
+  }
+
+  // ── aanvraag (via het Logic4-contactformulier van de pagina eromheen, anders per mail) ─────────
+  function veld(naam, type, verplicht, ph) {
+    const g = el("div", "form-groep"), i = el(type === "textarea" ? "textarea" : "input", "form-invoer"), l = el("label", null, t(naam) + (verplicht ? " *" : ""));
+    if (type !== "textarea") i.type = type;
+    i.name = naam; i.id = l.htmlFor = "f-" + naam; i.required = !!verplicht; if (ph) i.placeholder = ph;
+    g.append(l, i); g.invoer = i;
+    return g;
+  }
+  function aanvraagTekst(c, ref) {
+    const oud = taal; taal = "nl";
+    const p = prijsTotaal(), r = ["Dinel-configurator, aanvraag " + ref, "", "Bestelcode: " + codeVan(model, k)];
+    samenvatting().forEach(([a, b]) => r.push(a + ": " + b));
+    gekozenToe().forEach((a) => r.push("Toebehoren: " + a.code + " (" + lab(a.label) + ")"));
+    r.push("Prijs " + data.prijsjaar + ": " + (p == null ? "op aanvraag" : euro(p) + " excl. btw (Ebora-verkoopprijs)"));
+    if (data.webshop[codeVan(model, k)]) r.push("Staat in de webshop: artikel " + data.webshop[codeVan(model, k)].code);
+    taal = oud;
+    r.push("", "Aantal: " + (c.aantal || "1"), "Aanhef: " + (c.aanhef || "-"), "Naam: " + [c.voornaam, c.achternaam].filter(Boolean).join(" "), "Land: " + (c.land || "-"), "Taal klant: " + taal.toUpperCase(), "Privacy-akkoord: " + (c.akkoord === "ja" ? "ja" : "nee"));
+    const q = new URLSearchParams(location.search);
+    if (q.get("artikel") || q.get("pagina")) r.push("", "Vanaf artikel: " + [q.get("artikel"), q.get("artikelnaam"), q.get("pagina")].filter(Boolean).join(", "));
+    if (c.bericht) r.push("", "Bericht van de klant:", c.bericht);
+    return r.join("\n");
+  }
+  function viaOuderpagina(c, ref) {
+    const doel = new URLSearchParams(location.search).get("ouder") || "";
+    if (window.parent === window || !(S.ouderOrigins || []).includes(doel)) return null;
+    return new Promise((klaar, fout) => {
+      let w;
+      const wacht = (ms) => { clearTimeout(w); w = setTimeout(() => { window.removeEventListener("message", ontvang); fout(new Error("geen antwoord van de pagina")); }, ms); };
+      function ontvang(ev) {
+        const m = ev.data || {};
+        if (ev.origin !== doel || ev.source !== window.parent || m.referentie !== ref) return;
+        if (m.type === "ebora-dinel-bezig") return wacht(45000);
+        if (m.type !== "ebora-dinel-antwoord") return;
+        clearTimeout(w); window.removeEventListener("message", ontvang);
+        if (m.ok) klaar(); else fout(new Error(m.fout || "formulier niet gevonden"));
+      }
+      wacht(5000);
+      window.addEventListener("message", ontvang);
+      window.parent.postMessage({ type: "ebora-dinel-aanvraag", referentie: ref, taal, naam: [c.voornaam, c.achternaam].filter(Boolean).join(" "), bedrijf: c.bedrijf || "", email: c.email || "", telefoon: c.telefoon || "", land: c.land || "", bericht: aanvraagTekst(c, ref) }, doel);
+    });
+  }
+  function aanvraagKaart(code) {
+    const kk = el("div", "aanvraag-kaart"), f = el("form", "aanvraag-form");
+    const g = el("div", "form-groep"), sel = el("select", "form-invoer"), gl = el("label", null, t("aanhef")); sel.name = "aanhef"; sel.id = gl.htmlFor = "f-aanhef";
+    t("aanhefOpties").forEach((o) => sel.append(el("option", null, o))); g.append(gl, sel);
+    const r1 = el("div", "form-rij"), r2 = el("div", "form-rij"), aantal = veld("aantal", "number", true); aantal.invoer.min = "1"; aantal.invoer.value = "1";
+    r1.append(veld("voornaam", "text", true), veld("achternaam", "text", true)); r2.append(veld("telefoon", "tel", false, t("optioneel")), aantal);
+    const akk = el("div", "form-akkoord"), v = el("input"), l = el("label"), [a1, a2, a3] = t("akkoord"), pa = el("a", null, a2);
+    v.type = "checkbox"; v.name = "akkoord"; v.value = "ja"; v.required = true; v.id = l.htmlFor = "f-akkoord"; pa.href = S.privacyUrl; pa.target = "_blank"; pa.rel = "noopener noreferrer"; l.append(a1, pa, a3); akk.append(v, l);
+    const knop = el("button", "knop-aanvraag", t("knop")), uit = el("p", "uitkomst"); knop.type = "submit"; uit.setAttribute("role", "alert");
+    f.append(g, r1, veld("bedrijf", "text", true), veld("land", "text", true, t("landPh")), veld("email", "email", true, t("emailPh")), r2, veld("bericht", "textarea", false, t("berichtPh")), akk, knop, uit);
+    f.onsubmit = async (ev) => {
+      ev.preventDefault();
+      const c = Object.fromEntries(new FormData(f).entries()), n = new Date(), p = (x) => String(x).padStart(2, "0");
+      const ref = "DI-" + n.getFullYear() + p(n.getMonth() + 1) + p(n.getDate()) + "-" + p(n.getHours()) + p(n.getMinutes()) + p(n.getSeconds());
+      const via = viaOuderpagina(c, ref);
+      if (!via) { location.href = "mailto:" + S.contactEmail + "?subject=" + encodeURIComponent("Aanvraag Dinel " + code + " (" + ref + ")") + "&body=" + encodeURIComponent(aanvraagTekst(c, ref)); return; }
+      knop.disabled = true; knop.textContent = t("bezig"); uit.textContent = "";
+      try { await via; const klaar = el("div", "aanvraag-klaar"); klaar.append(el("div", "klaar-vink"), el("h4", null, t("bedankt")), el("p", null, t("bedanktTekst", { r: ref }))); f.replaceWith(klaar); }
+      catch (e) { knop.disabled = false; knop.textContent = t("knop"); uit.textContent = t("mislukt") + " (" + e.message + "). " + S.contactEmail; }
+    };
+    kk.append(el("h3", null, t("aanvraagTitel")), el("p", null, t("aanvraagIntro")), f);
+    return kk;
+  }
+
+  // ── taal en start ────────────────────────────────────────────────────────────────────────────
+  function vasteTeksten() {
+    document.documentElement.lang = taal; document.title = t("titel") + " | Ebora";
+    document.querySelectorAll("[data-t]").forEach((e) => { e.textContent = t(e.getAttribute("data-t"), { j: data ? data.prijsjaar : "" }); });
+    $("taal-code").textContent = taal.toUpperCase();
+    const m = $("taal-menu"); m.textContent = "";
+    TALEN.forEach(([c, n]) => { const b = el("button", c === taal ? "actief" : ""); b.type = "button"; b.append(el("span", "taal-code", c.toUpperCase()), n); b.onclick = () => { taal = c; m.hidden = true; $("taal-knop").setAttribute("aria-expanded", "false"); vasteTeksten(); teken(); }; m.append(b); });
+  }
+  async function start() {
+    const q = new URLSearchParams(location.search), w = q.get("taal") || q.get("lang") || (navigator.language || "nl").slice(0, 2);
+    taal = T[w] ? w : "en";
+    vasteTeksten();
+    $("taal-knop").onclick = () => { const m = $("taal-menu"); m.hidden = !m.hidden; $("taal-knop").setAttribute("aria-expanded", String(!m.hidden)); };
+    $("opnieuw").onclick = () => { model = null; k = {}; toe = new Set(); toeGezien = false; stap = "model"; filter.doel = filter.medium = ""; filter.ex = false; teken(); };
+    $("terug").onclick = () => { const l = stappen(); stap = l[Math.max(0, l.indexOf(stap) - 1)]; teken(); };
+    $("zij-mail").href = "mailto:" + S.contactEmail;
+    try { const r = await fetch(S.dataUrl, { cache: "no-cache" }); if (!r.ok) throw new Error(String(r.status)); data = await r.json(); }
+    catch (e) { $("offline").hidden = false; $("offline-contact").textContent = t("offline") + S.contactEmail; return; }
+    window.DINEL_DATA = data;
+    vasteTeksten();
+    const m = data.modellen.find((x) => x.id === q.get("model"));
+    if (m) { model = m; opschonen(); stap = "model"; volgende(); }
+    $("app").hidden = false;
+    teken();
+    if (window.parent !== window) {
+      const meld = () => window.parent.postMessage({ type: "ebora-dinel-hoogte", hoogte: document.documentElement.scrollHeight, smal: window.innerWidth <= 760 }, "*");
+      document.addEventListener("keydown", (ev) => { if (ev.key === "Escape") window.parent.postMessage({ type: "ebora-dinel-esc" }, "*"); });
+      try { new ResizeObserver(meld).observe(document.body); } catch (e) { /* oude browser */ }
+    }
+  }
+  start();
+})();

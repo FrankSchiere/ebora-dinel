@@ -11,7 +11,7 @@
     nl: {
       situatie: "Uw situatie", situatieUitleg: "Met deze antwoorden bepalen wij welke sensor het beste past. Alleen de eerste vraag is verplicht.", vDoel: "Wat wilt u weten?", vHoog: "Hoe hoog is de tank of silo?", vHoogStort: "Hoe hoog is de silo?", vTemp: "Hoe warm wordt het product, ook bij reiniging?", vEx: "Hangt de sensor in een explosiegevaarlijke zone (ATEX)?", vContact: "Mag de sensor het product raken?", vEig: "Wat geldt voor uw tank of product?",
       ja: "Ja", nee: "Nee", maaktNiet: "Maakt niet uit", contactloos: "Liever contactloos", tot: "Tot {n}", van85: "60 tot 85 °C", van100: "85 tot 100 °C", boven100: "100 tot 150 °C", meer20: "Meer dan 20 m", vooraf: "Voor {m} staan de gebruikelijke bijzonderheden al aan. Klopt er een niet, zet die dan uit.", toonAdvies: "Toon advies", kleeftNiet: "{m} hecht ook aan, maar geleidt niet. Volgens Dinel is aanhechting vooral bij geleidende media een bezwaar.",
-      onsAdvies: "Ons advies", waarom: "Waarom deze?", alternatieven: "Andere mogelijkheden, in onze volgorde van voorkeur", kiesAls: "Kies deze als {x}.", zelfde: "Zelfde meetprincipe als de {s}.", vWand: "Waarvan is de tankwand?", wand: ["Weet ik niet", "Metaal", "Kunststof of glas"], wWand: "Meet door de tankwand heen, dus geen gat nodig", wWandLet: "Werkt alleen door een wand van kunststof of glas", wGoed: "Goed geschikt voor {m}, volgens Dinel", wMits: "Onder voorwaarden geschikt voor {m}", wEig: "Kan tegen: {x}", wLet: "Alleen onder voorwaarden bij: {x}", wHoog: "Haalbaar bij uw hoogte ({h})", cipWarm: "Reinigen (CIP) gebeurt vaak bij 70 tot 85 °C. Kies de hoogste temperatuur die voorkomt.", wGoedkoop: "Voordeligste passende keuze", wContact: "Meet zonder het product te raken", wEx: "Leverbaar in een ATEX-uitvoering", wHeet: "Leverbaar voor hoge temperatuur", wNodig: "Prijs is inclusief het benodigde niveaurelais", richt: "ongeveer {p} bij uw situatie", kiesDeze: "Kies {s}", wijzig: "Situatie aanpassen", zonder: "Zonder \"{x}\" passen er {n} series.", adviesKeuze: "Ons advies bij uw situatie", nietEx: "Niet voor een ATEX-zone", nietHeet: "Niet geschikt voor deze temperatuur", mailAdvies: "Het advies is een eerste keuze op basis van de Dinel-tabellen. Twijfelt u, mail ons gerust.",
+      onsAdvies: "Ons advies", kopVoorwaarden: "Alleen onder deze voorwaarden", bronD: "volgens Dinel", bronE: "toelichting Ebora", trechter: "Met geluidstrechter", waarom: "Waarom deze?", alternatieven: "Andere mogelijkheden, in onze volgorde van voorkeur", kiesAls: "Kies deze als {x}.", zelfde: "Zelfde meetprincipe als de {s}.", vWand: "Waarvan is de tankwand?", wand: ["Weet ik niet", "Metaal", "Kunststof of glas"], wWand: "Meet door de tankwand heen, dus geen gat nodig", wWandLet: "Werkt alleen door een wand van kunststof of glas", wGoed: "Goed geschikt voor {m}, volgens Dinel", wMits: "Onder voorwaarden geschikt voor {m}", wEig: "Kan tegen: {x}", wLet: "Alleen onder voorwaarden bij: {x}", wHoog: "Haalbaar bij uw hoogte ({h})", cipWarm: "Reinigen (CIP) gebeurt vaak bij 70 tot 85 °C. Kies de hoogste temperatuur die voorkomt.", wGoedkoop: "Voordeligste passende keuze", wContact: "Meet zonder het product te raken", wEx: "Leverbaar in een ATEX-uitvoering", wHeet: "Leverbaar voor hoge temperatuur", wNodig: "Prijs is inclusief het benodigde niveaurelais", richt: "ongeveer {p} bij uw situatie", kiesDeze: "Kies {s}", wijzig: "Situatie aanpassen", zonder: "Zonder \"{x}\" passen er {n} series.", adviesKeuze: "Ons advies bij uw situatie", nietEx: "Niet voor een ATEX-zone", nietHeet: "Niet geschikt voor deze temperatuur", mailAdvies: "Het advies is een eerste keuze op basis van de Dinel-tabellen. Twijfelt u, mail ons gerust.",
       opnieuw: "Opnieuw beginnen", mailOns: "Vragen? Mail ons", distributeur: "Distributeur van", titel: "Dinel-configurator",
       sub: "Stel uw niveaumeter, niveauschakelaar of sensor samen, met bestelcode en prijs", vorige: "← Vorige stap", voet: "Productgegevens: Dinel, prijslijst {j}",
       offlineTitel: "Tijdelijk niet beschikbaar", offline: "De configurator kon niet laden. Mail ons gerust: ", bestelcode: "Bestelcode", prijs: "Prijs", verder: "Verder",
@@ -34,7 +34,7 @@
     en: {
       situatie: "Your situation", situatieUitleg: "Your answers determine which sensor suits best. Only the first question is required.", vDoel: "What do you want to know?", vHoog: "How high is the tank or silo?", vHoogStort: "How high is the silo?", vTemp: "How hot does the product get, including during cleaning?", vEx: "Is the sensor in a hazardous area (ATEX)?", vContact: "May the sensor touch the product?", vEig: "What applies to your tank or product?",
       ja: "Yes", nee: "No", maaktNiet: "No preference", contactloos: "Preferably non-contact", tot: "Up to {n}", van85: "60 to 85 °C", van100: "85 to 100 °C", boven100: "100 to 150 °C", meer20: "More than 20 m", vooraf: "The usual conditions for {m} are already switched on. Switch off any that do not apply.", toonAdvies: "Show advice", kleeftNiet: "{m} also sticks, but is not conductive. According to Dinel, build-up is mainly a problem with conductive media.",
-      onsAdvies: "Our advice", waarom: "Why this one?", alternatieven: "Other options, in our order of preference", kiesAls: "Choose this one if {x}.", zelfde: "Same measuring principle as the {s}.", vWand: "What is the tank wall made of?", wand: ["I do not know", "Metal", "Plastic or glass"], wWand: "Measures through the tank wall, so no hole needed", wWandLet: "Only works through a plastic or glass wall", wGoed: "Well suited for {m}, according to Dinel", wMits: "Conditionally suitable for {m}", wEig: "Can handle: {x}", wLet: "Only conditionally with: {x}", wHoog: "Feasible at your height ({h})", cipWarm: "Cleaning (CIP) is often done at 70 to 85 °C. Choose the highest temperature that occurs.", wGoedkoop: "Most economical suitable choice", wContact: "Measures without touching the product", wEx: "Available in an ATEX version", wHeet: "Available for high temperature", wNodig: "Price includes the required level relay", richt: "about {p} in your situation", kiesDeze: "Choose {s}", wijzig: "Change situation", zonder: "Without \"{x}\", {n} series are suitable.", adviesKeuze: "Our advice for your situation", nietEx: "Not for an ATEX area", nietHeet: "Not suitable for this temperature", mailAdvies: "This advice is a first choice based on the Dinel tables. If in doubt, please mail us.",
+      onsAdvies: "Our advice", kopVoorwaarden: "Only under these conditions", bronD: "according to Dinel", bronE: "explanation by Ebora", trechter: "With horn adapter", waarom: "Why this one?", alternatieven: "Other options, in our order of preference", kiesAls: "Choose this one if {x}.", zelfde: "Same measuring principle as the {s}.", vWand: "What is the tank wall made of?", wand: ["I do not know", "Metal", "Plastic or glass"], wWand: "Measures through the tank wall, so no hole needed", wWandLet: "Only works through a plastic or glass wall", wGoed: "Well suited for {m}, according to Dinel", wMits: "Conditionally suitable for {m}", wEig: "Can handle: {x}", wLet: "Only conditionally with: {x}", wHoog: "Feasible at your height ({h})", cipWarm: "Cleaning (CIP) is often done at 70 to 85 °C. Choose the highest temperature that occurs.", wGoedkoop: "Most economical suitable choice", wContact: "Measures without touching the product", wEx: "Available in an ATEX version", wHeet: "Available for high temperature", wNodig: "Price includes the required level relay", richt: "about {p} in your situation", kiesDeze: "Choose {s}", wijzig: "Change situation", zonder: "Without \"{x}\", {n} series are suitable.", adviesKeuze: "Our advice for your situation", nietEx: "Not for an ATEX area", nietHeet: "Not suitable for this temperature", mailAdvies: "This advice is a first choice based on the Dinel tables. If in doubt, please mail us.",
       opnieuw: "Start again", mailOns: "Questions? Mail us", distributeur: "Distributor of", titel: "Dinel configurator",
       sub: "Configure your level meter, level switch or sensor, with order code and price", vorige: "← Previous step", voet: "Product data: Dinel, price list {j}",
       offlineTitel: "Temporarily unavailable", offline: "The configurator could not load. Please mail us: ", bestelcode: "Order code", prijs: "Price", verder: "Continue",
@@ -57,7 +57,7 @@
     de: {
       situatie: "Ihre Situation", situatieUitleg: "Mit diesen Antworten bestimmen wir den passenden Sensor. Nur die erste Frage ist erforderlich.", vDoel: "Was möchten Sie wissen?", vHoog: "Wie hoch ist der Behälter oder das Silo?", vHoogStort: "Wie hoch ist das Silo?", vTemp: "Wie heiß wird das Produkt, auch bei der Reinigung?", vEx: "Befindet sich der Sensor in einem explosionsgefährdeten Bereich (ATEX)?", vContact: "Darf der Sensor das Produkt berühren?", vEig: "Was gilt für Ihren Behälter oder Ihr Produkt?",
       ja: "Ja", nee: "Nein", maaktNiet: "Egal", contactloos: "Lieber berührungslos", tot: "Bis {n}", van85: "60 bis 85 °C", van100: "85 bis 100 °C", boven100: "100 bis 150 °C", meer20: "Mehr als 20 m", vooraf: "Die üblichen Besonderheiten für {m} sind bereits eingeschaltet. Schalten Sie aus, was nicht zutrifft.", toonAdvies: "Empfehlung anzeigen", kleeftNiet: "{m} haftet ebenfalls an, ist aber nicht leitfähig. Laut Dinel ist Anhaftung vor allem bei leitfähigen Medien problematisch.",
-      onsAdvies: "Unsere Empfehlung", waarom: "Warum dieses Gerät?", alternatieven: "Weitere Möglichkeiten, in der Reihenfolge unserer Empfehlung", kiesAls: "Wählen Sie dieses, wenn {x}.", zelfde: "Gleiches Messprinzip wie das {s}.", vWand: "Woraus besteht die Behälterwand?", wand: ["Weiß ich nicht", "Metall", "Kunststoff oder Glas"], wWand: "Misst durch die Behälterwand, keine Bohrung nötig", wWandLet: "Funktioniert nur durch eine Wand aus Kunststoff oder Glas", wGoed: "Laut Dinel gut geeignet für {m}", wMits: "Bedingt geeignet für {m}", wEig: "Geeignet bei: {x}", wLet: "Nur bedingt bei: {x}", wHoog: "Machbar bei Ihrer Höhe ({h})", cipWarm: "Die Reinigung (CIP) erfolgt oft bei 70 bis 85 °C. Wählen Sie die höchste vorkommende Temperatur.", wGoedkoop: "Günstigste passende Wahl", wContact: "Misst ohne Produktberührung", wEx: "In ATEX-Ausführung lieferbar", wHeet: "Für hohe Temperaturen lieferbar", wNodig: "Preis inklusive des erforderlichen Niveaurelais", richt: "etwa {p} in Ihrer Situation", kiesDeze: "{s} wählen", wijzig: "Situation anpassen", zonder: "Ohne \"{x}\" passen {n} Serien.", adviesKeuze: "Unsere Empfehlung für Ihre Situation", nietEx: "Nicht für einen ATEX-Bereich", nietHeet: "Nicht für diese Temperatur geeignet", mailAdvies: "Diese Empfehlung ist eine erste Wahl anhand der Dinel-Tabellen. Im Zweifel mailen Sie uns gerne.",
+      onsAdvies: "Unsere Empfehlung", kopVoorwaarden: "Nur unter diesen Bedingungen", bronD: "laut Dinel", bronE: "Erläuterung von Ebora", trechter: "Mit Schalltrichter", waarom: "Warum dieses Gerät?", alternatieven: "Weitere Möglichkeiten, in der Reihenfolge unserer Empfehlung", kiesAls: "Wählen Sie dieses, wenn {x}.", zelfde: "Gleiches Messprinzip wie das {s}.", vWand: "Woraus besteht die Behälterwand?", wand: ["Weiß ich nicht", "Metall", "Kunststoff oder Glas"], wWand: "Misst durch die Behälterwand, keine Bohrung nötig", wWandLet: "Funktioniert nur durch eine Wand aus Kunststoff oder Glas", wGoed: "Laut Dinel gut geeignet für {m}", wMits: "Bedingt geeignet für {m}", wEig: "Geeignet bei: {x}", wLet: "Nur bedingt bei: {x}", wHoog: "Machbar bei Ihrer Höhe ({h})", cipWarm: "Die Reinigung (CIP) erfolgt oft bei 70 bis 85 °C. Wählen Sie die höchste vorkommende Temperatur.", wGoedkoop: "Günstigste passende Wahl", wContact: "Misst ohne Produktberührung", wEx: "In ATEX-Ausführung lieferbar", wHeet: "Für hohe Temperaturen lieferbar", wNodig: "Preis inklusive des erforderlichen Niveaurelais", richt: "etwa {p} in Ihrer Situation", kiesDeze: "{s} wählen", wijzig: "Situation anpassen", zonder: "Ohne \"{x}\" passen {n} Serien.", adviesKeuze: "Unsere Empfehlung für Ihre Situation", nietEx: "Nicht für einen ATEX-Bereich", nietHeet: "Nicht für diese Temperatur geeignet", mailAdvies: "Diese Empfehlung ist eine erste Wahl anhand der Dinel-Tabellen. Im Zweifel mailen Sie uns gerne.",
       opnieuw: "Neu beginnen", mailOns: "Fragen? Mailen Sie uns", distributeur: "Distributor von", titel: "Dinel-Konfigurator",
       sub: "Konfigurieren Sie Ihr Füllstandmessgerät, Ihren Füllstandschalter oder Sensor, mit Bestellcode und Preis", vorige: "← Vorheriger Schritt", voet: "Produktdaten: Dinel, Preisliste {j}",
       offlineTitel: "Vorübergehend nicht verfügbar", offline: "Der Konfigurator konnte nicht geladen werden. Mailen Sie uns gerne: ", bestelcode: "Bestellcode", prijs: "Preis", verder: "Weiter",
@@ -342,10 +342,13 @@
   const eigNamen = (l) => l.map((e) => klein(lab(e.naam))).join(" · ");
   function geschiktVoor(m, s) {
     if (s.doel && m.doel !== s.doel || s.ex && !m.atex || s.contactloos && !m.contactloos || s.wand === "metaal" && m.doorwand || med() && !oordeel(m)) return false;
-    if (!data.eigenschappen.every((e) => !s.eig.has(e.id) || e.series[m.id] > 0)) return false;
+    // 0 = Dinel raadt het af; geen oordeel (undefined) = wel tonen, met de voorwaarde "navragen". Behalve bij explosief stof.
+    if (m.doel !== "overig" && !data.eigenschappen.every((e) => !s.eig.has(e.id) || e.series[m.id] > 0 || e.series[m.id] === undefined && !e.id.startsWith("flammable"))) return false;
     return !(s.temp > m.tmax) || (segm(m, "perf") || { opties: [] }).opties.some((o) => o.code.includes("T"));
   }
   const perfPast = (m, s, code) => (code[0] === "X") === !!s.ex && code.includes("T") === s.temp > m.tmax;
+  const hygienisch = (s) => [...s.eig].some((i) => i.startsWith("hygienic"));
+  const triClamp = (m) => (segm(m, "proc") || { opties: [] }).opties.some((o) => o.code.startsWith("Cl"));
   function voorbeeld(m, s) {          // goedkoopste uitvoering die bij de situatie past: {x, prijs, w}; null = kan niet
     const meten = m.doel === "meten", h = meten ? s.hoog || 1 : 0, perf = segm(m, "perf"), els = segm(m, "el");
     let beste = null;
@@ -359,7 +362,8 @@
       if (p && p.vast) { if (meten) return; x.E = p.vast[0].mm; } else if (p) { if (h * 1000 > p.max) return; x.E = Math.max(p.min, h * 1000); }
       for (const g of m.segmenten) {
         if (x[g.key] != null) continue;
-        const l = g.opties.filter((o) => mogelijk(m, g.key, o, x) && (g.key !== "bereikmax" || parseInt(o.code, 10) >= h)).sort((a, b) => (optiePrijs(a, x) == null ? 1e9 : optiePrijs(a, x)) - (optiePrijs(b, x) == null ? 1e9 : optiePrijs(b, x)));
+        const cl = g.key === "proc" && hygienisch(s) && g.opties.some((o) => o.code.startsWith("Cl") && mogelijk(m, g.key, o, x));      // hygiënisch: met Tri-Clamp
+        const l = g.opties.filter((o) => mogelijk(m, g.key, o, x) && (!cl || o.code.startsWith("Cl")) && (g.key !== "bereikmax" || parseInt(o.code, 10) >= h)).sort((a, b) => (optiePrijs(a, x) == null ? 1e9 : optiePrijs(a, x)) - (optiePrijs(b, x) == null ? 1e9 : optiePrijs(b, x)));
         if (!l.length) return;
         x[g.key] = l[0].code;
       }
@@ -384,11 +388,11 @@
       const v = voorbeeld(m, s);
       if (!v) return;
       const eig = data.eigenschappen.filter((e) => s.eig.has(e.id));
-      uit.push({ m, x: v.x, prijs: v.prijs, w: v.w, goed: eig.filter((e) => e.series[m.id] === 2), mits: eig.filter((e) => e.series[m.id] === 1), voorkeur: !!vk && m.doel === "meten" === (data.modellen.find((q) => q.id === vk.series[0]).doel === "meten") && vk.series.includes(m.id), principe: data.principes.find((q) => q.series.includes(m.id)) });
+      uit.push({ m, x: v.x, prijs: v.prijs, w: v.w, goed: eig.filter((e) => e.series[m.id] === 2), mits: eig.filter((e) => e.series[m.id] !== 2), voorkeur: !!vk && m.doel === "meten" === (data.modellen.find((q) => q.id === vk.series[0]).doel === "meten") && vk.series.includes(m.id), principe: data.principes.find((q) => q.series.includes(m.id)) });
     });
-    // volgorde: 1 zo min mogelijk voorwaarden, 2 gemaakt voor deze toepassing, 3 eerst van elk meetprincipe de voordeligste, 4 prijs
+    // volgorde: 1 zo min mogelijk voorwaarden (geen oordeel van Dinel telt dubbel, hygiënisch zonder Tri-Clamp half), 2 gemaakt voor deze toepassing, 3 eerst van elk meetprincipe de voordeligste, 4 prijs
     const p = (c) => (c.prijs == null ? 1e9 : c.prijs);
-    uit.forEach((c) => { c.straf = c.mits.length + (c.w === 1 ? 1 : 0) + (c.m.doorwand && s.wand !== "kunststof" ? 1 : 0); });
+    uit.forEach((c) => { c.straf = c.mits.reduce((n, e) => n + (e.series[c.m.id] === 1 ? 1 : 2), 0) + (hygienisch(s) && !triClamp(c.m) && !c.m.doorwand ? 0.5 : 0) + (c.w === 1 ? 1 : 0) + (c.m.doorwand && s.wand !== "kunststof" ? 1 : 0); });
     uit.sort((a, b) => a.straf - b.straf || b.voorkeur - a.voorkeur || p(a) - p(b));
     uit.forEach((c, i) => { c.broer = uit.slice(0, i).find((q) => q.principe === c.principe) || null; });
     return uit.sort((a, b) => a.straf - b.straf || b.voorkeur - a.voorkeur || !!a.broer - !!b.broer || p(a) - p(b));
@@ -434,7 +438,7 @@
     if (sit.ex) r.push("ATEX");
     if (sit.contactloos) r.push(klein(t("contactloos")));
     if (sit.doel === "schakelen" && sit.wand) r.push(t("vWand").replace("?", "") + ": " + t("wand")[sit.wand === "metaal" ? 1 : 2].toLowerCase());
-    const e = data.eigenschappen.filter((q) => sit.eig.has(q.id));
+    const e = sit.doel === "overig" ? [] : data.eigenschappen.filter((q) => sit.eig.has(q.id));
     if (e.length) r.push(eigNamen(e));
     return r.join(", ");
   }
@@ -446,25 +450,40 @@
   function kiesSerie(m, x) {
     if (S.intern && laatsteAdvies && med()) vraagServer("api/advies-gekozen", { advies: adviesInfo(m.id) }).catch(() => { /* logboek mag nooit in de weg zitten */ }); if (model !== m) { model = m; k = {}; toe = new Set(); toeGezien = false; opschonen(); } adviesX = x || null; volgende(); }
   const prijsMeta = (c) => (S.toonPrijs && c.prijs != null ? " · " + t("richt", { p: euro(verkoop(Math.round(c.prijs))).replace(/[.,]00$/, "").replace(" ", "\u00a0") }) : "");
+  // ── wat betekent "onder voorwaarden"? uitleg per medium, elektrode en bijzonderheid (dinel_voorwaarden.py) ──
+  function voorwaarden(m, elCode) {
+    const v = data.voorwaarden, uit = [], zet = (kop, n) => { if (n == null) return; const [bron, x] = v.tekst[n]; const al = uit.find((u) => u.tekst === lab(x)); if (al) al.kop += ", " + klein(kop); else uit.push({ kop, tekst: lab(x), bron }); };
+    if (med()) {
+      const rij = med().rij, w = elCode == null ? oordeel(m) : oordeel(m, elCode);
+      const dubbel = rij === "zuur" && data.eigenschappen.some((e) => e.id.startsWith("aggressive") && sit.eig.has(e.id) && e.series[m.id] === 1);      // zelfde voorwaarde staat al bij 'Sterke zuren'
+      if (dubbel) { /* zie hieronder */ } else if (oordeel(m) === 1) zet(lab(med().naam), (v.medium[m.id] || {})[rij]);
+      else if (w === 1) zet(lab(segm(m, "el").titel) + " " + elCode, ((v.el[m.id] || {})[rij] || {})[elCode]);
+    }
+    if (["ULM-70", "ULM-54"].includes(m.id) && data.eigenschappen.some((e) => sit.eig.has(e.id) && e.series[m.id] > 0)) zet(t("trechter"), v.trechter);
+    if (m.doel !== "overig") data.eigenschappen.forEach((e) => { if (sit.eig.has(e.id) && e.series[m.id] !== 2 && e.series[m.id] !== 0) zet(lab(e.naam), e.series[m.id] === 1 ? (v.eig[m.id] || {})[e.id] : v.onbekend); });
+    return uit;
+  }
+  const voorwaardeRegels = (l) => l.map((x) => { const r = el("span", "pm-regel pm-min"), s2 = el("span"); s2.append(el("strong", null, x.kop + ": "), x.tekst + " ", el("em", "bron-merk", "(" + t("bron" + x.bron) + ")")); r.append(el("span", "pm-teken", "!"), s2); return r; });
+  const voorwaardeBlok = (l) => (l.length ? [el("span", "voorwaarde-kop", t("kopVoorwaarden") + ":"), ...voorwaardeRegels(l)] : []);
   function redenen(c, eerste, alle) {
     const ja = [], let_ = [];
-    (c.w === 2 ? ja : let_).push(t(c.w === 2 ? "wGoed" : "wMits", { m: medNaam() }));
+    if (c.w === 2) ja.push(t("wGoed", { m: medNaam() }));
+    let_.push(...voorwaarden(c.m, c.x.el));
     if (c.voorkeur) ja.push(lab(data.voorkeur[med().rij].tekst));
     if (c.goed.length) ja.push(t("wEig", { x: eigNamen(c.goed) }));
     if (sit.contactloos) ja.push(t("wContact"));
-    if (c.m.doorwand) (sit.wand === "kunststof" ? ja : let_).push(t(sit.wand === "kunststof" ? "wWand" : "wWandLet"));
+    if (c.m.doorwand) { if (sit.wand === "kunststof") ja.push(t("wWand")); else if (!let_.length) let_.push({ kop: t("vWand").replace("?", ""), tekst: t("wWandLet"), bron: "D" }); }
     if (sit.ex) ja.push(t("wEx"));
     if (sit.temp > c.m.tmax) ja.push(t("wHeet"));
     if (sit.doel === "meten" && sit.hoog) ja.push(t("wHoog", { h: klein(hoogteTekst(sit.hoog)) }));
     if (eerste && c.prijs != null && alle.length > 1 && alle.every((a) => a.prijs == null || a.prijs >= c.prijs)) ja.push(t("wGoedkoop"));
     if (c.m.nodig) ja.push(t("wNodig"));
-    if (c.mits.length) let_.push(t("wLet", { x: eigNamen(c.mits) }));
     return { ja, let_ };
   }
   const regels = (cls, teken, l) => l.map((x) => { const r = el("span", "pm-regel pm-" + cls); r.append(el("span", "pm-teken", teken), el("span", null, x)); return r; });
   function tekenAdvies(doos) {
     const alle = rangschik(sit), top = alle[0];
-    if (S.intern) laatsteAdvies = alle.map((c) => ({ serie: c.m.id, uitvoering: codeVan(c.m, c.x), prijs: c.prijs == null ? null : Math.round(c.prijs), let_op: redenen(c, false, alle).let_ }));
+    if (S.intern) laatsteAdvies = alle.map((c) => ({ serie: c.m.id, uitvoering: codeVan(c.m, c.x), prijs: c.prijs == null ? null : Math.round(c.prijs), let_op: redenen(c, false, alle).let_.map((x) => x.kop + ": " + x.tekst + " (" + t("bron" + x.bron) + ")") }));
     uitleg(lab(med().naam) + ". " + sitTekst() + ".");
     const w = el("button", "link-knop", t("wijzig")); w.type = "button"; w.onclick = () => { stap = "situatie"; teken(); };
     doos.append(w);
@@ -482,16 +501,18 @@
     kop.append(tekst);
     const b = el("button", "knop-verder", t("kiesDeze", { s: top.m.id })); b.type = "button"; b.onclick = () => kiesSerie(top.m, top.x);
     const kol = el("div", "advies-kolommen"), l1 = el("div"), l2 = el("div");
-    l1.append(el("h4", null, t("waarom")), ...regels("plus", "✓", r.ja), ...regels("min", "!", r.let_));
+    l1.append(el("h4", null, t("waarom")), ...regels("plus", "✓", r.ja));
     l2.append(el("h4", null, t("min")), ...regels("min", "−", top.m.plusmin.min.map(lab)));
-    kol.append(l1, l2); a.append(kop, kol, b); doos.append(a);
+    kol.append(l1, l2); a.append(kop, kol);
+    if (r.let_.length) { const vb = el("div", "voorwaarde-vak"); vb.append(...voorwaardeBlok(r.let_)); a.append(vb); }
+    a.append(b); doos.append(a);
     // alle andere mogelijkheden, open en genummerd in volgorde van voorkeur (Frank 25-12)
     if (alle.length > 1) doos.append(el("div", "groep", t("alternatieven")));
     alle.slice(1).forEach((c, n) => {
       const uitl = c.broer ? t("zelfde", { s: c.broer.m.id }) : t("kiesAls", { x: lab(c.principe.kies) });
       const kt = kaart("Dinel " + c.m.id, uitl, model === c.m, () => kiesSerie(c.m, c.x), { code: String(n + 2), media: c.m.foto, meta: lab(c.m.naam) + prijsMeta(c) }), d = kt.querySelector(".details"), r2 = redenen(c, false, alle);
       const plus = r2.ja.filter((x) => c.voorkeur && x === lab(data.voorkeur[med().rij].tekst)).concat(c.m.plusmin.plus.map(lab)).slice(0, 2);
-      d.append(...regels("plus", "+", plus), ...regels("min", "!", r2.let_), ...(r2.let_.length ? [] : regels("min", "−", c.m.plusmin.min.slice(0, 1).map(lab))));
+      d.append(...regels("plus", "+", plus), ...voorwaardeBlok(r2.let_), ...(r2.let_.length ? [] : regels("min", "−", c.m.plusmin.min.slice(0, 1).map(lab))));
       doos.append(kt);
     });
     doos.append(principesBlok(), el("p", "prijs-noot", t("mailAdvies") + " " + t("bron")));
@@ -503,7 +524,7 @@
     const w = el("button", "link-knop", t("wijzig")); w.type = "button"; w.onclick = () => { stap = "situatie"; teken(); };
     doos.append(w, principesBlok());
     const r = el("div", "opties raster-2"), ms = data.modellen.filter((m) => geschiktVoor(m, sit) && (sit.doel === "overig" || voorbeeld(m, sit)));
-    const zet = (titel, lijst) => { if (!lijst.length) return; r.append(el("div", "groep", titel)); lijst.forEach((m) => r.append(kaart("Dinel " + m.id, lab(m.tekst), model === m, () => kiesSerie(m, null), { media: m.foto, plusmin: m.plusmin, meta: lab(m.naam) + (m.atex ? " · ATEX" : "") + (S.toonPrijs && m.vanaf ? " · " + t("vanaf") + " " + euro(m.vanaf) : "") }))); };
+    const zet = (titel, lijst) => { if (!lijst.length) return; r.append(el("div", "groep", titel)); lijst.forEach((m) => { const kt = kaart("Dinel " + m.id, lab(m.tekst), model === m, () => kiesSerie(m, null), { media: m.foto, plusmin: m.plusmin, meta: lab(m.naam) + (m.atex ? " · ATEX" : "") + (S.toonPrijs && m.vanaf ? " · " + t("vanaf") + " " + euro(m.vanaf) : "") }); kt.querySelector(".details").append(...voorwaardeBlok(med() ? voorwaarden(m) : [])); r.append(kt); }); };
     if (med()) { zet(t("goed", { m: medNaam() }), ms.filter((m) => oordeel(m) === 2)); zet(t("redelijk", { m: medNaam() }), ms.filter((m) => oordeel(m) === 1)); }
     else data.groepen.forEach((g) => zet(lab(g.naam), ms.filter((m) => m.groep === g.id)));
     if (!ms.length) r.append(el("p", "prijs-noot", t("geenSerie")));
@@ -523,8 +544,10 @@
       const advies = !!adviesX && ["perf", "el", "bereikmax"].includes(s.key) && adviesX[s.key] === o.code && vrij.length > 1;
       const veto = s.key !== "perf" ? "" : sit.ex && o.code[0] !== "X" ? t("nietEx") : sit.temp > model.tmax && !o.code.includes("T") ? t("nietHeet") : "";
       const kan = vrij.includes(o) && !veto, d = optiePrijs(o, Object.assign({}, k, { [s.key]: o.code })) - laagst;
-      doos.append(kaart(lab(o.label), advies ? t("adviesKeuze") : w == null ? "" : t(["nietVoor", "mits", "voor"][w], { m: medNaam() }), k[s.key] === o.code, () => { k[s.key] = o.code; k = Object.assign(eerder(s.key), { [s.key]: o.code }, later(s.key)); opschonen(); volgende(); },
-        { code: o.code, omsKlasse: advies ? "oordeel-advies" : w == null ? "" : "oordeel-" + w, blok: kan ? "" : veto || t("nietMogelijk"), prijs: !S.toonPrijs || !kan || !verschil ? "" : d < 0.005 ? t("geenMeerprijs") : "+ " + euro(verkoop(d)) }));
+      const kt = kaart(lab(o.label), advies ? t("adviesKeuze") : w == null ? "" : t(["nietVoor", "mits", "voor"][w], { m: medNaam() }), k[s.key] === o.code, () => { k[s.key] = o.code; k = Object.assign(eerder(s.key), { [s.key]: o.code }, later(s.key)); opschonen(); volgende(); },
+        { code: o.code, omsKlasse: advies ? "oordeel-advies" : w == null ? "" : "oordeel-" + w, blok: kan ? "" : veto || t("nietMogelijk"), prijs: !S.toonPrijs || !kan || !verschil ? "" : d < 0.005 ? t("geenMeerprijs") : "+ " + euro(verkoop(d)) });
+      if (w === 1 && kan) { const n = oordeel(model) === 1 ? (data.voorwaarden.medium[model.id] || {})[mm.rij] : ((data.voorwaarden.el[model.id] || {})[mm.rij] || {})[o.code]; if (n != null) { const [bron, x] = data.voorwaarden.tekst[n]; kt.querySelector(".details").append(...voorwaardeRegels([{ kop: t("kopVoorwaarden"), tekst: lab(x), bron }])); } }
+      doos.append(kt);
     });
   }
   function eerder(key) { const x = {}; for (const s of model.segmenten) { if (s.key === key) break; if (k[s.key] != null) x[s.key] = k[s.key]; } return x; }
@@ -616,7 +639,9 @@
     const ws = data.webshop[c];
     if (ws && S.artikelUrl) { const b = el("div", "webshop-blok"), a = el("a", "knop-bestellen", t("directKnop")); a.href = S.artikelUrl.replace("{id}", ws.id); a.target = "_top"; b.append(el("p", null, t("direct") + " (" + ws.code + ")."), a); ks.append(b); }
     const w = med() && k.el != null ? oordeel(model, k.el) : null;
-    if (w === 0 || w === 1) kn.after(el("p", "let-op", t("controle", { m: medNaam(), n: t(w ? "voorwaarden" : "nietGeschikt") })));
+    const vw = med() ? voorwaarden(model, k.el) : [];
+    if (vw.length) { const vb = el("div", "voorwaarde-vak"); vb.append(...voorwaardeBlok(vw)); kn.after(vb); }
+    if (w === 0 || (w === 1 && !vw.length)) kn.after(el("p", "let-op", t("controle", { m: medNaam(), n: t(w ? "voorwaarden" : "nietGeschikt") })));
     const pr = data.principes.find((q) => q.series.includes(model.id));
     ks.append(el("div", "groep", t("plus") + " / " + t("min").toLowerCase()), plusMin(model.plusmin));
     if (pr) ks.append(uitklap(lab(pr.naam), false, (d) => d.append(plusMin(pr))));
@@ -750,6 +775,7 @@
     const p = prijsTotaal(), r = ["Dinel-configurator, aanvraag " + ref, "", "Bestelcode: " + codeVan(model, k)];
     samenvatting().forEach(([a, b]) => r.push(a + ": " + b));
     gekozenToe().forEach((a) => r.push("Toebehoren: " + a.code + " (" + lab(a.label) + ")"));
+    if (med()) voorwaarden(model, k.el).forEach((x) => r.push("Voorwaarde " + x.kop + ": " + x.tekst + " (" + t("bron" + x.bron) + ")"));
     r.push("Prijs " + data.prijsjaar + ": " + (p == null ? "op aanvraag" : euro(p) + " excl. btw (Ebora-verkoopprijs)"));
     if (data.webshop[codeVan(model, k)]) r.push("Staat in de webshop: artikel " + data.webshop[codeVan(model, k)].code);
     taal = oud;

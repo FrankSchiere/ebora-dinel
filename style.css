@@ -452,3 +452,9 @@ textarea.form-invoer { min-height: 140px; resize: vertical; }
 .uitkomst-intern p { white-space: pre-line; margin: 10px 0 0; overflow-wrap: anywhere; }
 .uitkomst-intern .gelukt { color: #047857; font-weight: 700; }
 .uitkomst-intern .mislukt { color: #b4233c; font-weight: 700; }
+
+/* uitleg bij "onder voorwaarden" */
+.voorwaarde-vak { background: #fffbeb; border: 1px solid #fde68a; border-radius: 12px; padding: 12px 14px; margin: 0 0 16px; }
+.voorwaarde-kop { display: block; margin-top: 8px; font-size: .86rem; font-weight: 700; color: #92400e; }
+.voorwaarde-vak .voorwaarde-kop { margin-top: 0; }
+.bron-merk { color: var(--zacht); font-size: .95em; }

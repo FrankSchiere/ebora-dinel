@@ -374,3 +374,23 @@ textarea.form-invoer { min-height: 140px; resize: vertical; }
 .logo-merk-tekst { font-size: 22px; font-weight: 800; letter-spacing: .02em; color: var(--donker); }
 .samenvatting-kaart .link-knop { margin: 2px 0 10px; }
 .kaart:focus-visible, .stapblok:focus-visible, .bereik-suggesties button:focus-visible { outline: 3px solid var(--primair); outline-offset: 2px; }
+
+/* branche, medium, voor- en nadelen */
+.zoekrij { margin-bottom: 0; }
+.zoekrij .form-invoer { width: 100%; }
+.opties .opties { padding-top: 0; }
+.opties .opties:empty, .opties .opties[hidden] { display: none; }
+.opties > .link-knop { margin-top: 18px; }
+.uitklap { grid-column: 1 / -1; border: 1px solid var(--rand); border-radius: 14px; padding: 12px 16px; background: var(--vlak-2); margin-bottom: 4px; }
+.uitklap summary { cursor: pointer; font-weight: 700; }
+.uitklap > :not(summary) { margin-top: 12px; }
+.principes { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 20px; }
+.plusmin { display: block; margin-top: 8px; }
+.pm-regel { display: flex; gap: 7px; font-size: .84rem; line-height: 1.4; margin-top: 3px; color: var(--tekst); font-weight: 400; }
+.pm-teken { flex: none; width: 12px; font-weight: 800; }
+.pm-plus .pm-teken { color: #047857; }
+.pm-min .pm-teken { color: #b4233c; }
+.oordeel-2 { color: #047857; font-weight: 700; }
+.oordeel-1 { color: #92400e; font-weight: 700; }
+.oordeel-0 { color: #b4233c; font-weight: 700; }
+.let-op { background: #fef3c7; color: #78350f; border-radius: 10px; padding: 10px 14px; font-size: .88rem; margin-bottom: 14px; }

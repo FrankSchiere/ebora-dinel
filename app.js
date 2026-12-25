@@ -12,7 +12,10 @@
       opnieuw: "Opnieuw beginnen", mailOns: "Vragen? Mail ons", distributeur: "Distributeur van", titel: "Dinel-configurator",
       sub: "Stel uw niveaumeter, niveauschakelaar of sensor samen, met bestelcode en prijs", vorige: "← Vorige stap", voet: "Productgegevens: Dinel, prijslijst {j}",
       offlineTitel: "Tijdelijk niet beschikbaar", offline: "De configurator kon niet laden. Mail ons gerust: ", bestelcode: "Bestelcode", prijs: "Prijs", verder: "Verder",
-      kiesSerie: "Welke meting heeft u nodig?", alles: "Alles", doel: "Doel", medium: "Medium", exzone: "Alleen ATEX", geenSerie: "Geen serie past bij deze keuzes. Zet een filter uit of mail ons.",
+      kiesSerie: "Kies een serie", alles: "Alles", doel: "Doel", medium: "Medium", branche: "In welke branche gaat u meten?", brancheKort: "Branche", kiesMedium: "Wat gaat u meten?", zoek: "Of zoek direct uw medium, bijvoorbeeld melk of diesel",
+      zoekLeeg: "Niet gevonden. Kies een branche of ga naar alle series.", alleSeries: "Alle series bekijken", anders: "Mijn medium staat er niet bij", goed: "Goed geschikt voor {m}", redelijk: "Onder voorwaarden geschikt voor {m}", voor: "Aanbevolen voor {m}", mits: "Onder voorwaarden voor {m}", nietVoor: "Niet geschikt voor {m}",
+      bijzonder: "Bijzonderheden van uw tank of medium", bijzonderNoot: "U ziet alleen series die Dinel hiervoor geschikt vindt.", principes: "Vergelijk de meetprincipes", plus: "Voordelen", min: "Nadelen", brandbaar: "{m} is brandbaar. Hangt de sensor in een explosiegevaarlijke zone, kies dan een ATEX-uitvoering.", stofex: "Stof van {m} kan explosief zijn. Hangt de sensor in een explosiegevaarlijke zone, kies dan een ATEX-uitvoering.",
+      controle: "Let op: Dinel noemt deze elektrode voor {m} {n}. Wij kijken graag met u mee.", nietGeschikt: "niet geschikt", voorwaarden: "alleen onder voorwaarden geschikt", bron: "Geschiktheid volgens de toepassingentabel van Dinel. Eigenschappen van het medium zijn een indicatie.", voeding: "Voeding en uitlezing", montage: "Montage en aansluiting", exzone: "Alleen ATEX", geenSerie: "Geen serie past bij deze keuzes. Zet een filter uit of mail ons.",
       vanaf: "vanaf", geenMeerprijs: "geen meerprijs", nietMogelijk: "Niet mogelijk met uw eerdere keuze", opAanvraag: "prijs op aanvraag", exBtw: "excl. btw",
       lengteUitleg: "Vul de lengte in, van {a} tot {b} mm.", lengteVast: "Kies een lengte.", bereikUitleg: "Vul het meetbereik in, van {a} tot {b} meter.",
       bereikStap: "Kies een standaardbereik, of vul een ander bereik in (van {a} tot {b} meter, meerprijs {p}).", bereikFabriek: "Zonder instelmogelijkheid ligt het bereik af fabriek vast. Vul de maximale afstand in, van {a} tot {b} meter.",
@@ -29,7 +32,10 @@
       opnieuw: "Start again", mailOns: "Questions? Mail us", distributeur: "Distributor of", titel: "Dinel configurator",
       sub: "Configure your level meter, level switch or sensor, with order code and price", vorige: "← Previous step", voet: "Product data: Dinel, price list {j}",
       offlineTitel: "Temporarily unavailable", offline: "The configurator could not load. Please mail us: ", bestelcode: "Order code", prijs: "Price", verder: "Continue",
-      kiesSerie: "What do you need to measure?", alles: "All", doel: "Purpose", medium: "Medium", exzone: "ATEX only", geenSerie: "No series matches these choices. Switch off a filter or mail us.",
+      kiesSerie: "Choose a series", alles: "All", doel: "Purpose", medium: "Medium", branche: "In which industry will you measure?", brancheKort: "Industry", kiesMedium: "What will you measure?", zoek: "Or search your medium directly, for example milk or diesel",
+      zoekLeeg: "Not found. Choose an industry or go to all series.", alleSeries: "View all series", anders: "My medium is not listed", goed: "Well suited for {m}", redelijk: "Conditionally suitable for {m}", voor: "Recommended for {m}", mits: "Conditional for {m}", nietVoor: "Not suitable for {m}",
+      bijzonder: "Special conditions of your tank or medium", bijzonderNoot: "Only series that Dinel considers suitable are shown.", principes: "Compare the measuring principles", plus: "Advantages", min: "Disadvantages", brandbaar: "{m} is flammable. If the sensor is in a hazardous area, choose an ATEX version.", stofex: "Dust of {m} may be explosive. If the sensor is in a hazardous area, choose an ATEX version.",
+      controle: "Please note: Dinel rates this electrode for {m} as {n}. We are happy to advise.", nietGeschikt: "not suitable", voorwaarden: "only conditionally suitable", bron: "Suitability according to the Dinel application table. Medium properties are indicative.", voeding: "Supply and display", montage: "Mounting and connection", exzone: "ATEX only", geenSerie: "No series matches these choices. Switch off a filter or mail us.",
       vanaf: "from", geenMeerprijs: "no surcharge", nietMogelijk: "Not possible with your earlier choice", opAanvraag: "price on request", exBtw: "excl. VAT",
       lengteUitleg: "Enter the length, from {a} to {b} mm.", lengteVast: "Choose a length.", bereikUitleg: "Enter the measuring range, from {a} to {b} metres.",
       bereikStap: "Choose a standard range, or enter another range (from {a} to {b} metres, surcharge {p}).", bereikFabriek: "Without set-up controls the range is fixed at the factory. Enter the maximum distance, from {a} to {b} metres.",
@@ -46,7 +52,10 @@
       opnieuw: "Neu beginnen", mailOns: "Fragen? Mailen Sie uns", distributeur: "Distributor von", titel: "Dinel-Konfigurator",
       sub: "Konfigurieren Sie Ihr Füllstandmessgerät, Ihren Füllstandschalter oder Sensor, mit Bestellcode und Preis", vorige: "← Vorheriger Schritt", voet: "Produktdaten: Dinel, Preisliste {j}",
       offlineTitel: "Vorübergehend nicht verfügbar", offline: "Der Konfigurator konnte nicht geladen werden. Mailen Sie uns gerne: ", bestelcode: "Bestellcode", prijs: "Preis", verder: "Weiter",
-      kiesSerie: "Was möchten Sie messen?", alles: "Alle", doel: "Zweck", medium: "Medium", exzone: "Nur ATEX", geenSerie: "Keine Serie passt zu dieser Auswahl. Schalten Sie einen Filter aus oder mailen Sie uns.",
+      kiesSerie: "Wählen Sie eine Serie", alles: "Alle", doel: "Zweck", medium: "Medium", branche: "In welcher Branche messen Sie?", brancheKort: "Branche", kiesMedium: "Was möchten Sie messen?", zoek: "Oder suchen Sie direkt Ihr Medium, zum Beispiel Milch oder Diesel",
+      zoekLeeg: "Nicht gefunden. Wählen Sie eine Branche oder alle Serien.", alleSeries: "Alle Serien ansehen", anders: "Mein Medium ist nicht dabei", goed: "Gut geeignet für {m}", redelijk: "Bedingt geeignet für {m}", voor: "Empfohlen für {m}", mits: "Bedingt für {m}", nietVoor: "Nicht geeignet für {m}",
+      bijzonder: "Besonderheiten Ihres Behälters oder Mediums", bijzonderNoot: "Es werden nur Serien gezeigt, die Dinel dafür als geeignet einstuft.", principes: "Messprinzipien vergleichen", plus: "Vorteile", min: "Nachteile", brandbaar: "{m} ist entzündlich. Befindet sich der Sensor in einem explosionsgefährdeten Bereich, wählen Sie eine ATEX-Ausführung.", stofex: "Staub von {m} kann explosionsfähig sein. Befindet sich der Sensor in einem explosionsgefährdeten Bereich, wählen Sie eine ATEX-Ausführung.",
+      controle: "Bitte beachten: Dinel stuft diese Elektrode für {m} als {n} ein. Wir beraten Sie gerne.", nietGeschikt: "nicht geeignet", voorwaarden: "nur bedingt geeignet", bron: "Eignung gemäß der Anwendungstabelle von Dinel. Medieneigenschaften sind Richtwerte.", voeding: "Versorgung und Anzeige", montage: "Montage und Anschluss", exzone: "Nur ATEX", geenSerie: "Keine Serie passt zu dieser Auswahl. Schalten Sie einen Filter aus oder mailen Sie uns.",
       vanaf: "ab", geenMeerprijs: "ohne Aufpreis", nietMogelijk: "Mit Ihrer vorherigen Auswahl nicht möglich", opAanvraag: "Preis auf Anfrage", exBtw: "zzgl. MwSt.",
       lengteUitleg: "Geben Sie die Länge ein, von {a} bis {b} mm.", lengteVast: "Wählen Sie eine Länge.", bereikUitleg: "Geben Sie den Messbereich ein, von {a} bis {b} Meter.",
       bereikStap: "Wählen Sie einen Standardbereich oder geben Sie einen anderen ein (von {a} bis {b} Meter, Aufpreis {p}).", bereikFabriek: "Ohne Einstellelemente ist der Bereich ab Werk fest. Geben Sie den maximalen Abstand ein, von {a} bis {b} Meter.",
@@ -60,8 +69,9 @@
       bedanktTekst: "Ihre Anfrage wurde gesendet (Referenz {r}). Sie erhalten schnellstmöglich ein Angebot von uns.", mislukt: "Senden fehlgeschlagen",
     },
   };
-  let data = null, taal = "nl", model = null, k = {}, toe = new Set(), toeGezien = false, stap = "model";
-  const filter = { doel: "", medium: "", ex: false };
+  let data = null, taal = "nl", model = null, k = {}, toe = new Set(), toeGezien = false, stap = "branche";
+  let branche = null, medium = null, zoekterm = "";      // null = nog niet gekozen, "" = alle / staat er niet bij
+  const filter = { doel: "", ex: false, eig: new Set() };
   const $ = (id) => document.getElementById(id);
   const el = (tag, cls, tekst) => { const e = document.createElement(tag); if (cls) e.className = cls; if (tekst != null) e.textContent = tekst; return e; };
   const t = (s, v) => { let x = (T[taal] || T.nl)[s]; if (typeof x === "string" && v) Object.keys(v).forEach((n) => { x = x.replace("{" + n + "}", v[n]); }); return x; };
@@ -72,6 +82,10 @@
   const verkoop = rond;
 
   // ── model en rekenen (gelijk aan dinel_model.py) ──────────────────────────────────────────────
+  // ── medium: geschiktheid volgens de Dinel-toepassingentabel (2 goed, 1 onder voorwaarden, 0 niet) ──
+  const med = () => (medium ? data.media.find((m) => m.id === medium) : null);
+  const medNaam = () => { const n = lab(med().naam); return taal === "de" || /^[A-Z]{2}/.test(n) ? n : n[0].toLowerCase() + n.slice(1); };
+  const oordeel = (m, el) => { const r = (data.geschikt[med().rij] || {})[m.id]; if (!r) return el == null ? 0 : null; if (el == null) return Math.max(...Object.values(r)); return r[el] != null ? r[el] : r["*"] != null ? r["*"] : null; };
   const past = (als, x) => Object.keys(als).every((s) => als[s].includes(x[s]));
   const segm = (m, key) => m.segmenten.find((s) => s.key === key);
   const optie = (m, key, code) => { const s = segm(m, key); return s && s.opties.find((o) => o.code === code); };
@@ -128,16 +142,17 @@
 
   // ── stappen ──────────────────────────────────────────────────────────────────────────────────
   function stappen() {
-    if (!model) return ["model"];
-    const l = ["model"].concat(model.segmenten.map((s) => s.key));
+    const begin = ["branche"].concat(branche ? ["medium"] : [], ["model"]);
+    if (!model) return begin;
+    const l = begin.concat(model.segmenten.map((s) => s.key));
     if (model.lengte) l.push("E");
     if (heeftBereik(model, k)) l.push("R");
     if (heeftKabel(model, k)) l.push("K");
     if (toebehorenLijst().length) l.push("toebehoren");
     return l.concat("klaar");
   }
-  const gekozen = (s) => (s === "model" ? !!model : s === "toebehoren" ? toeGezien : s === "klaar" ? false : k[s] != null);
-  const stapTitel = (s) => (s === "model" ? t("serie") : s === "klaar" ? t("configuratie") : s === "toebehoren" ? t("toebehoren") : s === "E" ? lab(model.lengte.titel) : s === "R" ? lab(model.bereik.titel) : s === "K" ? lab(model.kabel.titel) : lab(segm(model, s).titel));
+  const gekozen = (s) => (s === "branche" ? branche != null : s === "medium" ? medium != null : s === "model" ? !!model : s === "toebehoren" ? toeGezien : s === "klaar" ? false : k[s] != null);
+  const stapTitel = (s) => (s === "branche" ? t("brancheKort") : s === "medium" ? t("medium") : s === "model" ? t("serie") : s === "klaar" ? t("configuratie") : s === "toebehoren" ? t("toebehoren") : s === "E" ? lab(model.lengte.titel) : s === "R" ? lab(model.bereik.titel) : s === "K" ? lab(model.kabel.titel) : lab(segm(model, s).titel));
   function opschonen() {              // na een wijziging: keuzes die niet meer kunnen vervallen, enige mogelijkheid invullen
     const x = {};
     model.segmenten.forEach((s) => {
@@ -184,12 +199,12 @@
       nav.append(b);
     });
     tekenCode(); tekenHeld();
-    $("terug").hidden = stap === "model";
+    $("terug").hidden = stap === "branche";
     $("stap-uitleg").hidden = true;
-    $("stap-titel").textContent = stap === "model" ? t("kiesSerie") : stapTitel(stap);
+    $("stap-titel").textContent = stap === "branche" ? t("branche") : stap === "medium" ? t("kiesMedium") : stap === "model" ? t("kiesSerie") : stapTitel(stap);
     const doos = $("opties");
     doos.textContent = ""; doos.className = "opties";
-    ({ model: tekenSeries, E: tekenLengte, R: tekenBereik, K: tekenKabel, toebehoren: tekenToebehoren, klaar: tekenKlaar }[stap] || tekenSegment)(doos);
+    ({ branche: tekenBranches, medium: tekenMedia, model: tekenSeries, E: tekenLengte, R: tekenBereik, K: tekenKabel, toebehoren: tekenToebehoren, klaar: tekenKlaar }[stap] || tekenSegment)(doos);
   }
   function uitleg(tekst) { const u = $("stap-uitleg"); u.hidden = false; u.textContent = tekst; }
   function tekenCode() {
@@ -217,7 +232,8 @@
     const d = el("div", "details"), n = el("div", "naam");
     if (x.code) n.append(el("span", "code-chip", x.code));
     n.append(titel); d.append(n);
-    if (oms) d.append(el("div", "oms", oms));
+    if (oms) d.append(el("div", "oms" + (x.omsKlasse ? " " + x.omsKlasse : ""), oms));
+    if (x.plusmin) d.append(plusMin(x.plusmin));
     if (x.meta) d.append(el("div", "model-meta", x.meta));
     if (x.blok) d.append(el("div", "blokkade", x.blok));
     b.append(d);
@@ -233,30 +249,79 @@
     opties.forEach(([c, n]) => { const b = el("button", nu === c ? "actief" : "", n); b.type = "button"; b.setAttribute("aria-pressed", nu === c ? "true" : "false"); b.onclick = () => { zet(c); teken(); }; r.append(b); });
     doos.append(r);
   }
-  function tekenSeries(doos) {
-    chips(doos, t("doel"), [["", t("alles")]].concat(data.doelen.map((d) => [d.id, lab(d.naam)])), filter.doel, (c) => { filter.doel = c; });
-    chips(doos, t("medium"), [["", t("alles")]].concat(data.media.map((d) => [d.id, lab(d.naam)])), filter.medium, (c) => { filter.medium = c; });
-    chips(doos, "ATEX", [["", t("alles")], ["ex", t("exzone")]], filter.ex ? "ex" : "", (c) => { filter.ex = !!c; });
+  function plusMin(pm) {               // spans: staat ook binnen een knop
+    const b = el("span", "plusmin");
+    [["plus", "+"], ["min", "−"]].forEach(([c, teken]) => pm[c].forEach((x) => { const r = el("span", "pm-regel pm-" + c), i = el("span", "pm-teken", teken); i.setAttribute("aria-label", t(c)); r.append(i, el("span", null, lab(x))); b.append(r); }));
+    return b;
+  }
+  function kiesBranche(b) { if (branche !== b) { branche = b; medium = null; nieuwBegin(); } volgendeStart(); }
+  function kiesMedium(m) { if (medium !== m) { medium = m; nieuwBegin(); } volgendeStart(); }
+  function nieuwBegin() { model = null; k = {}; toe = new Set(); toeGezien = false; filter.eig.clear(); filter.doel = ""; filter.ex = false; }
+  function volgendeStart() { const l = stappen(); stap = l[l.indexOf(stap) + 1]; teken(); document.querySelector(".configpaneel").scrollTop = 0; }
+  const mediumKaart = (m) => kaart(lab(m.naam), m.kenmerken.map(lab).join(" · "), medium === m.id, () => { if (!m.branches.includes(branche)) { branche = m.branches[0]; medium = null; } stap = "medium"; kiesMedium(m.id); });
+  function tekenBranches(doos) {
+    const rij = el("div", "zoekrij"), i = el("input", "form-invoer"), uit = el("div", "opties raster-2"), tegels = el("div", "opties raster-2");
+    i.type = "search"; i.placeholder = t("zoek"); i.setAttribute("aria-label", t("zoek")); i.value = zoekterm;
+    const kaal = (x) => x.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    const zoeken = () => {
+      zoekterm = i.value; uit.textContent = "";
+      const q = kaal(zoekterm.trim());
+      tegels.hidden = !!q;
+      if (!q) return;
+      const l = data.media.filter((m) => TALEN.some(([c]) => kaal(m.naam[c]).includes(q)));
+      l.slice(0, 12).forEach((m) => uit.append(mediumKaart(m)));
+      if (!l.length) uit.append(el("p", "prijs-noot", t("zoekLeeg")));
+    };
+    i.oninput = zoeken;
+    rij.append(i);
+    data.branches.forEach((b) => { const n = data.media.filter((m) => m.branches.includes(b.id)); tegels.append(kaart(lab(b.naam), n.slice(0, 4).map((m) => lab(m.naam)).join(", ") + (n.length > 4 ? " …" : ""), branche === b.id, () => kiesBranche(b.id))); });
+    const alle = el("button", "link-knop", t("alleSeries")); alle.type = "button"; alle.onclick = () => { branche = ""; medium = ""; nieuwBegin(); volgendeStart(); };
+    doos.append(rij, uit, tegels, alle);
+    zoeken();
+  }
+  function tekenMedia(doos) {
     doos.classList.add("raster-2");
-    let n = 0;
-    data.groepen.forEach((g) => {
-      const ms = data.modellen.filter((m) => m.groep === g.id && (!filter.doel || m.doel === filter.doel) && (!filter.medium || m.media.includes(filter.medium)) && (!filter.ex || m.atex));
-      if (!ms.length) return;
-      doos.append(el("div", "groep", lab(g.naam)));
-      ms.forEach((m) => { n++; doos.append(kaart("Dinel " + m.id, lab(m.tekst), model === m, () => { if (model !== m) { model = m; k = {}; toe = new Set(); toeGezien = false; opschonen(); } volgende(); },
-        { media: m.foto, meta: lab(m.naam) + (m.atex ? " · ATEX" : "") + (S.toonPrijs && m.vanaf ? " · " + t("vanaf") + " " + euro(m.vanaf) : "") })); });
-    });
-    if (!n) doos.append(el("p", "prijs-noot", t("geenSerie")));
+    data.media.filter((m) => m.branches.includes(branche)).forEach((m) => doos.append(mediumKaart(m)));
+    doos.append(kaart(t("anders"), t("alleSeries"), medium === "", () => kiesMedium("")));
+  }
+  function uitklap(titel, open, vul) { const d = el("details", "uitklap"), s = el("summary", null, titel); d.open = open; d.append(s); vul(d); return d; }
+  function tekenSeries(doos) {
+    const mm = med();
+    if (mm) uitleg(lab(mm.naam) + ": " + mm.kenmerken.map(lab).join(", ") + ". " + t("bron"));
+    chips(doos, t("doel"), [["", t("alles")]].concat(data.doelen.map((d) => [d.id, lab(d.naam)])), filter.doel, (c) => { filter.doel = c; });
+    chips(doos, "ATEX", [["", t("alles")], ["ex", t("exzone")]], filter.ex ? "ex" : "", (c) => { filter.ex = !!c; });
+    const eig = data.eigenschappen.filter((e) => !mm || mm.situatie && !e.stort || !mm.situatie && e.stort === mm.stort);
+    doos.append(uitklap(t("bijzonder"), filter.eig.size > 0, (d) => {
+      const r = el("div", "bereik-suggesties");
+      eig.forEach((e) => { const aan = filter.eig.has(e.id), b = el("button", aan ? "actief" : "", lab(e.naam)); b.type = "button"; b.setAttribute("aria-pressed", String(aan)); b.onclick = () => { if (aan) filter.eig.delete(e.id); else filter.eig.add(e.id); teken(); }; r.append(b); });
+      d.append(r, el("p", "prijs-noot", t("bijzonderNoot")));
+    }));
+    doos.append(uitklap(t("principes"), false, (d) => { const r = el("div", "principes"); data.principes.forEach((p) => { const v = el("div", "principe"); v.append(el("h4", null, lab(p.naam)), el("p", "model-meta", p.series.join(", ")), plusMin(p)); r.append(v); }); d.append(r); }));
+    doos.classList.add("raster-2");
+    const gekozenEig = data.eigenschappen.filter((e) => filter.eig.has(e.id));
+    const ms = data.modellen.filter((m) => (!filter.doel || m.doel === filter.doel) && (!filter.ex || m.atex) && gekozenEig.every((e) => e.series[m.id] > 0) && (!mm || oordeel(m) > 0));
+    const zet = (titel, lijst) => {
+      if (!lijst.length) return;
+      doos.append(el("div", "groep", titel));
+      lijst.forEach((m) => doos.append(kaart("Dinel " + m.id, lab(m.tekst), model === m, () => { if (model !== m) { model = m; k = {}; toe = new Set(); toeGezien = false; opschonen(); } volgende(); },
+        { media: m.foto, plusmin: m.plusmin, meta: lab(m.naam) + (m.atex ? " · ATEX" : "") + (S.toonPrijs && m.vanaf ? " · " + t("vanaf") + " " + euro(m.vanaf) : "") })));
+    };
+    if (mm) { zet(t("goed", { m: medNaam() }), ms.filter((m) => oordeel(m) === 2)); zet(t("redelijk", { m: medNaam() }), ms.filter((m) => oordeel(m) === 1)); }
+    else data.groepen.forEach((g) => zet(lab(g.naam), ms.filter((m) => m.groep === g.id)));
+    if (!ms.length) doos.append(el("p", "prijs-noot", t("geenSerie")));
   }
   function tekenSegment(doos) {
     const s = segm(model, stap);
     const vrij = s.opties.filter((o) => mogelijk(model, s.key, o, eerder(s.key)));
     const laagst = Math.min(...vrij.map((o) => optiePrijs(o, Object.assign({}, k, { [s.key]: o.code }))));
     const verschil = vrij.some((o) => optiePrijs(o, Object.assign({}, k, { [s.key]: o.code })) !== laagst);
+    const mm = med();
+    if (mm && s.key === "perf" && model.atex && (mm.brandbaar || mm.stofex)) uitleg(t(mm.brandbaar ? "brandbaar" : "stofex", { m: mm.brandbaar ? lab(mm.naam) : medNaam() }));
     s.opties.forEach((o) => {
+      const w = mm && s.key === "el" ? oordeel(model, o.code) : null;
       const kan = vrij.includes(o), d = optiePrijs(o, Object.assign({}, k, { [s.key]: o.code })) - laagst;
-      doos.append(kaart(lab(o.label), "", k[s.key] === o.code, () => { k[s.key] = o.code; k = Object.assign(eerder(s.key), { [s.key]: o.code }, later(s.key)); opschonen(); volgende(); },
-        { code: o.code, blok: kan ? "" : t("nietMogelijk"), prijs: !S.toonPrijs || !kan || !verschil ? "" : d < 0.005 ? t("geenMeerprijs") : "+ " + euro(verkoop(d)) }));
+      doos.append(kaart(lab(o.label), w == null ? "" : t(["nietVoor", "mits", "voor"][w], { m: medNaam() }), k[s.key] === o.code, () => { k[s.key] = o.code; k = Object.assign(eerder(s.key), { [s.key]: o.code }, later(s.key)); opschonen(); volgende(); },
+        { code: o.code, omsKlasse: w == null ? "" : "oordeel-" + w, blok: kan ? "" : t("nietMogelijk"), prijs: !S.toonPrijs || !kan || !verschil ? "" : d < 0.005 ? t("geenMeerprijs") : "+ " + euro(verkoop(d)) }));
     });
   }
   function eerder(key) { const x = {}; for (const s of model.segmenten) { if (s.key === key) break; if (k[s.key] != null) x[s.key] = k[s.key]; } return x; }
@@ -310,14 +375,16 @@
   function tekenToebehoren(doos) {
     toeGezien = true;
     uitleg(t("toebehorenUitleg"));
-    toebehorenLijst().forEach((a) => doos.append(kaart(lab(a.label), "", toe.has(a.code), () => { if (toe.has(a.code)) toe.delete(a.code); else toe.add(a.code); teken(); }, { meer: true, prijs: S.toonPrijs ? euro(verkoop(a.prijs)) : "" })));
+    let g = "";
+    toebehorenLijst().forEach((a) => { if (a.groep !== g) { g = a.groep; doos.append(el("div", "groep", t(g))); } doos.append(kaart(lab(a.label), "", toe.has(a.code), () => { if (toe.has(a.code)) toe.delete(a.code); else toe.add(a.code); teken(); }, { meer: true, prijs: S.toonPrijs ? euro(verkoop(a.prijs)) : "" })); });
     const v = el("button", "knop-verder", t("verder")); v.type = "button"; v.onclick = volgende;
     doos.append(v);
   }
 
   // ── overzicht ────────────────────────────────────────────────────────────────────────────────
   function samenvatting() {
-    const r = [[t("serie"), "Dinel " + model.id + ": " + lab(model.naam)]];
+    const r = med() ? [[t("medium"), lab(med().naam) + " (" + med().kenmerken.map(lab).join(", ") + ")"]] : [];
+    r.push([t("serie"), "Dinel " + model.id + ": " + lab(model.naam)]);
     model.segmenten.forEach((s) => r.push([lab(s.titel), lab(optie(model, s.key, k[s.key]).label)]));
     if (k.E != null) r.push([lab(model.lengte.titel), k.E + " mm"]);
     if (k.R != null) r.push([lab(model.bereik.titel), getal(k.R / 10) + " m"]);
@@ -339,6 +406,11 @@
     else { pt.append(el("span", "prijs-aanvraag", t("opAanvraag"))); ks.append(pt, el("p", "prijs-noot", t("aanvraagNoot"))); }
     const ws = data.webshop[c];
     if (ws && S.artikelUrl) { const b = el("div", "webshop-blok"), a = el("a", "knop-bestellen", t("directKnop")); a.href = S.artikelUrl.replace("{id}", ws.id); a.target = "_top"; b.append(el("p", null, t("direct") + " (" + ws.code + ")."), a); ks.append(b); }
+    const w = med() && k.el != null ? oordeel(model, k.el) : null;
+    if (w === 0 || w === 1) kn.after(el("p", "let-op", t("controle", { m: medNaam(), n: t(w ? "voorwaarden" : "nietGeschikt") })));
+    const pr = data.principes.find((q) => q.series.includes(model.id));
+    ks.append(el("div", "groep", t("plus") + " / " + t("min").toLowerCase()), plusMin(model.plusmin));
+    if (pr) ks.append(uitklap(lab(pr.naam), false, (d) => d.append(plusMin(pr))));
     if (model.specs.length) ks.append(el("div", "groep", t("kenmerken")), lijstItems(model.specs.map((s) => [lab(s[0]), lab(s[1])])));
     if (S.intern && p != null) { const lijst = rond(p * S.lijstFactor); ks.append(el("p", "prijs-noot", "Intern, zonder toebehoren: inkoop " + euro(rond(lijst * S.inkoopFactor)) + ", lijst Dinel " + euro(lijst) + ".")); }
     const ouder = new URLSearchParams(location.search).get("ouder") || "";      // contactformulier alvast laden
@@ -448,15 +520,17 @@
     taal = T[w] ? w : "en";
     vasteTeksten();
     $("taal-knop").onclick = () => { const m = $("taal-menu"); m.hidden = !m.hidden; $("taal-knop").setAttribute("aria-expanded", String(!m.hidden)); };
-    $("opnieuw").onclick = () => { model = null; k = {}; toe = new Set(); toeGezien = false; stap = "model"; filter.doel = filter.medium = ""; filter.ex = false; teken(); };
+    $("opnieuw").onclick = () => { model = null; k = {}; toe = new Set(); toeGezien = false; branche = medium = null; zoekterm = ""; nieuwBegin(); stap = "branche"; teken(); };
     $("terug").onclick = () => { const l = stappen(); stap = l[Math.max(0, l.indexOf(stap) - 1)]; teken(); };
     $("zij-mail").href = "mailto:" + S.contactEmail;
     try { const r = await fetch(S.dataUrl, { cache: "no-cache" }); if (!r.ok) throw new Error(String(r.status)); data = await r.json(); }
     catch (e) { $("offline").hidden = false; $("offline-contact").textContent = t("offline") + S.contactEmail; return; }
     window.DINEL_DATA = data;
     vasteTeksten();
+    const mq = data.media.find((x) => x.id === q.get("medium")), bq = data.branches.find((x) => x.id === q.get("branche"));
+    if (mq) { branche = mq.branches[0]; medium = mq.id; stap = "model"; } else if (bq) { branche = bq.id; stap = "medium"; }
     const m = data.modellen.find((x) => x.id === q.get("model"));
-    if (m) { model = m; opschonen(); stap = "model"; volgende(); }
+    if (m) { if (!mq) branche = medium = ""; model = m; opschonen(); stap = "model"; volgende(); }
     $("app").hidden = false;
     teken();
     if (window.parent !== window) {

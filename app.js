@@ -373,6 +373,7 @@
     const s = o.s, lijst = (x) => (Array.isArray(x) ? x.slice(0, 40) : []);
     if (medium !== o.m || branche !== o.b) { branche = o.b; medium = o.m; nieuwBegin(); }
     sit = { doel: data.doelen.some((d) => d.id === s.d) ? s.d : "", plek: ["boven", "zij"].includes(s.q) ? s.q : "", ex: s.x === true, temp: KM_TEMP.includes(s.t) ? s.t : 60, druk: DRUKKEN.includes(s.r) ? s.r : null, hoog: HOOGTES.includes(s.h) ? s.h : null, contactloos: s.c === true, wand: ["metaal", "kunststof"].includes(s.w) ? s.w : "", eig: new Set(lijst(s.e).filter((i) => data.eigenschappen.some((e) => e.id === i))) };
+    wensDoel = "";                     // een oude wens uit het zoekveld mag de overgenomen situatie niet aanvullen (samen kijken)
     if (model !== m) adviesX = null;
     sitGezien = o.g === true; model = m; k = {}; toe = new Set(); toeGezien = false;
     if (m) {

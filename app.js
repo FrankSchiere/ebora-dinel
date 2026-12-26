@@ -274,8 +274,15 @@
 
   // ── volledige bestelcode invoeren ────────────────────────────────────────────────────────────
   const schoonCode = (x) => x.trim().toUpperCase().replace(/[\u2010-\u2015]/g, "-").replace(/^DINEL\s+/, "").replace(/\s+/g, "").replace(/"/g, "");
-  function leesCode(invoer) {          // exacte Dinel-code -> {model, keuzes}, of null
-    const doel = schoonCode(invoer), ont = (x) => x.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&");
+  // schrijfwijzen van anderen: draad voluit bij ULM/ULS, G1-1/2, M12 voor de connector, E=100mm (zelfde als dinel_codes.py)
+  function andersGeschreven(x) {
+    const draad = { "01": "3/4", "02": "1", "06": "1,5", "10": "2,25" };
+    return x.replace(/G1-1\/2/g, "G1,5").replace(/G2-1\/4/g, "G2,25").replace(/E=(\d+)(MM)?/, "E$1").replace(/^((?:CLS|DLS|DLM|ULM|ULS|CPS|GPLS|HLM)-.*?)-M12(?=-|$)/, "$1-C")
+      .replace(/^(UL[MS]-(?:53|70)[^-]*-)(\d\d)-G(3\/4|1,5|2,25|1)(?=-)/, (h, a, b, g) => (draad[b] === g ? a + b + "-G" : h));
+  }
+  const leesCode = (invoer) => leesExact(schoonCode(invoer)) || leesExact(andersGeschreven(schoonCode(invoer)));
+  function leesExact(doel) {           // exacte Dinel-code -> {model, keuzes}, of null
+    const ont = (x) => x.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&");
     for (const m of data.modellen) {
       if (!doel.startsWith(schoonCode(m.id))) continue;
       const namen = [], af = m.afgeleid || {};

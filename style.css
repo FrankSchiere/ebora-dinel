@@ -498,3 +498,6 @@ textarea.form-invoer { min-height: 140px; resize: vertical; }
 .kenmerk[hidden] { display: none; }
 .kenmerk-code { font-family: ui-monospace, Consolas, monospace; font-size: 1.12rem; letter-spacing: .06em; color: var(--donker); overflow-wrap: anywhere; }
 .kenmerk .link-knop { margin: 0 0 0 14px; } .kenmerk .prijs-noot { margin: 6px 0 0; }
+.meekijken { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.meekijken label { font-weight: 600; color: var(--donker); } .meekijken .form-invoer { flex: 1 1 210px; width: auto; padding: 9px 14px; } .meekijken .knop-verder { margin: 0; padding: 10px 20px; }
+.meekijken ~ .kenmerk-label { display: inline-block; margin-top: 12px; } .meekijk-fout { margin: 6px 0 0; color: #c64061; } .meekijk-fout:empty { display: none; }

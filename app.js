@@ -687,11 +687,18 @@
     const heet = x.perf ? x.perf.includes("T") : temp > m.tmax, rij = (data.druk.max[m.id] || []).find(([soort, el]) => (soort === "*" || (soort === "t") === heet) && (!el || el.includes(x.el)));
     const punt = rij && rij[2].find(([t2]) => temp <= t2); return punt ? punt[1] : rij && data.druk.streep.includes(m.id) ? 0 : null;
   }
+  // standaard afdichting onder de sensor: null = zit er niet of geen regel voor dit product, anders bar (tussen de tabelwaarden rechtlijnig)
+  function afdMax(m, x, temp) {
+    const a = data.druk.afd; if (!med() || !a.series.includes(m.id) || /^(NPT|Cl)/.test(x.proc || "")) return null;
+    const l = a.bar[x.el === "25" ? "34" : "38"][a.soort[med().rij] || "water"]; if (!l) return -1;      // -1: Dinel noemt dit product niet bij deze afdichting
+    const i = a.temp.findIndex((g) => temp <= g); if (i < 0) return 0;
+    return Math.floor(i ? l[i - 1] + (l[i] - l[i - 1]) * (temp - a.temp[i - 1]) / (a.temp[i] - a.temp[i - 1]) : l[0]);
+  }
   const drukTekort = (m, x, s) => { if (s.druk == null) return false; const b = drukMax(m, x, s.temp); return b != null && b < s.druk; };
   const drukOnbekend = (m, x, s) => s.druk > 0 && m.doel !== "overig" && drukMax(m, x, s.temp) == null;      // Dinel noemt geen grens: wel tonen, niet als eerste keus
   const drukTekst = (w) => (w === 0 ? t("drukOpen0") : t("drukTot", { n: w }));
-  function zetDruk(w) {                // Dinel beoordeelt "druk boven 2 bar" ook als bijzonderheid: die loopt mee
-    sit.druk = sit.druk === w ? null : w; const e = data.eigenschappen.find((q) => q.id.startsWith("higher-pressure")); if (e && eigLijst().includes(e)) { if (sit.druk > 2) sit.eig.add(e.id); else sit.eig.delete(e.id); }
+  function zetDruk(w) {                // de echte grenzen vervangen Dinels grove bijzonderheid "druk boven 2 bar"
+    sit.druk = sit.druk === w ? null : w; [...sit.eig].filter((x) => x.startsWith("higher-pressure")).forEach((x) => sit.eig.delete(x));
   }
   const perfPast = (m, s, code) => (code[0] === "X") === !!s.ex && code.includes("T") === (s.temp > m.tmax || moetHeet(m, s));
   const hygienisch = (s) => [...s.eig].some((i) => i.startsWith("hygienic"));
@@ -1125,6 +1132,7 @@
     if (m.doel !== "overig") {
       const b = drukMax(m, k, sit.temp), w = sit.druk, v = { a: w == null ? "" : drukTekst(w), b: b + " bar" };
       if (b === 0) add(w > 0 ? "fout" : w === 0 ? "ok" : "let", "drukLoos", {}, naarSit); else if (b !== Infinity) { if (w == null) add("let", b == null ? "drukVraag" : "drukOpen", v, naarSit); else if (w === 0) add("ok", "drukGeen"); else if (b == null) add("let", "drukNavraag", v); else add(b < w ? "fout" : "ok", b < w ? "drukFout" : "druk", v, segm(m, "el") ? naar("el") : naarSit); }
+      const z = afdMax(m, k, sit.temp); if (w > 0 && z != null && z < w) add("let", z < 0 ? "afdVraag" : "afdLaag", { a: w + " bar", b: Math.max(z, 0) + " bar", m: medNaam() });
       if (sit.ex && w > 0 && b !== Infinity) add("let", "exDruk");
     }
     return uit;

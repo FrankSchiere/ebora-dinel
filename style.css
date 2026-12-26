@@ -523,3 +523,4 @@ body.intern { --beeld-breedte: 30%; }
   .beeldpaneel, .beeldpaneel.met-lijst { height: auto; max-height: none; padding: 16px 16px 58px; } .held-plek .held, .beeldpaneel:has(> .slim:not([hidden])) .held { width: 150px; } .samen.aan { position: static; }
   .beeldpaneel.met-lijst .serielijst { max-height: 260px; overflow-y: auto; }
 }
+@media (max-width: 760px) { .taal-menu { left: 4px; right: auto; } .zijbalk { z-index: 70; } }      /* taalknop staat links: menu naar rechts open, anders buiten beeld (Frank 26-12) */

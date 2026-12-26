@@ -1348,6 +1348,7 @@
     taal = T[w] ? w : "en";
     vasteTeksten();
     $("taal-knop").onclick = () => { const m = $("taal-menu"); m.hidden = !m.hidden; $("taal-knop").setAttribute("aria-expanded", String(!m.hidden)); };
+    document.addEventListener("click", (ev) => { if (!$("taal-menu").hidden && !ev.target.closest(".taal-keuze")) { $("taal-menu").hidden = true; $("taal-knop").setAttribute("aria-expanded", "false"); } });      // ernaast tikken sluit het menu
     $("opnieuw").onclick = () => { model = null; k = {}; toe = new Set(); toeGezien = false; branche = medium = null; zoekterm = ""; nieuwBegin(); stap = "branche"; teken(); };
     $("terug").onclick = () => { if (branche === "" && stap === "model") { branche = medium = null; nieuwBegin(); stap = "branche"; return teken(); } const l = stappen(); stap = l[Math.max(0, l.indexOf(stap) - 1)]; teken(); };
     $("zij-mail").href = "mailto:" + S.contactEmail;

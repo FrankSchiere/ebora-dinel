@@ -366,6 +366,7 @@ textarea.form-invoer { min-height: 140px; resize: vertical; }
 .uitleg-img { display: block; width: 100%; height: auto; border-radius: 12px; margin: 4px 0 10px; }
 .uitleg-lijst { margin: 0 0 8px; padding-left: 18px; font-size: .85rem; line-height: 1.5; }
 .uitleg-lijst li { margin-bottom: 3px; }
+.let-op { grid-column: 1 / -1; background: #fef3c7; color: #78350f; border-radius: 10px; padding: 10px 14px; font-size: .88rem; margin: 0; }
 
 /* Dinel-configurator: toevoegingen op de gedeelde opmaak */
 .filterrij { grid-column: 1 / -1; align-items: center; margin-bottom: 4px; }

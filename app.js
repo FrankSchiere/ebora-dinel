@@ -384,7 +384,8 @@
       toeGezien = o.z === true;
     }
     const l = stappen();
-    stap = l.includes(o.p) ? o.p : l.find((q) => !gekozen(q)) || l[l.length - 1];
+    const eerst = l.findIndex((q) => !gekozen(q)), wil = l.indexOf(o.p);      // nooit verder dan wat er is ingevuld
+    stap = l[wil < 0 || eerst >= 0 && wil > eerst ? Math.max(0, eerst) : wil];
     teken();
     if (stap !== oudeStap) document.querySelector(".configpaneel").scrollTop = 0;
     Object.keys(vak).forEach((i) => { const v = $(i); if (v) { if (v.type === "checkbox") v.checked = vak[i]; else v.value = vak[i]; } });
@@ -452,7 +453,7 @@
   }
   function samenStop() {
     if (samen.kanaal) { samen.vraag = null; samenStuur("weg"); samen.kanaal.stop(); }
-    clearInterval(samen.klok); const tweede = !!andereTaal(); samen.kanaal = null; samen.nr = ""; Object.assign(samen, samenLeeg());
+    clearInterval(samen.klok); const tweede = !!andereTaal(); samen.kanaal = null; samen.nr = ""; Object.assign(samen, samenLeeg(), { beantwoord: samen.beantwoord });      // antwoorden uit het gesprek blijven staan na ophangen
     tekenSamen(true); if (tweede) teken(); else tekenVragen();
   }
   window.addEventListener("pagehide", () => { if (samen.kanaal) samenStuur("weg"); });
@@ -520,6 +521,7 @@
 
   // ── intern: slimme vragen per stap. Het advies rekent uit welke vragen iets kunnen veranderen ──
   function pasVraagToe(id, w) {        // antwoord van de klant (of een klik van de medewerker) verwerken in de situatie
+    if (S.intern && id.startsWith("v-")) { samen.beantwoord[id] = w; if (samen.vraag && samen.vraag.i === id) { samen.vraag = null; samenStuur("leef"); } return tekenVragen(); }
     if (w === "onbekend") return;
     if (id === "plek" && ["boven", "zij"].includes(w)) sit.plek = w;
     else if (id === "doel" && doelen().some((d) => d.id === w)) sit.doel = w;
@@ -531,8 +533,15 @@
     else return;
     teken();
   }
-  const VRAAG_KNOPPEN = (id) => (id === "plek" ? ["boven", "zij"] : id === "doel" ? doelen().map((d) => d.id).filter((x) => x !== "overig") : ["ex", "los", "warm", "wand"].includes(id) || data.eigenschappen.some((e) => e.id === id) ? ["ja", "nee"] : []);
+  const VRAAG_KNOPPEN = (id) => (id === "plek" ? ["boven", "zij"] : id === "doel" ? doelen().map((d) => d.id).filter((x) => x !== "overig") : ["ex", "los", "warm", "wand"].includes(id) || id.startsWith("v-") || data.eigenschappen.some((e) => e.id === id) ? ["ja", "nee"] : []);
   const antwoordTekst = (w) => ({ ja: t("ja"), nee: t("nee"), onbekend: t("weetNiet"), boven: t("plekken")[1], zij: t("plekken")[2] }[w] || lab((data.doelen.find((d) => d.id === w) || {}).naam));
+  // verder in gesprek na de configuratie: productgroepen die bij de branche horen; stortgoed heeft eigen vragen
+  const VERDER = { voeding: ["afsluiter", "druktemp", "kijkglas"], water: ["flow", "analyse", "leiding"], chemie: ["leiding", "afsluiter", "veilig"], petro: ["slang", "veilig", "filter"], farma: ["afsluiter", "kijkglas", "druktemp"], verwarming: ["stoom", "druktemp", "veilig"], transport: ["slang", "filter", "flow"], bouw: ["slangafsluiter", "perslucht", "afsluiter"], machine: ["perslucht", "druktemp", "filter"], kunststof: ["perslucht", "slangafsluiter", "filter"] };
+  const verderVragen = () => ["v-storing"].concat((med() && med().stort ? ["slangafsluiter", "perslucht", "filter"] : VERDER[branche] || ["afsluiter", "flow", "druktemp"]).map((x) => "v-" + x), "v-project").map((id) => ({ id, verder: true, knoppen: ["ja", "nee"] }));
+  function gespreksnotitie() {
+    const r = Object.keys(samen.beantwoord).filter((id) => id.startsWith("v-")).map((id) => "- " + vraagTekst(id, "nl", "")[0] + " " + { ja: "Ja", nee: "Nee", onbekend: "Weet de klant niet" }[samen.beantwoord[id]]);
+    return ["Gespreksnotitie Dinel-configurator, " + new Date().toLocaleDateString("nl-NL"), (med() ? "Medium: " + med().naam.nl + ". " : "") + (model ? "Bestelcode: " + codeVan(model, k) : "")].concat(r).join("\n");
+  }
   let vraagKlok = 0;
   function slimmeVragen() {            // [{id, controle, knoppen: [antwoord], doe}], belangrijkste eerst
     const uit = [], mm = med(), vast = (...l) => l.map((id) => ({ id }));
@@ -561,7 +570,7 @@
       // wat de klant al beantwoordde niet nog eens vragen
       return uit.filter((v) => !["nee", "ja"].includes(samen.beantwoord[v.id])).sort((a, b) => b.gewicht - a.gewicht).slice(0, 5);
     }
-    if (stap === "klaar") return vast("stuks", "wanneer", "mail");
+    if (stap === "klaar") return vast("stuks", "wanneer", "mail").concat(verderVragen());
     return window.DINEL_VRAGENLIJST["k-" + stap] ? vast("k-" + stap) : [];
   }
   function tekenVragen() {             // onderaan in het blauwe vlak
@@ -577,16 +586,16 @@
       b.setAttribute("role", "status"); return;
     }
     vraagKlok = setTimeout(() => {     // na het tekenen: het scherm mag er niet op wachten
-      const l = slimmeVragen(), ol = el("ol"), a = andereTaal(), er = klantErbij();
+      const l = slimmeVragen(), ol = el("ol"), ol2 = el("ol"), a = andereTaal(), er = klantErbij();
       if (samen.vraag && !l.some((v) => v.id === samen.vraag.i)) { samen.vraag = null; samenStuur("leef"); }      // niet meer van belang: ook bij de klant weg
       b.textContent = ""; b.hidden = !l.length && !samen.antw;
       if (samen.antw) { const p = el("p", "klant-antwoord"); p.append(el("strong", null, "Klant antwoordt: " + antwoordTekst(samen.antw.w)), el("span", "klein", vraagTekst(samen.antw.id, taal, samen.antw.n)[0])); b.append(p); }
       l.forEach((v) => {
         const li = el("li"), n = sit.temp, [vr, wr] = vraagTekst(v.id, taal, n), tip = window.DINEL_VRAGENLIJST[vraagSleutel(v.id)].tip;
-        li.append(el("strong", null, (v.controle ? "Even controleren: " : "") + (v.controle ? klein(vr) : vr)), el("span", "klein", wr + (tip ? " " + tip : "") + (v.id === "wanneer" ? " De levertijd is " + lab(S.levertijd) + "." : "") + (v.geen ? " Let op: dan past geen enkele serie en is overleg met Dinel nodig." : "")));
+        li.append(el("strong", null, (v.controle ? "Even controleren: " : "") + (v.controle ? klein(vr) : vr)), el("span", "klein", wr + (v.id === "wanneer" ? " De levertijd is " + lab(S.levertijd) + "." : "") + (v.geen ? " Let op: dan past geen enkele serie en is overleg met Dinel nodig." : "")), ...(tip ? [el("span", "klein slim-tip", "Tip: " + tip)] : []));
         if (a) { const x = vraagTekst(v.id, a, n), s2 = el("span", "andere-taal"); s2.lang = a; s2.append(el("strong", null, x[0]), " " + x[1]); li.append(s2); }
         const kv = el("div", "slim-knoppen");
-        (v.knoppen || []).forEach((w) => { const kn = el("button", "slim-knop", v.controle ? "Nee, klopt niet" : v.id === "plek" ? (w === "boven" ? "Van bovenaf" : "Zijkant") : antwoordTekst(w)); kn.type = "button"; kn.onclick = () => pasVraagToe(v.id, w); kv.append(kn); });
+        (v.knoppen || []).forEach((w) => { const kn = el("button", "slim-knop" + (v.verder && samen.beantwoord[v.id] === w ? " gekozen" : ""), v.controle ? "Nee, klopt niet" : v.id === "plek" ? (w === "boven" ? "Van bovenaf" : "Zijkant") : antwoordTekst(w)); kn.type = "button"; kn.onclick = () => pasVraagToe(v.id, w); kv.append(kn); });
         if (v.naar) { const kn = el("button", "slim-knop", "Invullen"); kn.type = "button"; kn.onclick = () => { stap = "situatie"; teken(); }; kv.append(kn); }
         if (er) {                        // vinkje: vraag op het scherm van de klant zetten, in de taal van de klant
           const lb = el("label", "toon-klant"), c = el("input"); c.type = "checkbox"; c.checked = !!samen.vraag && samen.vraag.i === v.id;
@@ -594,9 +603,18 @@
           lb.append(c, "Toon bij de klant"); kv.append(lb);
         }
         if (kv.childNodes.length) li.append(kv);
-        ol.append(li);
+        if (v.verder && samen.beantwoord[v.id] === "onbekend") kv.append(el("span", "klein", "Klant weet het niet"));
+        (v.verder ? ol2 : ol).append(li);
       });
       if (l.length) b.append(el("h3", null, "Vraag dit aan de klant"), el("p", "prijs-noot", er ? "De klant ziet een vraag alleen als u het vinkje zet." : "Alleen u ziet deze vragen."), ol);
+      if (ol2.childNodes.length) {
+        b.append(el("h3", "slim-verder", "Verder in gesprek"), el("p", "prijs-noot", "De configuratie is klaar. Met deze vragen hoort u wat de klant nog meer nodig heeft."), ol2);
+        if (Object.keys(samen.beantwoord).some((id) => id.startsWith("v-"))) {
+          const kn = el("button", "link-knop", "Kopieer gespreksnotitie"); kn.type = "button";
+          kn.onclick = async () => { const x = gespreksnotitie(); try { await navigator.clipboard.writeText(x); } catch (e) { const h = el("textarea"); h.value = x; document.body.append(h); h.select(); document.execCommand("copy"); h.remove(); } kn.textContent = "Gekopieerd"; };
+          b.append(kn);
+        }
+      }
     }, 30);
   }
   window.DINEL_VRAGEN = () => slimmeVragen().map((v) => { const [vraag, waarom] = vraagTekst(v.id, taal, sit.temp); return { id: v.id, vraag, waarom, knoppen: v.knoppen || [] }; });

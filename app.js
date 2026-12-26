@@ -586,7 +586,7 @@
       const q = kaal(zoekterm.trim());
       tegels.hidden = tk.hidden = !!q; if (doos.querySelector(".direct-rij")) doos.querySelector(".direct-rij").hidden = !!q;
       if (!q) return;
-      const l = data.media.filter((m) => !m.variant && TALEN.some(([c]) => kaal(m.naam[c]).includes(q) || stam(kaal(m.naam[c])).includes(stam(q))));
+      const l = data.media.filter((m) => !m.variant && TALEN.some(([c]) => { const n = kaal(TL.label(m.naam, c)); return n.includes(q) || stam(n).includes(stam(q)); }));
       l.slice(0, 12).forEach((m) => uit.append(mediumKaart(m)));
       if (!l.length) uit.append(el("p", "prijs-noot", t("zoekLeeg")));
       if (S.intern && q.length > 2) uit.append(zoekAi(zoekterm.trim()));

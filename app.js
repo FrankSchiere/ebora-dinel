@@ -394,11 +394,13 @@
     else if (id === "los") sit.contactloos = w === "ja";
     else if (id === "warm") { if (w === "ja") sit.temp = KM_TEMP[Math.min(KM_TEMP.length - 1, KM_TEMP.indexOf(sit.temp) + 1)]; }
     else if (id === "wand") { if (w === "ja") sit.wand = "metaal"; }
+    else if (id === "k-" + stap && segKeuzes().includes(w)) { const s = segm(model, stap); k = Object.assign(eerder(s.key), { [s.key]: w }, later(s.key)); opschonen(); return volgende(); }
     else if (data.eigenschappen.some((e) => e.id === id)) { if (w === "ja") sit.eig.add(id); else sit.eig.delete(id); }
     else return;
     teken();
   }
-  const VRAAG_KNOPPEN = (id) => (id === "plek" || id === "plekmeten" ? ["boven", "zij"] : id === "doel" ? (sit.doel ? [] : doelen().map((d) => d.id).filter((x) => x !== "overig")) : ["ex", "los", "warm", "wand"].includes(id) || data.eigenschappen.some((e) => e.id === id) ? ["ja", "nee"] : []);
+  const segKeuzes = () => { const s = model && segm(model, stap); return s ? s.opties.filter((x) => mogelijk(model, s.key, x, eerder(s.key)) && plekMag(model, sit.plek, s.key, x.code) && !(s.key === "perf" && (sit.ex && x.code[0] !== "X" || sit.temp > model.tmax && !x.code.includes("T")))).map((x) => x.code) : []; };
+  const VRAAG_KNOPPEN = (id) => (id.startsWith("k-") ? (id === "k-" + stap ? segKeuzes() : []) : id === "plek" || id === "plekmeten" ? ["boven", "zij"] : id === "doel" ? (sit.doel ? [] : doelen().map((d) => d.id).filter((x) => x !== "overig")) : ["ex", "los", "warm", "wand"].includes(id) || data.eigenschappen.some((e) => e.id === id) ? ["ja", "nee"] : []);
   // verder in gesprek na de configuratie: productgroepen die bij de branche horen; stortgoed heeft eigen vragen
   const VERDER = { voeding: ["afsluiter", "druktemp", "kijkglas"], water: ["flow", "analyse", "leiding"], chemie: ["leiding", "afsluiter", "veilig"], petro: ["slang", "veilig", "filter"], farma: ["afsluiter", "kijkglas", "druktemp"], verwarming: ["stoom", "druktemp", "veilig"], transport: ["slang", "filter", "flow"], bouw: ["slangafsluiter", "perslucht", "afsluiter"], machine: ["perslucht", "druktemp", "filter"], kunststof: ["perslucht", "slangafsluiter", "filter"] };
   function slimmeVragen() {            // [{id, controle, knoppen: [antwoord], doe}], belangrijkste eerst
@@ -430,7 +432,7 @@
       return uit.filter((v) => !["nee", "ja"].includes(samen && samen.beantwoord(v.id))).sort((a, b) => b.gewicht - a.gewicht).slice(0, 5);
     }
     if (stap === "klaar") return vast("stuks", "wanneer", "mail").map((v) => (v.id === "wanneer" ? Object.assign(v, { extra: "De levertijd is " + lab(S.levertijd) + "." }) : v));
-    return vast("k-" + stap);
+    return [{ id: "k-" + stap, knoppen: VRAAG_KNOPPEN("k-" + stap), gekozen: (w) => k[stap] === w }];
   }
   function tweedeTaal() {              // zelfde scherm in de andere taal, buiten beeld; het offertevak doet niet mee
     const mij = [laatsteAdvies, knopTekst, toeGezien], u = $("stap-uitleg"), uit = [u.hidden, u.textContent], doos = el("div", "opties");
@@ -446,7 +448,7 @@
     staat: staatNu, zet: zetStaat, begin: (d) => d.b === null && !d.o, stap: () => stap, teken: () => teken(), tweede: tweedeTaal,
     teksten: window.DINEL_VRAGENLIJST, sleutel: (id, L) => (data.eigenschappen.some((e) => e.id === id) ? Object.keys(L).sort((x, y) => y.length - x.length).find((x) => id.startsWith(x)) : null),
     vragen: slimmeVragen, verder: () => (stap !== "klaar" ? [] : (med() && med().stort ? ["slangafsluiter", "perslucht", "filter"] : VERDER[branche] || ["afsluiter", "flow", "druktemp"]).map((x) => "v-" + x)),
-    knoppen: VRAAG_KNOPPEN, antwoord: pasVraagToe, antwoordTekst: (w) => (KM_PLEK.includes(w) && w ? plekTekst(w) : lab((data.doelen.find((d) => d.id === w) || {}).naam)),
+    knoppen: VRAAG_KNOPPEN, antwoord: pasVraagToe, antwoordTekst: (w, id) => (id && id.startsWith("k-") && model && segm(model, stap) ? lab((optie(model, stap, w) || {}).label) || w : KM_PLEK.includes(w) && w ? plekTekst(w) : lab((data.doelen.find((d) => d.id === w) || {}).naam)),
     notitie: () => [(med() ? "Medium: " + med().naam.nl + ". " : "") + (model ? "Bestelcode: " + codeVan(model, k) : "")],
     eigen: () => (eigenMedium() ? "Dit medium is met Claude opgezocht en staat niet op de website. De klant ziet dit scherm daarom niet. Kies samen het medium uit de lijst dat er het meest op lijkt." : ""),
     anders: (w) => { const r = leesKenmerk(w); if (!r) return "Dit klopt niet. Een Meekijk-ID heeft 4 cijfers."; openKenmerk(r); return ""; }, bijFout: () => kenmerkRegel(),

@@ -18,6 +18,10 @@ window.DINEL_VRAGENLIJST = {
     nl: ["Komt de sensor van bovenaf in de tank, of in de zijkant?", "Veel sensoren kunnen maar op één van die plekken."], tip: "Vraag ook of er al een aansluiting zit en hoeveel ruimte er boven de tank is.",
     en: ["Will the sensor be fitted from above or in the side of the tank?", "Many sensors can only be fitted in one of those places."],
     de: ["Kommt der Sensor von oben in den Behälter oder in die Seite?", "Viele Sensoren passen nur an eine dieser Stellen."] },
+  "plekmeten": {
+    nl: ["Kan de sensor van bovenaf, of zit er onderin de tank een aansluiting voor een druksensor?", "Van bovenaf kan het vaakst. Een druksensor onderin meet hoeveel vloeistof erboven staat en heeft een aansluiting in de tankwand nodig."], tip: "Een druksensor aan een kabel hoort bij 'van bovenaf': die laat u in de vloeistof zakken, bijvoorbeeld in een put of bron.",
+    en: ["Can the sensor be fitted from above, or is there a connection for a pressure sensor low in the tank?", "From above is the most common option. A pressure sensor at the bottom measures how much liquid is above it and needs a connection in the tank wall."],
+    de: ["Kann der Sensor von oben montiert werden, oder gibt es unten im Behälter einen Anschluss für einen Drucksensor?", "Von oben geht es am häufigsten. Ein Drucksensor unten misst, wie viel Flüssigkeit darüber steht, und braucht einen Anschluss in der Behälterwand."] },
   "hoog": {
     nl: ["Hoe hoog is de tank?", "De hoogte bepaalt het meetbereik en de lengte van de sensor, en dus ook de prijs."],
     en: ["How high is the tank?", "The height determines the measuring range and the length of the sensor, and therefore the price."],
@@ -205,15 +209,7 @@ window.DINEL_VRAGENLIJST = {
     en: ["To which email address can we send the quotation?", "Then we can send it straight to the right person."],
     de: ["An welche E-Mail-Adresse dürfen wir das Angebot senden?", "Dann schicken wir es gleich an die richtige Person."] },
 
-  /* verder in gesprek als de configuratie klaar is (Frank 26-12): andere productgroepen en projecten; keuze per branche in app.js */
-  "v-storing": {
-    nl: ["Is er iets in uw installatie dat vaak storing geeft of vaak wordt vervangen?", "Dan kijken we of er een oplossing is die langer meegaat."], tip: "Vraag door: wat gaat er stuk, hoe vaak, en wat kost de stilstand?",
-    en: ["Is there anything in your installation that often fails or is often replaced?", "Then we can see whether there is a solution that lasts longer."],
-    de: ["Gibt es in Ihrer Anlage etwas, das oft ausfällt oder oft ersetzt wird?", "Dann prüfen wir, ob es eine Lösung gibt, die länger hält."] },
-  "v-project": {
-    nl: ["Staan er binnenkort nog projecten of uitbreidingen op de planning?", "Dan kunnen we op tijd meedenken over de materialen."], tip: "Vraag ook wat het is, wanneer het start en wie erover beslist. Spreek meteen af wanneer u terugbelt.",
-    en: ["Do you have any projects or extensions planned in the near future?", "Then we can think along about the materials in good time."],
-    de: ["Sind demnächst weitere Projekte oder Erweiterungen geplant?", "Dann können wir rechtzeitig bei den Materialien mitdenken."] },
+  /* verder in gesprek: eigen tekst voor Dinel, de rest staat in configurator_samen/vragen.js */
   "v-afsluiter": {
     nl: ["Wilt u het vullen of legen ook automatisch laten stoppen op dit signaal?", "Met een elektrische of pneumatische afsluiter stopt het vullen vanzelf als de tank vol is."], tip: "Kogelkranen, vlinderkleppen en regelkleppen met aandrijving, bijvoorbeeld van Bürkert, Georg Fischer, ARI of J+J.",
     en: ["Would you also like filling or emptying to stop automatically on this signal?", "With an electric or pneumatic valve, filling stops by itself when the tank is full."],
@@ -222,44 +218,4 @@ window.DINEL_VRAGENLIJST = {
     nl: ["Wilt u ook weten hoeveel er door de leiding stroomt?", "Samen met het niveau ziet u dan precies wat er in en uit de tank gaat."], tip: "Flowmeters van Bürkert, FIP FLS of IFM.",
     en: ["Would you also like to know how much flows through the pipe?", "Together with the level, you then see exactly what goes in and out of the tank."],
     de: ["Möchten Sie auch wissen, wie viel durch die Leitung fließt?", "Zusammen mit dem Füllstand sehen Sie dann genau, was in den Behälter hinein- und hinausgeht."] },
-  "v-druktemp": {
-    nl: ["Meet u bij deze installatie ook de druk of de temperatuur?", "Die meters kunnen we in dezelfde levering meenemen."], tip: "Manometers, thermometers en sensoren van WIKA, IFM of Hengesbach.",
-    en: ["Do you also measure pressure or temperature in this installation?", "We can include those instruments in the same delivery."],
-    de: ["Messen Sie bei dieser Anlage auch Druck oder Temperatur?", "Diese Messgeräte können wir in derselben Lieferung mitschicken."] },
-  "v-leiding": {
-    nl: ["Moet er ook leidingwerk of een afsluiter worden vervangen of aangelegd?", "Dan stemmen we het materiaal af op uw product."], tip: "Kunststof leidingsystemen van Georg Fischer, FIP, Akatherm of FRANK.",
-    en: ["Does any pipework or a valve also need to be replaced or installed?", "Then we match the material to your product."],
-    de: ["Müssen auch Rohrleitungen oder eine Armatur ersetzt oder installiert werden?", "Dann stimmen wir das Material auf Ihr Produkt ab."] },
-  "v-kijkglas": {
-    nl: ["Wilt u ook in de tank of leiding kunnen kijken?", "Met een kijkglas ziet u schuim, kleur en vervuiling zonder iets te openen."], tip: "Kijkglazen van ACI, ook met verlichting. Er is een aparte kijkglas-configurator.",
-    en: ["Would you also like to be able to look inside the tank or pipe?", "With a sight glass you can see foam, colour and contamination without opening anything."],
-    de: ["Möchten Sie auch in den Behälter oder die Leitung hineinsehen können?", "Mit einem Schauglas sehen Sie Schaum, Farbe und Verschmutzung, ohne etwas zu öffnen."] },
-  "v-stoom": {
-    nl: ["Gebruikt u ook stoom of heet water in uw proces?", "Daar horen vaak condenspotten, afsluiters en regelkleppen bij die slijten."], tip: "ARI-Armaturen en Spirax Sarco. Vraag wanneer de condenspotten voor het laatst zijn nagekeken.",
-    en: ["Do you also use steam or hot water in your process?", "That often involves steam traps, valves and control valves, which wear over time."],
-    de: ["Verwenden Sie in Ihrem Prozess auch Dampf oder Heißwasser?", "Dazu gehören oft Kondensatableiter, Absperr- und Regelventile, die verschleißen."] },
-  "v-perslucht": {
-    nl: ["Gebruikt u ook perslucht, bijvoorbeeld voor cilinders of ventielen?", "Ook daarvoor kunt u bij ons terecht."], tip: "Festo, Norgren en Camozzi: cilinders, ventielen, luchtverzorging en koppelingen.",
-    en: ["Do you also use compressed air, for example for cylinders or valves?", "We can supply that as well."],
-    de: ["Verwenden Sie auch Druckluft, zum Beispiel für Zylinder oder Ventile?", "Auch dafür sind wir Ihr Ansprechpartner."] },
-  "v-veilig": {
-    nl: ["Moet er bij de tank of leiding ook een beveiliging tegen te hoge druk komen of worden vervangen?", "Een veiligheidsventiel moet passen bij de druk en het product."], tip: "Veiligheidsventielen van Goetze en ARI. Vraag naar de insteldruk en het product.",
-    en: ["Does the tank or pipe also need new or replacement protection against excess pressure?", "A safety valve must match the pressure and the product."],
-    de: ["Braucht der Behälter oder die Leitung auch einen neuen Schutz gegen zu hohen Druck?", "Ein Sicherheitsventil muss zum Druck und zum Produkt passen."] },
-  "v-filter": {
-    nl: ["Zitten er filters in uw installatie die op tijd schoon of vervangen moeten worden?", "Een verschildrukmeter laat zien wanneer een filter vol raakt."], tip: "Verschildrukmeters van Mid-West Instrument. Er is een aparte Mid-West-configurator.",
-    en: ["Are there filters in your installation that need to be cleaned or replaced in time?", "A differential pressure gauge shows when a filter is getting clogged."],
-    de: ["Gibt es in Ihrer Anlage Filter, die rechtzeitig gereinigt oder ersetzt werden müssen?", "Ein Differenzdruckmanometer zeigt, wann ein Filter verschmutzt ist."] },
-  "v-slangafsluiter": {
-    nl: ["Gaat er ook korrelig, schurend of dik product door uw leidingen?", "Een slangafsluiter heeft een vrije doorgang en raakt daardoor minder snel verstopt."], tip: "Slangafsluiters van AKO.",
-    en: ["Does granular, abrasive or thick product also pass through your pipes?", "A pinch valve has a full bore and is therefore less likely to clog."],
-    de: ["Fließt auch körniges, scheuerndes oder dickes Produkt durch Ihre Leitungen?", "Ein Quetschventil hat freien Durchgang und verstopft deshalb nicht so schnell."] },
-  "v-slang": {
-    nl: ["Gebruikt u ook slangen of koppelingen voor het laden, lossen of tanken?", "Die slijten door gebruik en zijn eenvoudig mee te leveren."], tip: "Slangen en koppelingen van ELAFLEX.",
-    en: ["Do you also use hoses or couplings for loading, unloading or refuelling?", "They wear with use and are easy to include."],
-    de: ["Verwenden Sie auch Schläuche oder Kupplungen zum Laden, Entladen oder Tanken?", "Sie verschleißen im Gebrauch und lassen sich einfach mitliefern."] },
-  "v-analyse": {
-    nl: ["Meet u ook de pH of de geleidbaarheid van het water of product?", "Zo houdt u naast de hoeveelheid ook de kwaliteit in de gaten."], tip: "Analysesensoren van Bürkert.",
-    en: ["Do you also measure the pH or conductivity of the water or product?", "That way you monitor quality as well as quantity."],
-    de: ["Messen Sie auch den pH-Wert oder die Leitfähigkeit des Wassers oder Produkts?", "So behalten Sie neben der Menge auch die Qualität im Blick."] },
 };

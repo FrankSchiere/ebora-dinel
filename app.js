@@ -11,7 +11,7 @@
     nl: {
       situatie: "Uw situatie", situatieUitleg: "Met deze antwoorden bepalen wij welke sensor het beste past. Alleen de eerste vraag is verplicht.", vDoel: "Wat wilt u weten?", vHoog: "Hoe hoog is de tank of silo?", vHoogStort: "Hoe hoog is de silo?", vTemp: "Hoe warm wordt het product, ook bij reiniging?", vEx: "Hangt de sensor in een explosiegevaarlijke zone (ATEX)?", vContact: "Mag de sensor het product raken?", vEig: "Wat geldt voor uw tank of product?",
       ja: "Ja", nee: "Nee", maaktNiet: "Maakt niet uit", contactloos: "Liever contactloos", tot: "Tot {n}", van85: "60 tot 85 °C", van100: "85 tot 100 °C", boven100: "100 tot 150 °C", meer20: "Meer dan 20 m", vooraf: "Voor {m} staan de gebruikelijke bijzonderheden al aan. Klopt er een niet, zet die dan uit.", toonAdvies: "Toon advies", kleeftNiet: "{m} hecht ook aan, maar geleidt niet. Volgens Dinel is aanhechting vooral bij geleidende media een bezwaar.",
-      onsAdvies: "Ons advies", zijMeten: "Continu meten vanuit de zijkant kan bij Dinel alleen met een druksensor onderin, en die past hier niet. Kies voor een sensor van bovenaf, of voor een niveauschakelaar in de zijkant.", vPlek: "Waar komt de sensor op de tank?", plekken: ["Weet ik nog niet", "Van bovenaf", "In de zijkant of onderin"], wPlek: ["Geschikt voor montage van bovenaf", "Geschikt voor montage in de zijkant"], nietPlek: ["Niet voor montage van bovenaf", "Niet voor montage in de zijkant"], lengteZij: "In de zijkant raadt Dinel deze elektrode aan tot {n} mm. Langer alleen van bovenaf.", meekijkId: "Meekijk-ID", samenTitel: "Samen kijken met Ebora", samenVul: "Of vul het nummer in dat u van ons kreeg", samenPh: "4 cijfers", samenMee: "Meedoen", samenCijfers: "Vul de 4 cijfers in die u van ons kreeg.", samenWachtKlant: "Wacht op de klant", eboraVraagt: "Ebora vraagt", zegHet: "Geef uw antwoord aan de telefoon.", weetNiet: "Weet ik niet", samenKnop: "Nummer krijgen", samenUitleg: "Bel ons eerst op {t}. Daarna lopen we de configurator samen met u door.", samenVerbinden: "Verbinden…", samenNoem: "Noem dit nummer aan de telefoon. Nog niet gebeld? Bel ons eerst op {t}. Alleen uw keuzes worden gedeeld, niet wat u in het formulier invult.", samenWacht: "Wacht op Ebora", samenEr: "Ebora kijkt mee", samenKlant: "U kijkt mee met de klant", samenWeg: "De ander is niet verbonden", samenNiet: "Niet gevonden. Klopt het nummer, en staat de pagina bij de ander nog open?", samenStop: "Stoppen", samenFout: "Samen kijken lukt nu niet. Bel {t}, dan helpen wij u verder.", artikelnr: "Ebora-artikelnummer", codeVraag: "Hebt u al een bestelcode of kenmerk?", codePh: "DLM-35N-21-G3/4-I-B-E300-K2 of DN-…", kenmerk: "Kenmerk", kenmerkUitleg: "Bewaar dit kenmerk om later met deze keuzes verder te gaan.", kenmerkKopieer: "Kopieer kenmerk", kenmerkFout: "Dit kenmerk klopt niet. Controleer de letters en cijfers; de O, 0, I en 1 komen er niet in voor.", kenmerkOud: "Dit kenmerk bevat een keuze die niet meer leverbaar is. De rest is overgenomen.", codeKnop: "Openen", codeFout: "Deze code herkennen wij niet. Controleer de code of kies hieronder een serie.", codeRest: "Niet herkend in deze code: {x}.", codeToch: "Openen met wat wel herkend is", codeDeel: "Nog niet compleet: kies wat er ontbreekt.", alleKop: "Alle series", alleUitleg: "Kies direct een serie. Weet u nog niet welke past? Begin dan bij uw medium.", bekijk: "Bekijk de {s}", kopVoorwaarden: "Alleen onder deze voorwaarden", bronD: "volgens Dinel", bronE: "toelichting Ebora", trechter: "Met geluidstrechter", waarom: "Waarom deze?", alternatieven: "Andere mogelijkheden, in onze volgorde van voorkeur", kiesAls: "Kies deze als {x}.", zelfde: "Zelfde meetprincipe als de {s}.", vWand: "Waarvan is de tankwand?", wand: ["Weet ik niet", "Metaal", "Kunststof of glas"], wWand: "Meet door de tankwand heen, dus geen gat nodig", wWandLet: "Werkt alleen door een wand van kunststof of glas", wGoed: "Goed geschikt voor {m}, volgens Dinel", wMits: "Onder voorwaarden geschikt voor {m}", wEig: "Kan tegen: {x}", wLet: "Alleen onder voorwaarden bij: {x}", wHoog: "Haalbaar bij uw hoogte ({h})", cipWarm: "Reinigen (CIP) gebeurt vaak bij 70 tot 85 °C. Kies de hoogste temperatuur die voorkomt.", wGoedkoop: "Voordeligste passende keuze", wContact: "Meet zonder het product te raken", wEx: "Leverbaar in een ATEX-uitvoering", wHeet: "Leverbaar voor hoge temperatuur", wNodig: "Prijs is inclusief het benodigde niveaurelais", richt: "ongeveer {p} bij uw situatie", kiesDeze: "Kies {s}", wijzig: "Situatie aanpassen", zonder: "Zonder \"{x}\" passen er {n} series.", adviesKeuze: "Ons advies bij uw situatie", nietEx: "Niet voor een ATEX-zone", nietHeet: "Niet geschikt voor deze temperatuur", mailAdvies: "Het advies is een eerste keuze op basis van de Dinel-tabellen. Twijfelt u, mail ons gerust.",
+      onsAdvies: "Ons advies", zijMeten: "Een druksensor onderin in de tankwand past niet bij deze situatie. Kies voor een sensor van bovenaf.", vPlek: "Waar komt de sensor op de tank?", plekken: ["Weet ik nog niet", "Van bovenaf", "In de zijkant"], plekMeten: "Onderin in de tankwand (druksensor)", plekUitleg: "Een druksensor aan een kabel hangt ook van bovenaf in de vloeistof.", wPlek: ["Geschikt voor montage van bovenaf", "Geschikt voor montage in de zijkant"], nietPlek: ["Niet voor montage van bovenaf", "Niet voor montage in de zijkant"], lengteZij: "In de zijkant raadt Dinel deze elektrode aan tot {n} mm. Langer alleen van bovenaf.", artikelnr: "Ebora-artikelnummer", codeVraag: "Hebt u al een bestelcode of kenmerk?", codePh: "DLM-35N-21-G3/4-I-B-E300-K2 of DN-…", kenmerk: "Kenmerk", kenmerkUitleg: "Bewaar dit kenmerk om later met deze keuzes verder te gaan.", kenmerkKopieer: "Kopieer kenmerk", kenmerkFout: "Dit kenmerk klopt niet. Controleer de letters en cijfers; de O, 0, I en 1 komen er niet in voor.", kenmerkOud: "Dit kenmerk bevat een keuze die niet meer leverbaar is. De rest is overgenomen.", codeKnop: "Openen", codeFout: "Deze code herkennen wij niet. Controleer de code of kies hieronder een serie.", codeRest: "Niet herkend in deze code: {x}.", codeToch: "Openen met wat wel herkend is", codeDeel: "Nog niet compleet: kies wat er ontbreekt.", alleKop: "Alle series", alleUitleg: "Kies direct een serie. Weet u nog niet welke past? Begin dan bij uw medium.", bekijk: "Bekijk de {s}", kopVoorwaarden: "Alleen onder deze voorwaarden", bronD: "volgens Dinel", bronE: "toelichting Ebora", trechter: "Met geluidstrechter", waarom: "Waarom deze?", alternatieven: "Andere mogelijkheden, in onze volgorde van voorkeur", kiesAls: "Kies deze als {x}.", zelfde: "Zelfde meetprincipe als de {s}.", vWand: "Waarvan is de tankwand?", wand: ["Weet ik niet", "Metaal", "Kunststof of glas"], wWand: "Meet door de tankwand heen, dus geen gat nodig", wWandLet: "Werkt alleen door een wand van kunststof of glas", wGoed: "Goed geschikt voor {m}, volgens Dinel", wMits: "Onder voorwaarden geschikt voor {m}", wEig: "Kan tegen: {x}", wLet: "Alleen onder voorwaarden bij: {x}", wHoog: "Haalbaar bij uw hoogte ({h})", cipWarm: "Reinigen (CIP) gebeurt vaak bij 70 tot 85 °C. Kies de hoogste temperatuur die voorkomt.", wGoedkoop: "Voordeligste passende keuze", wContact: "Meet zonder het product te raken", wEx: "Leverbaar in een ATEX-uitvoering", wHeet: "Leverbaar voor hoge temperatuur", wNodig: "Prijs is inclusief het benodigde niveaurelais", richt: "ongeveer {p} bij uw situatie", kiesDeze: "Kies {s}", wijzig: "Situatie aanpassen", zonder: "Zonder \"{x}\" passen er {n} series.", adviesKeuze: "Ons advies bij uw situatie", nietEx: "Niet voor een ATEX-zone", nietHeet: "Niet geschikt voor deze temperatuur", mailAdvies: "Het advies is een eerste keuze op basis van de Dinel-tabellen. Twijfelt u, mail ons gerust.",
       opnieuw: "Opnieuw beginnen", mailOns: "Vragen? Mail ons", distributeur: "Distributeur van", titel: "Dinel-configurator",
       sub: "Stel uw niveaumeter, niveauschakelaar of sensor samen, met bestelcode en prijs", vorige: "← Vorige stap", voet: "Productgegevens: Dinel, prijslijst {j}",
       offlineTitel: "Tijdelijk niet beschikbaar", offline: "De configurator kon niet laden. Mail ons gerust: ", bestelcode: "Bestelcode", prijs: "Prijs", verder: "Verder",
@@ -34,7 +34,7 @@
     en: {
       situatie: "Your situation", situatieUitleg: "Your answers determine which sensor suits best. Only the first question is required.", vDoel: "What do you want to know?", vHoog: "How high is the tank or silo?", vHoogStort: "How high is the silo?", vTemp: "How hot does the product get, including during cleaning?", vEx: "Is the sensor in a hazardous area (ATEX)?", vContact: "May the sensor touch the product?", vEig: "What applies to your tank or product?",
       ja: "Yes", nee: "No", maaktNiet: "No preference", contactloos: "Preferably non-contact", tot: "Up to {n}", van85: "60 to 85 °C", van100: "85 to 100 °C", boven100: "100 to 150 °C", meer20: "More than 20 m", vooraf: "The usual conditions for {m} are already switched on. Switch off any that do not apply.", toonAdvies: "Show advice", kleeftNiet: "{m} also sticks, but is not conductive. According to Dinel, build-up is mainly a problem with conductive media.",
-      onsAdvies: "Our advice", zijMeten: "With Dinel, continuous measurement from the side is only possible with a pressure sensor at the bottom, which does not suit this situation. Choose a sensor from above, or a level switch in the side wall.", vPlek: "Where will the sensor be fitted on the tank?", plekken: ["Not known yet", "From above", "In the side or at the bottom"], wPlek: ["Suitable for mounting from above", "Suitable for mounting in the side wall"], nietPlek: ["Not for mounting from above", "Not for mounting in the side wall"], lengteZij: "In the side wall Dinel recommends this electrode up to {n} mm. Longer only from above.", meekijkId: "Session ID", samenTitel: "View together with Ebora", samenVul: "Or enter the number you received from us", samenPh: "4 digits", samenMee: "Join", samenCijfers: "Enter the 4 digits you received from us.", samenWachtKlant: "Waiting for the customer", eboraVraagt: "Ebora asks", zegHet: "Please answer on the phone.", weetNiet: "I do not know", samenKnop: "Get a number", samenUitleg: "Please call us first on {t}. We will then go through the configurator together with you.", samenVerbinden: "Connecting…", samenNoem: "Mention this number on the phone. Not called yet? Please call us first on {t}. Only your choices are shared, not what you enter in the form.", samenWacht: "Waiting for Ebora", samenEr: "Ebora is viewing with you", samenKlant: "You are viewing with the customer", samenWeg: "The other side is not connected", samenNiet: "Not found. Is the number correct and is the page still open on the other side?", samenStop: "Stop", samenFout: "Viewing together is not possible right now. Call {t} and we will help you.", artikelnr: "Ebora article number", codeVraag: "Do you already have an order code or reference?", codePh: "DLM-35N-21-G3/4-I-B-E300-K2 or DN-…", kenmerk: "Reference", kenmerkUitleg: "Keep this reference to continue with these choices later.", kenmerkKopieer: "Copy reference", kenmerkFout: "This reference is not correct. Check the letters and digits; O, 0, I and 1 are never used.", kenmerkOud: "This reference contains a choice that is no longer available. The rest has been restored.", codeKnop: "Open", codeFout: "We do not recognise this code. Check the code or choose a series below.", codeRest: "Not recognised in this code: {x}.", codeToch: "Open with what was recognised", codeDeel: "Not complete yet: choose what is missing.", alleKop: "All series", alleUitleg: "Choose a series directly. Not sure which one suits? Then start with your medium.", bekijk: "View the {s}", kopVoorwaarden: "Only under these conditions", bronD: "according to Dinel", bronE: "explanation by Ebora", trechter: "With horn adapter", waarom: "Why this one?", alternatieven: "Other options, in our order of preference", kiesAls: "Choose this one if {x}.", zelfde: "Same measuring principle as the {s}.", vWand: "What is the tank wall made of?", wand: ["I do not know", "Metal", "Plastic or glass"], wWand: "Measures through the tank wall, so no hole needed", wWandLet: "Only works through a plastic or glass wall", wGoed: "Well suited for {m}, according to Dinel", wMits: "Conditionally suitable for {m}", wEig: "Can handle: {x}", wLet: "Only conditionally with: {x}", wHoog: "Feasible at your height ({h})", cipWarm: "Cleaning (CIP) is often done at 70 to 85 °C. Choose the highest temperature that occurs.", wGoedkoop: "Most economical suitable choice", wContact: "Measures without touching the product", wEx: "Available in an ATEX version", wHeet: "Available for high temperature", wNodig: "Price includes the required level relay", richt: "about {p} in your situation", kiesDeze: "Choose {s}", wijzig: "Change situation", zonder: "Without \"{x}\", {n} series are suitable.", adviesKeuze: "Our advice for your situation", nietEx: "Not for an ATEX area", nietHeet: "Not suitable for this temperature", mailAdvies: "This advice is a first choice based on the Dinel tables. If in doubt, please mail us.",
+      onsAdvies: "Our advice", zijMeten: "A pressure sensor low in the tank wall does not suit this situation. Choose a sensor from above.", vPlek: "Where will the sensor be fitted on the tank?", plekken: ["Not known yet", "From above", "In the side"], plekMeten: "Low in the tank wall (pressure sensor)", plekUitleg: "A pressure sensor on a cable is also lowered into the liquid from above.", wPlek: ["Suitable for mounting from above", "Suitable for mounting in the side wall"], nietPlek: ["Not for mounting from above", "Not for mounting in the side wall"], lengteZij: "In the side wall Dinel recommends this electrode up to {n} mm. Longer only from above.", artikelnr: "Ebora article number", codeVraag: "Do you already have an order code or reference?", codePh: "DLM-35N-21-G3/4-I-B-E300-K2 or DN-…", kenmerk: "Reference", kenmerkUitleg: "Keep this reference to continue with these choices later.", kenmerkKopieer: "Copy reference", kenmerkFout: "This reference is not correct. Check the letters and digits; O, 0, I and 1 are never used.", kenmerkOud: "This reference contains a choice that is no longer available. The rest has been restored.", codeKnop: "Open", codeFout: "We do not recognise this code. Check the code or choose a series below.", codeRest: "Not recognised in this code: {x}.", codeToch: "Open with what was recognised", codeDeel: "Not complete yet: choose what is missing.", alleKop: "All series", alleUitleg: "Choose a series directly. Not sure which one suits? Then start with your medium.", bekijk: "View the {s}", kopVoorwaarden: "Only under these conditions", bronD: "according to Dinel", bronE: "explanation by Ebora", trechter: "With horn adapter", waarom: "Why this one?", alternatieven: "Other options, in our order of preference", kiesAls: "Choose this one if {x}.", zelfde: "Same measuring principle as the {s}.", vWand: "What is the tank wall made of?", wand: ["I do not know", "Metal", "Plastic or glass"], wWand: "Measures through the tank wall, so no hole needed", wWandLet: "Only works through a plastic or glass wall", wGoed: "Well suited for {m}, according to Dinel", wMits: "Conditionally suitable for {m}", wEig: "Can handle: {x}", wLet: "Only conditionally with: {x}", wHoog: "Feasible at your height ({h})", cipWarm: "Cleaning (CIP) is often done at 70 to 85 °C. Choose the highest temperature that occurs.", wGoedkoop: "Most economical suitable choice", wContact: "Measures without touching the product", wEx: "Available in an ATEX version", wHeet: "Available for high temperature", wNodig: "Price includes the required level relay", richt: "about {p} in your situation", kiesDeze: "Choose {s}", wijzig: "Change situation", zonder: "Without \"{x}\", {n} series are suitable.", adviesKeuze: "Our advice for your situation", nietEx: "Not for an ATEX area", nietHeet: "Not suitable for this temperature", mailAdvies: "This advice is a first choice based on the Dinel tables. If in doubt, please mail us.",
       opnieuw: "Start again", mailOns: "Questions? Mail us", distributeur: "Distributor of", titel: "Dinel configurator",
       sub: "Configure your level meter, level switch or sensor, with order code and price", vorige: "← Previous step", voet: "Product data: Dinel, price list {j}",
       offlineTitel: "Temporarily unavailable", offline: "The configurator could not load. Please mail us: ", bestelcode: "Order code", prijs: "Price", verder: "Continue",
@@ -57,7 +57,7 @@
     de: {
       situatie: "Ihre Situation", situatieUitleg: "Mit diesen Antworten bestimmen wir den passenden Sensor. Nur die erste Frage ist erforderlich.", vDoel: "Was möchten Sie wissen?", vHoog: "Wie hoch ist der Behälter oder das Silo?", vHoogStort: "Wie hoch ist das Silo?", vTemp: "Wie heiß wird das Produkt, auch bei der Reinigung?", vEx: "Befindet sich der Sensor in einem explosionsgefährdeten Bereich (ATEX)?", vContact: "Darf der Sensor das Produkt berühren?", vEig: "Was gilt für Ihren Behälter oder Ihr Produkt?",
       ja: "Ja", nee: "Nein", maaktNiet: "Egal", contactloos: "Lieber berührungslos", tot: "Bis {n}", van85: "60 bis 85 °C", van100: "85 bis 100 °C", boven100: "100 bis 150 °C", meer20: "Mehr als 20 m", vooraf: "Die üblichen Besonderheiten für {m} sind bereits eingeschaltet. Schalten Sie aus, was nicht zutrifft.", toonAdvies: "Empfehlung anzeigen", kleeftNiet: "{m} haftet ebenfalls an, ist aber nicht leitfähig. Laut Dinel ist Anhaftung vor allem bei leitfähigen Medien problematisch.",
-      onsAdvies: "Unsere Empfehlung", zijMeten: "Kontinuierliches Messen von der Seite ist bei Dinel nur mit einem Drucksensor unten möglich, und der passt hier nicht. Wählen Sie einen Sensor von oben oder einen Füllstandschalter in der Seitenwand.", vPlek: "Wo wird der Sensor am Behälter montiert?", plekken: ["Noch nicht bekannt", "Von oben", "In der Seite oder unten"], wPlek: ["Geeignet für die Montage von oben", "Geeignet für die Montage in der Seitenwand"], nietPlek: ["Nicht für die Montage von oben", "Nicht für die Montage in der Seitenwand"], lengteZij: "In der Seitenwand empfiehlt Dinel diese Elektrode bis {n} mm. Länger nur von oben.", meekijkId: "Sitzungs-ID", samenTitel: "Gemeinsam mit Ebora ansehen", samenVul: "Oder geben Sie die Nummer ein, die Sie von uns erhalten haben", samenPh: "4 Ziffern", samenMee: "Teilnehmen", samenCijfers: "Geben Sie die 4 Ziffern ein, die Sie von uns erhalten haben.", samenWachtKlant: "Warten auf den Kunden", eboraVraagt: "Ebora fragt", zegHet: "Bitte antworten Sie am Telefon.", weetNiet: "Weiß ich nicht", samenKnop: "Nummer erhalten", samenUitleg: "Rufen Sie uns zuerst unter {t} an. Danach gehen wir den Konfigurator gemeinsam mit Ihnen durch.", samenVerbinden: "Verbinden…", samenNoem: "Nennen Sie diese Nummer am Telefon. Noch nicht angerufen? Rufen Sie uns zuerst unter {t} an. Nur Ihre Auswahl wird geteilt, nicht Ihre Eingaben im Formular.", samenWacht: "Warten auf Ebora", samenEr: "Ebora sieht mit", samenKlant: "Sie sehen beim Kunden mit", samenWeg: "Die andere Seite ist nicht verbunden", samenNiet: "Nicht gefunden. Stimmt die Nummer und ist die Seite auf der anderen Seite noch geöffnet?", samenStop: "Beenden", samenFout: "Gemeinsames Ansehen ist gerade nicht möglich. Rufen Sie {t} an, wir helfen Ihnen weiter.", artikelnr: "Ebora-Artikelnummer", codeVraag: "Haben Sie bereits einen Bestellcode oder ein Kennzeichen?", codePh: "DLM-35N-21-G3/4-I-B-E300-K2 oder DN-…", kenmerk: "Kennzeichen", kenmerkUitleg: "Mit diesem Kennzeichen können Sie später mit dieser Auswahl weitermachen.", kenmerkKopieer: "Kennzeichen kopieren", kenmerkFout: "Dieses Kennzeichen stimmt nicht. Bitte prüfen; O, 0, I und 1 kommen nicht vor.", kenmerkOud: "Dieses Kennzeichen enthält eine nicht mehr lieferbare Auswahl. Der Rest wurde übernommen.", codeKnop: "Öffnen", codeFout: "Diesen Code erkennen wir nicht. Bitte prüfen oder unten eine Serie wählen.", codeRest: "Im Code nicht erkannt: {x}.", codeToch: "Mit dem Erkannten öffnen", codeDeel: "Noch nicht vollständig: Bitte Fehlendes wählen.", alleKop: "Alle Serien", alleUitleg: "Wählen Sie direkt eine Serie. Noch unsicher? Beginnen Sie mit Ihrem Medium.", bekijk: "{s} ansehen", kopVoorwaarden: "Nur unter diesen Bedingungen", bronD: "laut Dinel", bronE: "Erläuterung von Ebora", trechter: "Mit Schalltrichter", waarom: "Warum dieses Gerät?", alternatieven: "Weitere Möglichkeiten, in der Reihenfolge unserer Empfehlung", kiesAls: "Wählen Sie dieses, wenn {x}.", zelfde: "Gleiches Messprinzip wie das {s}.", vWand: "Woraus besteht die Behälterwand?", wand: ["Weiß ich nicht", "Metall", "Kunststoff oder Glas"], wWand: "Misst durch die Behälterwand, keine Bohrung nötig", wWandLet: "Funktioniert nur durch eine Wand aus Kunststoff oder Glas", wGoed: "Laut Dinel gut geeignet für {m}", wMits: "Bedingt geeignet für {m}", wEig: "Geeignet bei: {x}", wLet: "Nur bedingt bei: {x}", wHoog: "Machbar bei Ihrer Höhe ({h})", cipWarm: "Die Reinigung (CIP) erfolgt oft bei 70 bis 85 °C. Wählen Sie die höchste vorkommende Temperatur.", wGoedkoop: "Günstigste passende Wahl", wContact: "Misst ohne Produktberührung", wEx: "In ATEX-Ausführung lieferbar", wHeet: "Für hohe Temperaturen lieferbar", wNodig: "Preis inklusive des erforderlichen Niveaurelais", richt: "etwa {p} in Ihrer Situation", kiesDeze: "{s} wählen", wijzig: "Situation anpassen", zonder: "Ohne \"{x}\" passen {n} Serien.", adviesKeuze: "Unsere Empfehlung für Ihre Situation", nietEx: "Nicht für einen ATEX-Bereich", nietHeet: "Nicht für diese Temperatur geeignet", mailAdvies: "Diese Empfehlung ist eine erste Wahl anhand der Dinel-Tabellen. Im Zweifel mailen Sie uns gerne.",
+      onsAdvies: "Unsere Empfehlung", zijMeten: "Ein Drucksensor unten in der Behälterwand passt nicht zu dieser Situation. Wählen Sie einen Sensor von oben.", vPlek: "Wo wird der Sensor am Behälter montiert?", plekken: ["Noch nicht bekannt", "Von oben", "In der Seite"], plekMeten: "Unten in der Behälterwand (Drucksensor)", plekUitleg: "Ein Drucksensor am Kabel wird ebenfalls von oben in die Flüssigkeit gehängt.", wPlek: ["Geeignet für die Montage von oben", "Geeignet für die Montage in der Seitenwand"], nietPlek: ["Nicht für die Montage von oben", "Nicht für die Montage in der Seitenwand"], lengteZij: "In der Seitenwand empfiehlt Dinel diese Elektrode bis {n} mm. Länger nur von oben.", artikelnr: "Ebora-Artikelnummer", codeVraag: "Haben Sie bereits einen Bestellcode oder ein Kennzeichen?", codePh: "DLM-35N-21-G3/4-I-B-E300-K2 oder DN-…", kenmerk: "Kennzeichen", kenmerkUitleg: "Mit diesem Kennzeichen können Sie später mit dieser Auswahl weitermachen.", kenmerkKopieer: "Kennzeichen kopieren", kenmerkFout: "Dieses Kennzeichen stimmt nicht. Bitte prüfen; O, 0, I und 1 kommen nicht vor.", kenmerkOud: "Dieses Kennzeichen enthält eine nicht mehr lieferbare Auswahl. Der Rest wurde übernommen.", codeKnop: "Öffnen", codeFout: "Diesen Code erkennen wir nicht. Bitte prüfen oder unten eine Serie wählen.", codeRest: "Im Code nicht erkannt: {x}.", codeToch: "Mit dem Erkannten öffnen", codeDeel: "Noch nicht vollständig: Bitte Fehlendes wählen.", alleKop: "Alle Serien", alleUitleg: "Wählen Sie direkt eine Serie. Noch unsicher? Beginnen Sie mit Ihrem Medium.", bekijk: "{s} ansehen", kopVoorwaarden: "Nur unter diesen Bedingungen", bronD: "laut Dinel", bronE: "Erläuterung von Ebora", trechter: "Mit Schalltrichter", waarom: "Warum dieses Gerät?", alternatieven: "Weitere Möglichkeiten, in der Reihenfolge unserer Empfehlung", kiesAls: "Wählen Sie dieses, wenn {x}.", zelfde: "Gleiches Messprinzip wie das {s}.", vWand: "Woraus besteht die Behälterwand?", wand: ["Weiß ich nicht", "Metall", "Kunststoff oder Glas"], wWand: "Misst durch die Behälterwand, keine Bohrung nötig", wWandLet: "Funktioniert nur durch eine Wand aus Kunststoff oder Glas", wGoed: "Laut Dinel gut geeignet für {m}", wMits: "Bedingt geeignet für {m}", wEig: "Geeignet bei: {x}", wLet: "Nur bedingt bei: {x}", wHoog: "Machbar bei Ihrer Höhe ({h})", cipWarm: "Die Reinigung (CIP) erfolgt oft bei 70 bis 85 °C. Wählen Sie die höchste vorkommende Temperatur.", wGoedkoop: "Günstigste passende Wahl", wContact: "Misst ohne Produktberührung", wEx: "In ATEX-Ausführung lieferbar", wHeet: "Für hohe Temperaturen lieferbar", wNodig: "Preis inklusive des erforderlichen Niveaurelais", richt: "etwa {p} in Ihrer Situation", kiesDeze: "{s} wählen", wijzig: "Situation anpassen", zonder: "Ohne \"{x}\" passen {n} Serien.", adviesKeuze: "Unsere Empfehlung für Ihre Situation", nietEx: "Nicht für einen ATEX-Bereich", nietHeet: "Nicht für diese Temperatur geeignet", mailAdvies: "Diese Empfehlung ist eine erste Wahl anhand der Dinel-Tabellen. Im Zweifel mailen Sie uns gerne.",
       opnieuw: "Neu beginnen", mailOns: "Fragen? Mailen Sie uns", distributeur: "Distributor von", titel: "Dinel-Konfigurator",
       sub: "Konfigurieren Sie Ihr Füllstandmessgerät, Ihren Füllstandschalter oder Sensor, mit Bestellcode und Preis", vorige: "← Vorheriger Schritt", voet: "Produktdaten: Dinel, Preisliste {j}",
       offlineTitel: "Vorübergehend nicht verfügbar", offline: "Der Konfigurator konnte nicht geladen werden. Mailen Sie uns gerne: ", bestelcode: "Bestellcode", prijs: "Preis", verder: "Weiter",
@@ -210,13 +210,13 @@
       b.onclick = () => { stap = s; teken(); };
       nav.append(b);
     });
-    tekenCode(); tekenHeld(); tekenSamen(); tekenVragen();
+    tekenCode(); tekenHeld();
     $("terug").hidden = stap === "branche";
     $("stap-uitleg").hidden = true;
     $("stap-titel").textContent = stapKop();
     const doos = $("opties");
     doos.textContent = ""; doos.className = "opties";
-    tekenStap(doos); tekenTweede(doos);
+    tekenStap(doos); if (samen) samen.naTeken();
   }
   function uitleg(tekst) { const u = $("stap-uitleg"); u.hidden = false; u.textContent = tekst; }
   function tekenCode() {
@@ -357,17 +357,14 @@
   }
   window.DINEL_KENMERK = { maak: maakKenmerk, lees: leesKenmerk, open: openKenmerk, toestand: () => ({ medium: medium || "", sit: Object.assign({}, sit, { eig: [...sit.eig].sort() }), sitGezien, model: model && model.id, k: Object.assign({}, k), toe: [...toe].sort(), toeGezien, stap }) };
 
-  // ── samen kijken: klant en medewerker op hetzelfde scherm (Frank 26-12), verbinding in samen.js ──
-  const samen = { kanaal: null, nr: "", ik: Math.random().toString(36).slice(2, 10), n: 0, laatst: "", online: false, anderen: {}, gast: false, fout: "", bezig: false, klok: 0, sinds: 0, hoi: 0, vraag: null, vraagKlaar: 0, antw: null, beantwoord: {}, klantTaal: "", taalWeg: "", tweede: true };
+  // ── samen kijken en vragen voor de klant: gedeelde kern in configurator_samen/ (Frank 26-12) ──
   const eigenMedium = () => !!med() && !data.kenmerk.media.includes(medium);      // intern met Claude opgezocht: de website kent het niet
   const staatNu = () => ({ b: branche, m: medium, s: { d: sit.doel, q: sit.plek, x: sit.ex, t: sit.temp, h: sit.hoog, c: sit.contactloos, w: sit.wand, e: [...sit.eig].sort() }, g: sitGezien, o: model ? model.id : null, k: Object.keys(k).sort().map((q) => [q, k[q]]), a: [...toe].sort(), z: toeGezien, p: stap });
-  const staatTekst = (o) => { try { return JSON.stringify([o.b, o.m, o.s.d, o.s.q, o.s.x, o.s.t, o.s.h, o.s.c, o.s.w, o.s.e, o.g, o.o, o.k, o.a, o.z, o.p]); } catch (e) { return ""; } };
   function zetStaat(o) {               // alleen waarden die in de configurator bestaan; al het andere wordt geweigerd
     if (!o || typeof o !== "object" || !o.s || typeof o.s !== "object") return false;
     const m = o.o == null ? null : data.modellen.find((q) => q.id === o.o), nl = (x) => x === null || x === "";
     if (m === undefined || !(nl(o.b) || data.branches.some((q) => q.id === o.b)) || !(nl(o.m) || data.media.some((q) => q.id === o.m))) return false;
-    const vak = {}, oudeStap = stap, s = o.s, lijst = (x) => (Array.isArray(x) ? x.slice(0, 40) : []);
-    document.querySelectorAll("#opties [id^='f-']").forEach((i) => { vak[i.id] = i.type === "checkbox" ? i.checked : i.value; });      // half ingevuld formulier niet kwijtraken
+    const s = o.s, lijst = (x) => (Array.isArray(x) ? x.slice(0, 40) : []);
     if (medium !== o.m || branche !== o.b) { branche = o.b; medium = o.m; nieuwBegin(); }
     sit = { doel: data.doelen.some((d) => d.id === s.d) ? s.d : "", plek: ["boven", "zij"].includes(s.q) ? s.q : "", ex: s.x === true, temp: KM_TEMP.includes(s.t) ? s.t : 60, hoog: HOOGTES.includes(s.h) ? s.h : null, contactloos: s.c === true, wand: ["metaal", "kunststof"].includes(s.w) ? s.w : "", eig: new Set(lijst(s.e).filter((i) => data.eigenschappen.some((e) => e.id === i))) };
     if (model !== m) adviesX = null;
@@ -387,143 +384,11 @@
     const eerst = l.findIndex((q) => !gekozen(q)), wil = l.indexOf(o.p);      // nooit verder dan wat er is ingevuld
     stap = l[wil < 0 || eerst >= 0 && wil > eerst ? Math.max(0, eerst) : wil];
     teken();
-    if (stap !== oudeStap) document.querySelector(".configpaneel").scrollTop = 0;
-    Object.keys(vak).forEach((i) => { const v = $(i); if (v) { if (v.type === "checkbox") v.checked = vak[i]; else v.value = vak[i]; } });
     return true;
   }
-  // elk bericht: wie (i), rol (r: e = Ebora, k = klant), taal (l) en, van Ebora, de vraag die de klant te zien krijgt (q)
-  function samenStuur(soort, extra) {
-    if (!samen.kanaal) return;
-    samen.taalWeg = taal;
-    samen.kanaal.stuur(Object.assign({ i: samen.ik, a: soort, r: S.intern ? "e" : "k", l: taal }, S.intern ? { q: samen.vraag } : {}, soort === "staat" ? { n: samen.n, d: staatNu() } : {}, extra || {}));
-  }
-  const vraagSleutel = (id) => { const L = window.DINEL_VRAGENLIJST, eigen = (x) => Object.prototype.hasOwnProperty.call(L, x); if (eigen(id)) return id; return Object.keys(L).sort((x, y) => y.length - x.length).find((x) => data.eigenschappen.some((e) => e.id === id) && id.startsWith(x)) || null; };
-  const vraagTekst = (id, tl, n) => { const v = window.DINEL_VRAGENLIJST[vraagSleutel(id)]; return (v[tl] || v.nl).map((x) => x.replace("{n}", n)); };
-  function samenBericht(d) {
-    if (typeof d.i !== "string" || d.i.length > 12 || d.i === samen.ik) return;
-    const nieuw = !samen.anderen[d.i], begin = (o) => !!o && o.b === null && !o.o;
-    if (d.a === "weg") delete samen.anderen[d.i]; else samen.anderen[d.i] = Date.now();
-    if (d.a === "hoi") samenStuur(samen.n && !eigenMedium() ? "staat" : "leef");
-    else if (d.a === "staat" && nieuw) samenStuur("leef");
-    if (S.intern && d.r === "k" && Object.prototype.hasOwnProperty.call(T, d.l) && d.l !== samen.klantTaal) { samen.klantTaal = d.l; if (samen.n) teken(); else tekenVragen(); }
-    // nieuwste wijziging wint; tegelijk gewijzigd: vaste volgorde, zodat beide kanten op hetzelfde uitkomen
-    if (d.a === "staat" && Number.isInteger(d.n) && d.n > 0 && d.n < 1e9 && (d.n > samen.n || d.n === samen.n && d.i > samen.ik)) {
-      if (samen.gast && !S.intern && !samen.n && begin(d.d) && !begin(staatNu())) { samen.n = d.n; samen.laatst = ""; }      // klant had al gekozen en Ebora begint net: keuzes van de klant houden
-      else if (staatTekst(d.d) === staatTekst(staatNu()) || zetStaat(d.d)) { samen.n = d.n; samen.laatst = staatTekst(staatNu()); }
-    }
-    if (!S.intern && d.r === "e" && "q" in d) {        // vraag van Ebora: alleen een naam uit de vaste lijst, de tekst komt uit vragen.js
-      const q = d.q, goed = q && typeof q === "object" && typeof q.i === "string" && q.i.length < 60 && Number.isInteger(q.s) && vraagSleutel(q.i) ? { i: q.i, s: q.s, n: KM_TEMP.includes(q.n) ? q.n : "" } : null;
-      if ((goed && goed.s) !== (samen.vraag && samen.vraag.s) && !(goed && goed.s <= samen.vraagKlaar)) { samen.vraag = goed; tekenVragen(); if (goed) $("slim").scrollIntoView({ block: "nearest", behavior: "smooth" }); }
-    }
-    if (S.intern && d.a === "antwoord" && samen.vraag && d.s === samen.vraag.s && ["ja", "nee", "onbekend", "boven", "zij", "meten", "schakelen"].includes(d.w)) { samen.antw = { id: samen.vraag.i, n: samen.vraag.n, w: d.w }; samen.beantwoord[samen.vraag.i] = d.w; samen.vraag = null; samenStuur("leef"); tekenVragen(); }
-    tekenSamen();
-  }
-  function samenTik() {                // eigen wijziging doorgeven; elke 6 s laten weten dat we er nog zijn
-    if (!samen.kanaal) return;
-    const nu = staatTekst(staatNu()), tijd = Date.now();
-    if (samen.online && nu !== samen.laatst && (samen.n || !samen.gast) && !eigenMedium()) { samen.laatst = nu; samen.n++; samenStuur("staat"); }
-    if (samen.online && (tijd - samen.hoi > 6000 || samen.taalWeg !== taal)) { samen.hoi = tijd; samenStuur(samen.n ? "leef" : "hoi"); }
-    const oud = klantErbij();
-    Object.keys(samen.anderen).forEach((i) => { if (tijd - samen.anderen[i] > 20000) delete samen.anderen[i]; });
-    if (oud !== klantErbij()) tekenVragen();
-    tekenSamen();
-  }
-  const klantErbij = () => !!samen.kanaal && Object.keys(samen.anderen).length > 0;
-  const samenLeeg = () => ({ n: 0, laatst: "", online: false, anderen: {}, fout: "", hoi: 0, vraag: null, vraagKlaar: 0, antw: null, beantwoord: {}, klantTaal: "", taalWeg: taal });
-  function samenOpen(nr, gast) {
-    if (samen.kanaal) samenStop();
-    Object.assign(samen, samenLeeg(), { nr, gast, sinds: Date.now() });
-    samen.kanaal = window.DINEL_KANAAL(nr, samenBericht, (aan) => { const eerst = aan && !samen.online; samen.online = aan; if (eerst) { samen.hoi = Date.now(); samenStuur("hoi"); } tekenSamen(); });
-    clearInterval(samen.klok); samen.klok = setInterval(samenTik, 300);
-    tekenSamen();
-  }
-  async function samenBegin() {        // vrij nummer zoeken: reageert er iemand, dan is het in gebruik
-    samen.bezig = true; samen.fout = ""; tekenSamen();
-    for (let p = 0; p < 5; p++) {
-      const nr = String(1000 + Math.floor(Math.random() * 9000)), tot = Date.now() + 9000;
-      let bezet = false, aan = false;
-      const proef = window.DINEL_KANAAL(nr, () => { bezet = true; }, (x) => { if (x && !aan) { aan = true; proef.stuur({ i: samen.ik, a: "hoi" }); } });
-      while (!aan && Date.now() < tot) await new Promise((r) => setTimeout(r, 100));
-      if (aan) await new Promise((r) => setTimeout(r, 900));
-      proef.stop();
-      if (!aan) break;
-      if (!bezet) { samen.bezig = false; return samenOpen(nr, false); }
-    }
-    samen.bezig = false; samen.fout = "samenFout"; tekenSamen();
-  }
-  function samenStop() {
-    if (samen.kanaal) { samen.vraag = null; samenStuur("weg"); samen.kanaal.stop(); }
-    clearInterval(samen.klok); const tweede = !!andereTaal(); samen.kanaal = null; samen.nr = ""; Object.assign(samen, samenLeeg(), { beantwoord: samen.beantwoord });      // antwoorden uit het gesprek blijven staan na ophangen
-    tekenSamen(true); if (tweede) teken(); else tekenVragen();
-  }
-  window.addEventListener("pagehide", () => { if (samen.kanaal) samenStuur("weg"); });
-  const isMeekijk = (x) => /^\s*\d{4}\s*$/.test(x);
-  const metTel = (cls, sleutel) => { const p = el("p", cls), [a, b] = t(sleutel).split("{t}"), l = el("a", null, S.telefoon); l.href = "tel:" + S.telefoon.replace(/[^+\d]/g, ""); p.append(a); if (b != null) p.append(l, b); return p; };
-  let samenBeeld = "";
-  function tekenSamen(altijd) {        // bovenaan in het blauwe vlak
-    const b = $("samen"), er = klantErbij(), zoekt = samen.kanaal && samen.gast && !samen.n, lang = zoekt && Date.now() - samen.sinds > 7000, ander = S.intern && er && samen.klantTaal && samen.klantTaal !== taal;
-    const beeld = [taal, samen.nr, samen.bezig, samen.online, er, zoekt, lang, samen.fout && samen.fout + maakKenmerk(), !!samen.kanaal, eigenMedium(), ander && samen.klantTaal].join("|");
-    if (!altijd && beeld === samenBeeld) return;      // niet hertekenen terwijl iemand typt
-    samenBeeld = beeld; b.textContent = ""; b.className = "samen" + (samen.kanaal ? " aan" : "") + (er && !zoekt ? " samen-er" : "");
-    const knop = (cls, x, doe) => { const q = el("button", cls, x); q.type = "button"; q.onclick = doe; return q; };
-    const invul = (label, ph, knopnaam, doe) => {
-      const f = el("form", "meekijken"), l = el("label", null, label), i = el("input", "form-invoer"), k2 = el("button", "samen-knop", knopnaam), fout = el("p", "meekijk-fout");
-      i.type = "text"; i.id = l.htmlFor = "meekijk-invoer"; i.placeholder = ph; i.autocomplete = "off"; i.spellcheck = false; k2.type = "submit"; fout.setAttribute("role", "alert");
-      f.onsubmit = (ev) => { ev.preventDefault(); fout.textContent = ""; if (!i.value.trim()) return i.focus(); if (isMeekijk(i.value)) return samenOpen(i.value.trim(), true); fout.textContent = doe(i.value) || ""; };
-      f.append(l, i, k2, fout); return f;
-    };
-    if (samen.kanaal) {
-      const tk = !samen.online ? "samenVerbinden" : lang ? "samenNiet" : zoekt ? "samenVerbinden" : er ? (S.intern ? "samenKlant" : "samenEr") : samen.gast ? "samenWeg" : S.intern ? "samenWachtKlant" : "samenWacht";
-      const st = el("span", "samen-stand", t(tk)), rij = el("div", "samen-rij"); st.setAttribute("role", "status");
-      rij.append(el("strong", "samen-nr", samen.nr), knop("link-knop", t("samenStop"), samenStop));
-      b.append(el("span", "samen-kop", t("meekijkId")), rij, st);
-      if (!samen.gast && !er) b.append(S.intern ? el("p", "prijs-noot", "Geef dit nummer door aan de klant. De klant vult het op de website in, bovenaan in het blauwe vlak.") : metTel("prijs-noot", "samenNoem"));
-      if (ander) { const l = el("label", "samen-taal"), v = el("input"); v.type = "checkbox"; v.checked = samen.tweede; v.onchange = () => { samen.tweede = v.checked; teken(); }; l.append(v, "De klant kijkt in het " + { nl: "Nederlands", en: "Engels", de: "Duits" }[samen.klantTaal] + ". Toon ook die teksten."); b.append(l); }
-      if (S.intern && eigenMedium()) b.append(el("p", "let-op", "Dit medium is met Claude opgezocht en staat niet op de website. De klant ziet dit scherm daarom niet. Kies samen het medium uit de lijst dat er het meest op lijkt."));
-      return;
-    }
-    b.append(el("span", "samen-kop", S.intern ? "Samen kijken met de klant" : t("samenTitel")));
-    const maak = knop(S.intern ? "samen-los" : "samen-knop", samen.bezig ? t("samenVerbinden") : S.intern ? "Of maak een nummer voor de klant" : t("samenKnop"), samenBegin); maak.disabled = samen.bezig;
-    if (S.intern) {
-      b.append(invul("Nummer van de klant", "Meekijk-ID, 4 cijfers", "Meekijken", (w) => { const r = leesKenmerk(w); if (!r) return "Dit klopt niet. Een Meekijk-ID heeft 4 cijfers."; openKenmerk(r); }), maak);
-      if (samen.fout) b.append(el("p", "meekijk-fout", "Verbinden lukt nu niet. Probeer het zo nog eens, of vraag de klant om het kenmerk."));
-    } else {
-      b.append(metTel("prijs-noot", samen.fout || "samenUitleg"), maak, invul(t("samenVul"), t("samenPh"), t("samenMee"), () => t("samenCijfers")));
-      const kr = samen.fout && kenmerkRegel(); if (kr) b.append(kr);
-    }
-  }
-  window.DINEL_SAMEN = { staat: staatNu, zet: zetStaat, info: () => ({ nr: samen.nr, n: samen.n, online: samen.online, anderen: Object.keys(samen.anderen).length, klantTaal: samen.klantTaal, vraag: samen.vraag && samen.vraag.i }) };
-
-  // ── intern: kijkt de klant in een andere taal, dan staat die tekst er klein onder (Frank 26-12) ──
-  const andereTaal = () => (S.intern && samen.kanaal && samen.tweede && samen.klantTaal && samen.klantTaal !== taal ? samen.klantTaal : "");
-  function tekenTweede(doos) {         // zelfde scherm nog eens tekenen in de andere taal, buiten beeld, en de verschillen erbij zetten
-    const a = andereTaal(); if (!a) return;
-    const mij = [taal, laatsteAdvies, knopTekst, toeGezien], u = $("stap-uitleg"), uit = [u.hidden, u.textContent], b = el("div", "opties"), letters = (x) => x.replace(/[^\p{L}]/gu, "").toLowerCase();
-    let titel = "", uitl = "", gelukt = false;
-    try {
-      taal = a; u.textContent = ""; u.hidden = true;
-      if (stap === "klaar") S.intern = false;           // geen tweede offertevak: alleen de samenvatting wordt vergeleken
-      titel = stapKop(); tekenStap(b); uitl = u.hidden ? "" : u.textContent; gelukt = true;
-    } catch (e) { console.warn("tweede taal", e); }
-    finally { S.intern = true; [taal, laatsteAdvies, knopTekst, toeGezien] = mij; u.hidden = uit[0]; u.textContent = uit[1]; }
-    if (!gelukt) return;
-    const erbij = (na, x) => { const s2 = el("span", "andere-taal", x.trim()); s2.lang = a; na.after(s2); }, werk = [];
-    const paar = (x, y) => {
-      if (x.nodeType === 3 && y.nodeType === 3) { if (letters(y.textContent) && letters(x.textContent) !== letters(y.textContent)) werk.push([x, y.textContent]); return; }
-      if (x.nodeType !== 1 || y.nodeType !== 1 || x.tagName !== y.tagName || /^(INPUT|SELECT|TEXTAREA|SVG|IMG)$/i.test(x.tagName) || x.classList.contains("ai-vak")) return;
-      const p = [...x.childNodes], q = [...y.childNodes]; if (p.length === q.length) p.forEach((c, n) => paar(c, q[n]));
-    };
-    if (stap === "klaar") { const x = doos.querySelector(".samenvatting-kaart"), y = b.querySelector(".samenvatting-kaart"); if (x && y) paar(x, y); } else paar(doos, b);
-    werk.forEach(([x, y]) => erbij(x, y));
-    const kop = $("stap-titel"); if (letters(titel) !== letters(kop.textContent)) erbij(kop.firstChild, titel);
-    if (uitl && !u.hidden && u.firstChild && letters(uitl) !== letters(u.textContent)) erbij(u.firstChild, uitl);
-  }
-
-  // ── intern: slimme vragen per stap. Het advies rekent uit welke vragen iets kunnen veranderen ──
+  // antwoord van de klant (of een klik van de medewerker) verwerken in de situatie
   function pasVraagToe(id, w) {        // antwoord van de klant (of een klik van de medewerker) verwerken in de situatie
-    if (S.intern && id.startsWith("v-")) { samen.beantwoord[id] = w; if (samen.vraag && samen.vraag.i === id) { samen.vraag = null; samenStuur("leef"); } return tekenVragen(); }
-    if (w === "onbekend") return;
-    if (id === "plek" && ["boven", "zij"].includes(w)) sit.plek = w;
+    if ((id === "plek" || id === "plekmeten") && ["boven", "zij"].includes(w)) sit.plek = w;
     else if (id === "doel" && doelen().some((d) => d.id === w)) sit.doel = w;
     else if (id === "ex") sit.ex = w === "ja";
     else if (id === "los") sit.contactloos = w === "ja";
@@ -533,29 +398,23 @@
     else return;
     teken();
   }
-  const VRAAG_KNOPPEN = (id) => (id === "plek" ? ["boven", "zij"] : id === "doel" ? doelen().map((d) => d.id).filter((x) => x !== "overig") : ["ex", "los", "warm", "wand"].includes(id) || id.startsWith("v-") || data.eigenschappen.some((e) => e.id === id) ? ["ja", "nee"] : []);
-  const antwoordTekst = (w) => ({ ja: t("ja"), nee: t("nee"), onbekend: t("weetNiet"), boven: t("plekken")[1], zij: t("plekken")[2] }[w] || lab((data.doelen.find((d) => d.id === w) || {}).naam));
+  const VRAAG_KNOPPEN = (id) => (id === "plek" || id === "plekmeten" ? ["boven", "zij"] : id === "doel" ? (sit.doel ? [] : doelen().map((d) => d.id).filter((x) => x !== "overig")) : ["ex", "los", "warm", "wand"].includes(id) || data.eigenschappen.some((e) => e.id === id) ? ["ja", "nee"] : []);
   // verder in gesprek na de configuratie: productgroepen die bij de branche horen; stortgoed heeft eigen vragen
   const VERDER = { voeding: ["afsluiter", "druktemp", "kijkglas"], water: ["flow", "analyse", "leiding"], chemie: ["leiding", "afsluiter", "veilig"], petro: ["slang", "veilig", "filter"], farma: ["afsluiter", "kijkglas", "druktemp"], verwarming: ["stoom", "druktemp", "veilig"], transport: ["slang", "filter", "flow"], bouw: ["slangafsluiter", "perslucht", "afsluiter"], machine: ["perslucht", "druktemp", "filter"], kunststof: ["perslucht", "slangafsluiter", "filter"] };
-  const verderVragen = () => ["v-storing"].concat((med() && med().stort ? ["slangafsluiter", "perslucht", "filter"] : VERDER[branche] || ["afsluiter", "flow", "druktemp"]).map((x) => "v-" + x), "v-project").map((id) => ({ id, verder: true, knoppen: ["ja", "nee"] }));
-  function gespreksnotitie() {
-    const r = Object.keys(samen.beantwoord).filter((id) => id.startsWith("v-")).map((id) => "- " + vraagTekst(id, "nl", "")[0] + " " + { ja: "Ja", nee: "Nee", onbekend: "Weet de klant niet" }[samen.beantwoord[id]]);
-    return ["Gespreksnotitie Dinel-configurator, " + new Date().toLocaleDateString("nl-NL"), (med() ? "Medium: " + med().naam.nl + ". " : "") + (model ? "Bestelcode: " + codeVan(model, k) : "")].concat(r).join("\n");
-  }
-  let vraagKlok = 0;
   function slimmeVragen() {            // [{id, controle, knoppen: [antwoord], doe}], belangrijkste eerst
     const uit = [], mm = med(), vast = (...l) => l.map((id) => ({ id }));
-    if (stap === "branche" || stap === "medium") return vast("puur", "doel", "vervang").map((v) => (v.id === "doel" ? { id: "doel", open: true } : v));
+    if (stap === "branche" || stap === "medium") return vast("puur", "doel", "vervang");
     if ((stap === "situatie" || stap === "model") && mm) {
       if (!sit.doel) return [{ id: "doel", knoppen: VRAAG_KNOPPEN("doel") }];
       if (sit.doel === "overig") return [];
       const nu = rangschik(sit), top = nu[0] && nu[0].m.id, ids = nu.map((c) => c.m.id);
-      if (!sit.plek) uit.push({ id: "plek", gewicht: 2000, knoppen: ["boven", "zij"] });
-      if (sit.doel === "meten" && !sit.hoog) uit.push({ id: mm.stort ? "hoogsilo" : "hoog", gewicht: 1000, naar: stap === "model" });
+      if (!sit.plek && sit.doel === "meten" && wandMeten()) uit.push({ id: "plekmeten", gewicht: 900, knoppen: ["boven", "zij"], label: (w) => (w === "boven" ? "Van bovenaf" : "Onderin de wand") });
+      if (!sit.plek && sit.doel === "schakelen") uit.push({ id: "plek", gewicht: 2000, knoppen: ["boven", "zij"], label: (w) => (w === "boven" ? "Van bovenaf" : "Zijkant") });
+      if (sit.doel === "meten" && !sit.hoog) uit.push({ id: mm.stort ? "hoogsilo" : "hoog", gewicht: 1000, naar: stap === "model" ? () => { stap = "situatie"; teken(); } : null });
       const proef = (id, anders, w, factor, controle) => {      // alleen vragen wat het advies kan veranderen; het scherm laat zien wat er verandert
         const dan = rangschik(Object.assign({}, sit, anders)), t2 = dan[0] && dan[0].m.id, weg = ids.filter((i) => !dan.some((c) => c.m.id === i));
         if (t2 === top && !weg.length) return;
-        uit.push({ id, controle, geen: !t2, gewicht: ((t2 !== top ? 100 : 0) + weg.length) * factor, knoppen: [w] });
+        uit.push({ id, controle, n: sit.temp, label: controle ? () => "Nee, klopt niet" : null, extra: t2 ? "" : "Let op: dan past geen enkele serie en is overleg met Dinel nodig.", gewicht: ((t2 !== top ? 100 : 0) + weg.length) * factor, knoppen: [w] });
       };
       if (!sit.ex) proef("ex", { ex: true }, "ja", mm.brandbaar || mm.stofex ? 5 : 1);
       const warm = KM_TEMP[KM_TEMP.indexOf(sit.temp) + 1];
@@ -568,56 +427,31 @@
         else { eig.add(e.id); proef(e.id, { eig }, "ja", e.id.startsWith("liquid-gases") || e.id.startsWith("aggressive") ? 0.2 : 1); }
       });
       // wat de klant al beantwoordde niet nog eens vragen
-      return uit.filter((v) => !["nee", "ja"].includes(samen.beantwoord[v.id])).sort((a, b) => b.gewicht - a.gewicht).slice(0, 5);
+      return uit.filter((v) => !["nee", "ja"].includes(samen && samen.beantwoord(v.id))).sort((a, b) => b.gewicht - a.gewicht).slice(0, 5);
     }
-    if (stap === "klaar") return vast("stuks", "wanneer", "mail").concat(verderVragen());
-    return window.DINEL_VRAGENLIJST["k-" + stap] ? vast("k-" + stap) : [];
+    if (stap === "klaar") return vast("stuks", "wanneer", "mail").map((v) => (v.id === "wanneer" ? Object.assign(v, { extra: "De levertijd is " + lab(S.levertijd) + "." }) : v));
+    return vast("k-" + stap);
   }
-  function tekenVragen() {             // onderaan in het blauwe vlak
-    const b = $("slim");
-    clearTimeout(vraagKlok);
-    if (!data) return;
-    if (!S.intern) {                   // website: de vraag die Ebora nu laat zien, met antwoordknoppen
-      const q = samen.kanaal && samen.vraag; b.textContent = ""; b.hidden = !q; if (!q) return;
-      const kn = el("div", "slim-knoppen"), klaar = (w) => { samen.vraagKlaar = q.s; samen.vraag = null; samenStuur("antwoord", { s: q.s, w }); tekenVragen(); pasVraagToe(q.i, w); };
-      const l = VRAAG_KNOPPEN(q.i); if (l.length) l.concat("onbekend").forEach((w) => { const k2 = el("button", "slim-knop", antwoordTekst(w)); k2.type = "button"; k2.onclick = () => klaar(w); kn.append(k2); });
-      const [v, w] = vraagTekst(q.i, taal, q.n);
-      b.append(el("h3", null, t("eboraVraagt")), el("strong", "slim-vraag", v), el("p", "klein", w), l.length ? kn : el("p", "prijs-noot", t("zegHet")));
-      b.setAttribute("role", "status"); return;
-    }
-    vraagKlok = setTimeout(() => {     // na het tekenen: het scherm mag er niet op wachten
-      const l = slimmeVragen(), ol = el("ol"), ol2 = el("ol"), a = andereTaal(), er = klantErbij();
-      if (samen.vraag && !l.some((v) => v.id === samen.vraag.i)) { samen.vraag = null; samenStuur("leef"); }      // niet meer van belang: ook bij de klant weg
-      b.textContent = ""; b.hidden = !l.length && !samen.antw;
-      if (samen.antw) { const p = el("p", "klant-antwoord"); p.append(el("strong", null, "Klant antwoordt: " + antwoordTekst(samen.antw.w)), el("span", "klein", vraagTekst(samen.antw.id, taal, samen.antw.n)[0])); b.append(p); }
-      l.forEach((v) => {
-        const li = el("li"), n = sit.temp, [vr, wr] = vraagTekst(v.id, taal, n), tip = window.DINEL_VRAGENLIJST[vraagSleutel(v.id)].tip;
-        li.append(el("strong", null, (v.controle ? "Even controleren: " : "") + (v.controle ? klein(vr) : vr)), el("span", "klein", wr + (v.id === "wanneer" ? " De levertijd is " + lab(S.levertijd) + "." : "") + (v.geen ? " Let op: dan past geen enkele serie en is overleg met Dinel nodig." : "")), ...(tip ? [el("span", "klein slim-tip", "Tip: " + tip)] : []));
-        if (a) { const x = vraagTekst(v.id, a, n), s2 = el("span", "andere-taal"); s2.lang = a; s2.append(el("strong", null, x[0]), " " + x[1]); li.append(s2); }
-        const kv = el("div", "slim-knoppen");
-        (v.knoppen || []).forEach((w) => { const kn = el("button", "slim-knop" + (v.verder && samen.beantwoord[v.id] === w ? " gekozen" : ""), v.controle ? "Nee, klopt niet" : v.id === "plek" ? (w === "boven" ? "Van bovenaf" : "Zijkant") : antwoordTekst(w)); kn.type = "button"; kn.onclick = () => pasVraagToe(v.id, w); kv.append(kn); });
-        if (v.naar) { const kn = el("button", "slim-knop", "Invullen"); kn.type = "button"; kn.onclick = () => { stap = "situatie"; teken(); }; kv.append(kn); }
-        if (er) {                        // vinkje: vraag op het scherm van de klant zetten, in de taal van de klant
-          const lb = el("label", "toon-klant"), c = el("input"); c.type = "checkbox"; c.checked = !!samen.vraag && samen.vraag.i === v.id;
-          c.onchange = () => { samen.antw = null; samen.vraag = c.checked ? { i: v.id, n, s: Date.now() % 1e9 } : null; samenStuur("leef"); tekenVragen(); };
-          lb.append(c, "Toon bij de klant"); kv.append(lb);
-        }
-        if (kv.childNodes.length) li.append(kv);
-        if (v.verder && samen.beantwoord[v.id] === "onbekend") kv.append(el("span", "klein", "Klant weet het niet"));
-        (v.verder ? ol2 : ol).append(li);
-      });
-      if (l.length) b.append(el("h3", null, "Vraag dit aan de klant"), el("p", "prijs-noot", er ? "De klant ziet een vraag alleen als u het vinkje zet." : "Alleen u ziet deze vragen."), ol);
-      if (ol2.childNodes.length) {
-        b.append(el("h3", "slim-verder", "Verder in gesprek"), el("p", "prijs-noot", "De configuratie is klaar. Met deze vragen hoort u wat de klant nog meer nodig heeft."), ol2);
-        if (Object.keys(samen.beantwoord).some((id) => id.startsWith("v-"))) {
-          const kn = el("button", "link-knop", "Kopieer gespreksnotitie"); kn.type = "button";
-          kn.onclick = async () => { const x = gespreksnotitie(); try { await navigator.clipboard.writeText(x); } catch (e) { const h = el("textarea"); h.value = x; document.body.append(h); h.select(); document.execCommand("copy"); h.remove(); } kn.textContent = "Gekopieerd"; };
-          b.append(kn);
-        }
-      }
-    }, 30);
+  function tweedeTaal() {              // zelfde scherm in de andere taal, buiten beeld; het offertevak doet niet mee
+    const mij = [laatsteAdvies, knopTekst, toeGezien], u = $("stap-uitleg"), uit = [u.hidden, u.textContent], doos = el("div", "opties");
+    try {
+      u.textContent = ""; u.hidden = true;
+      if (stap === "klaar") S.intern = false;
+      const titel = stapKop(); tekenStap(doos);
+      return { titel, uitleg: u.hidden ? "" : u.textContent, doos, deel: stap === "klaar" ? ".samenvatting-kaart" : "" };
+    } finally { S.intern = true; [laatsteAdvies, knopTekst, toeGezien] = mij; u.hidden = uit[0]; u.textContent = uit[1]; }
   }
-  window.DINEL_VRAGEN = () => slimmeVragen().map((v) => { const [vraag, waarom] = vraagTekst(v.id, taal, sit.temp); return { id: v.id, vraag, waarom, knoppen: v.knoppen || [] }; });
+  const samen = window.EBORA_SAMEN ? window.EBORA_SAMEN({
+    onderwerp: "dnl", naam: "Dinel-configurator", S, taal: () => taal, zetTaal: (x) => { taal = x; }, klaar: () => !!data,
+    staat: staatNu, zet: zetStaat, begin: (d) => d.b === null && !d.o, stap: () => stap, teken: () => teken(), tweede: tweedeTaal,
+    teksten: window.DINEL_VRAGENLIJST, sleutel: (id, L) => (data.eigenschappen.some((e) => e.id === id) ? Object.keys(L).sort((x, y) => y.length - x.length).find((x) => id.startsWith(x)) : null),
+    vragen: slimmeVragen, verder: () => (stap !== "klaar" ? [] : (med() && med().stort ? ["slangafsluiter", "perslucht", "filter"] : VERDER[branche] || ["afsluiter", "flow", "druktemp"]).map((x) => "v-" + x)),
+    knoppen: VRAAG_KNOPPEN, antwoord: pasVraagToe, antwoordTekst: (w) => (KM_PLEK.includes(w) && w ? plekTekst(w) : lab((data.doelen.find((d) => d.id === w) || {}).naam)),
+    notitie: () => [(med() ? "Medium: " + med().naam.nl + ". " : "") + (model ? "Bestelcode: " + codeVan(model, k) : "")],
+    eigen: () => (eigenMedium() ? "Dit medium is met Claude opgezocht en staat niet op de website. De klant ziet dit scherm daarom niet. Kies samen het medium uit de lijst dat er het meest op lijkt." : ""),
+    anders: (w) => { const r = leesKenmerk(w); if (!r) return "Dit klopt niet. Een Meekijk-ID heeft 4 cijfers."; openKenmerk(r); return ""; }, bijFout: () => kenmerkRegel(),
+  }) : null;
+  if (samen) { window.DINEL_KANAAL = (...x) => window.EBORA_KANAAL("dnl", ...x); window.DINEL_SAMEN = { staat: staatNu, zet: zetStaat, info: samen.info }; window.DINEL_VRAGEN = samen.vragen; }
 
   // ── volledige bestelcode invoeren ────────────────────────────────────────────────────────────
   const schoonCode = (x) => x.trim().toUpperCase().replace(/[\u2010-\u2015]/g, "-").replace(/^DINEL\s+/, "").replace(/\s+/g, "").replace(/"/g, "");
@@ -672,7 +506,7 @@
     f.onsubmit = async (ev) => {
       ev.preventDefault(); uit.textContent = "";
       if (!i.value.trim()) return i.focus();
-      if (isMeekijk(i.value)) return samenOpen(i.value.trim(), true);
+      if (samen && samen.isNummer(i.value)) return samen.open(i.value.trim());
       if (lijktKenmerk(i.value)) { const r = leesKenmerk(i.value); if (r) return openKenmerk(r); uit.append(el("p", null, t("kenmerkFout"))); return; }
       const g = leesCode(i.value);
       if (g) return openCode(g.model, g.keuzes);
@@ -723,7 +557,7 @@
   }
   function kiesBranche(b) { if (branche !== b) { branche = b; medium = null; nieuwBegin(); } volgendeStart(); }
   function kiesMedium(m) { if (medium !== m) { medium = m; nieuwBegin(); } volgendeStart(); }
-  function nieuwBegin() { model = null; k = {}; toe = new Set(); toeGezien = false; adviesX = null; laatsteAdvies = null; samen.antw = null; samen.beantwoord = {}; antwoorden = {}; antwoordenOpen = false; verwerkt = ""; voorAanpassing = null; sit = legeSituatie(); sitGezien = false; if (medium) sit.eig = new Set(med().vooraf); }
+  function nieuwBegin() { model = null; k = {}; toe = new Set(); toeGezien = false; adviesX = null; laatsteAdvies = null; if (samen) samen.wisAntwoorden(); antwoorden = {}; antwoordenOpen = false; verwerkt = ""; voorAanpassing = null; sit = legeSituatie(); sitGezien = false; if (medium) sit.eig = new Set(med().vooraf); }
   function volgendeStart() { const l = stappen(); stap = l[l.indexOf(stap) + 1]; teken(); document.querySelector(".configpaneel").scrollTop = 0; }
   const mediumKaart = (m) => kaart(lab(m.naam), m.kenmerken.map(lab).join(" · "), medium === m.id, () => { if (!m.branches.includes(branche)) { branche = m.branches[0]; medium = null; } stap = "medium"; kiesMedium(m.id); });
   function tekenBranches(doos) {
@@ -878,6 +712,9 @@
   }
   window.DINEL_ADVIES = (mediumId, s) => { const oud = medium; medium = mediumId; const r = rangschik(Object.assign({ doel: "", ex: false, temp: 60, hoog: null, contactloos: false }, s, { eig: new Set(s.eig || (med() || { vooraf: [] }).vooraf) })); medium = oud; return r.map((c) => ({ id: c.m.id, prijs: c.prijs, x: c.x, code: codeVan(c.m, c.x) })); };
   const doelen = () => data.doelen.filter((d) => data.modellen.some((m) => m.doel === d.id && (!med() || oordeel(m) > 0)));
+  // continu meten: alles gaat van bovenaf, behalve een druksensor die onderin in de wand wordt geschroefd (Frank 26-12)
+  const wandMeten = () => { const s = Object.assign({}, sit, { plek: "zij" }); return sit.doel === "meten" && data.modellen.some((m) => m.doel === "meten" && geschiktVoor(m, s) && voorbeeld(m, s)); };
+  const plekTekst = (c) => (c === "zij" && sit.doel === "meten" ? t("plekMeten") : t("plekken")[KM_PLEK.indexOf(c)]);
   function tekenSituatie(doos) {
     const mm = med(), ds = doelen();
     if (ds.length === 1) sit.doel = ds[0].id;
@@ -892,7 +729,8 @@
     };
     vraag(t("vDoel"), ds.map((d) => [d.id, lab(d.naam)]), sit.doel, (w) => { sit.doel = w; });
     if (sit.doel) {
-      if (sit.doel !== "overig") vraag(t("vPlek"), KM_PLEK.map((c, i) => [c, t("plekken")[i]]), sit.plek, (w) => { sit.plek = w; });
+      if (sit.doel === "meten" && sit.plek === "zij" && !wandMeten()) sit.plek = "";
+      if (sit.doel === "schakelen" || wandMeten()) { const v = vraag(t("vPlek"), KM_PLEK.map((c) => [c, plekTekst(c)]), sit.plek, (w) => { sit.plek = w; }); if (sit.doel === "meten") v.append(el("p", "prijs-noot", t("plekUitleg"))); }
       if (sit.doel === "meten") vraag(t(mm && mm.stort ? "vHoogStort" : "vHoog"), HOOGTES.map((h) => [h, hoogteTekst(h)]), sit.hoog, (w) => { sit.hoog = sit.hoog === w ? null : w; });
       const vt = vraag(t("vTemp"), [[60, t("tot", { n: "60 °C" })], [85, t("van85")], [100, t("van100")], [150, t("boven100")]], sit.temp, (w) => { sit.temp = w; });
       if (sit.temp === 60 && [...sit.eig].some((i) => i.startsWith("hygienic"))) vt.append(el("p", "let-op", t("cipWarm")));
@@ -923,7 +761,7 @@
   function sitTekst() {
     const r = [];
     if (sit.doel) r.push(lab(data.doelen.find((d) => d.id === sit.doel).naam));
-    if (sit.plek && sit.doel !== "overig") r.push(klein(t("plekken")[KM_PLEK.indexOf(sit.plek)]));
+    if (sit.plek && sit.doel !== "overig") r.push(klein(plekTekst(sit.plek)));
     if (sit.doel === "meten" && sit.hoog) r.push(klein(hoogteTekst(sit.hoog)));
     if (sit.doel) r.push(sit.temp === 60 ? klein(t("tot", { n: "60 °C" })) : t({ 85: "van85", 100: "van100", 150: "boven100" }[sit.temp]));
     if (sit.ex) r.push("ATEX");
@@ -1006,7 +844,7 @@
     if (!top) {
       doos.append(el("p", "let-op", t(sit.doel === "meten" && sit.plek === "zij" && rangschik(Object.assign({}, sit, { plek: "" })).length ? "zijMeten" : "geenSerie")));
       const opties = data.eigenschappen.filter((e) => sit.eig.has(e.id)).map((e) => [lab(e.naam), { eig: new Set([...sit.eig].filter((i) => i !== e.id)) }, () => sit.eig.delete(e.id)]);
-      if (sit.plek) opties.push([t("plekken")[KM_PLEK.indexOf(sit.plek)], { plek: "" }, () => { sit.plek = ""; }]);
+      if (sit.plek) opties.push([plekTekst(sit.plek), { plek: "" }, () => { sit.plek = ""; }]);
       if (sit.contactloos) opties.push([t("contactloos"), { contactloos: false }, () => { sit.contactloos = false; }]);
       opties.forEach(([n, anders, doe]) => { const a = rangschik(Object.assign({}, sit, anders)).length; if (!a) return; const b = el("button", "link-knop", t("zonder", { x: n, n: a })); b.type = "button"; b.onclick = () => { doe(); teken(); }; doos.append(b); });
       return;
@@ -1383,7 +1221,6 @@
     } else if (bq) { branche = bq.id; stap = "medium"; }
     const m = data.modellen.find((x) => x.id === q.get("model"));
     if (m) { if (!mq) branche = medium = ""; sitGezien = true; model = m; opschonen(); stap = "model"; volgende(); }
-    document.body.classList.toggle("intern", !!S.intern);
     $("app").hidden = false;
     const km = q.get("kenmerk") && leesKenmerk(q.get("kenmerk"));      // link met kenmerk
     if (km) openKenmerk(km); else teken();

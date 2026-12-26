@@ -15,7 +15,7 @@
       opnieuw: "Opnieuw beginnen", mailOns: "Vragen? Mail ons", distributeur: "Distributeur van", titel: "Dinel-configurator",
       sub: "Stel uw niveaumeter, niveauschakelaar of sensor samen, met bestelcode en prijs", vorige: "← Vorige stap", voet: "Productgegevens: Dinel, prijslijst {j}",
       offlineTitel: "Tijdelijk niet beschikbaar", offline: "De configurator kon niet laden. Mail ons gerust: ", bestelcode: "Bestelcode", prijs: "Prijs", verder: "Verder",
-      kiesSerie: "Kies een serie", alles: "Alles", doel: "Doel", medium: "Medium", branche: "In welke branche gaat u meten?", brancheKort: "Branche", kiesMedium: "Wat gaat u meten?", zoek: "Of zoek direct uw medium, bijvoorbeeld melk of diesel",
+      kiesSerie: "Kies een serie", alles: "Alles", doel: "Doel", medium: "Medium", branche: "Of kies eerst uw branche", brancheKort: "Branche", kiesMedium: "Welk medium gaat u meten?", zoek: "Zoek uw medium, bijvoorbeeld melk of diesel",
       zoekLeeg: "Niet gevonden. Kies een branche of ga naar alle series.", alleSeries: "Alle series bekijken", anders: "Mijn medium staat er niet bij", goed: "Goed geschikt voor {m}", redelijk: "Onder voorwaarden geschikt voor {m}", voor: "Aanbevolen voor {m}", mits: "Onder voorwaarden voor {m}", nietVoor: "Niet geschikt voor {m}",
       bijzonder: "Bijzonderheden van uw tank of medium", bijzonderNoot: "U ziet alleen series die Dinel hiervoor geschikt vindt.", principes: "Vergelijk de meetprincipes", plus: "Voordelen", min: "Nadelen", brandbaar: "{m} is brandbaar. Hangt de sensor in een explosiegevaarlijke zone, kies dan een ATEX-uitvoering.", stofex: "Stof van {m} kan explosief zijn. Hangt de sensor in een explosiegevaarlijke zone, kies dan een ATEX-uitvoering.",
       controle: "Let op: Dinel noemt deze elektrode voor {m} {n}. Wij kijken graag met u mee.", nietGeschikt: "niet geschikt", voorwaarden: "alleen onder voorwaarden geschikt", bron: "Geschiktheid volgens de toepassingentabel van Dinel. Eigenschappen van het medium zijn een indicatie.", voeding: "Voeding en uitlezing", montage: "Montage en aansluiting", exzone: "Alleen ATEX", geenSerie: "Geen serie past bij deze keuzes. Zet een filter uit of mail ons.",
@@ -38,7 +38,7 @@
       opnieuw: "Start again", mailOns: "Questions? Mail us", distributeur: "Distributor of", titel: "Dinel configurator",
       sub: "Configure your level meter, level switch or sensor, with order code and price", vorige: "← Previous step", voet: "Product data: Dinel, price list {j}",
       offlineTitel: "Temporarily unavailable", offline: "The configurator could not load. Please mail us: ", bestelcode: "Order code", prijs: "Price", verder: "Continue",
-      kiesSerie: "Choose a series", alles: "All", doel: "Purpose", medium: "Medium", branche: "In which industry will you measure?", brancheKort: "Industry", kiesMedium: "What will you measure?", zoek: "Or search your medium directly, for example milk or diesel",
+      kiesSerie: "Choose a series", alles: "All", doel: "Purpose", medium: "Medium", branche: "Or choose your industry first", brancheKort: "Industry", kiesMedium: "Which medium will you measure?", zoek: "Search your medium, for example milk or diesel",
       zoekLeeg: "Not found. Choose an industry or go to all series.", alleSeries: "View all series", anders: "My medium is not listed", goed: "Well suited for {m}", redelijk: "Conditionally suitable for {m}", voor: "Recommended for {m}", mits: "Conditional for {m}", nietVoor: "Not suitable for {m}",
       bijzonder: "Special conditions of your tank or medium", bijzonderNoot: "Only series that Dinel considers suitable are shown.", principes: "Compare the measuring principles", plus: "Advantages", min: "Disadvantages", brandbaar: "{m} is flammable. If the sensor is in a hazardous area, choose an ATEX version.", stofex: "Dust of {m} may be explosive. If the sensor is in a hazardous area, choose an ATEX version.",
       controle: "Please note: Dinel rates this electrode for {m} as {n}. We are happy to advise.", nietGeschikt: "not suitable", voorwaarden: "only conditionally suitable", bron: "Suitability according to the Dinel application table. Medium properties are indicative.", voeding: "Supply and display", montage: "Mounting and connection", exzone: "ATEX only", geenSerie: "No series matches these choices. Switch off a filter or mail us.",
@@ -61,7 +61,7 @@
       opnieuw: "Neu beginnen", mailOns: "Fragen? Mailen Sie uns", distributeur: "Distributor von", titel: "Dinel-Konfigurator",
       sub: "Konfigurieren Sie Ihr Füllstandmessgerät, Ihren Füllstandschalter oder Sensor, mit Bestellcode und Preis", vorige: "← Vorheriger Schritt", voet: "Produktdaten: Dinel, Preisliste {j}",
       offlineTitel: "Vorübergehend nicht verfügbar", offline: "Der Konfigurator konnte nicht geladen werden. Mailen Sie uns gerne: ", bestelcode: "Bestellcode", prijs: "Preis", verder: "Weiter",
-      kiesSerie: "Wählen Sie eine Serie", alles: "Alle", doel: "Zweck", medium: "Medium", branche: "In welcher Branche messen Sie?", brancheKort: "Branche", kiesMedium: "Was möchten Sie messen?", zoek: "Oder suchen Sie direkt Ihr Medium, zum Beispiel Milch oder Diesel",
+      kiesSerie: "Wählen Sie eine Serie", alles: "Alle", doel: "Zweck", medium: "Medium", branche: "Oder wählen Sie zuerst Ihre Branche", brancheKort: "Branche", kiesMedium: "Welches Medium möchten Sie messen?", zoek: "Suchen Sie Ihr Medium, zum Beispiel Milch oder Diesel",
       zoekLeeg: "Nicht gefunden. Wählen Sie eine Branche oder alle Serien.", alleSeries: "Alle Serien ansehen", anders: "Mein Medium ist nicht dabei", goed: "Gut geeignet für {m}", redelijk: "Bedingt geeignet für {m}", voor: "Empfohlen für {m}", mits: "Bedingt für {m}", nietVoor: "Nicht geeignet für {m}",
       bijzonder: "Besonderheiten Ihres Behälters oder Mediums", bijzonderNoot: "Es werden nur Serien gezeigt, die Dinel dafür als geeignet einstuft.", principes: "Messprinzipien vergleichen", plus: "Vorteile", min: "Nachteile", brandbaar: "{m} ist entzündlich. Befindet sich der Sensor in einem explosionsgefährdeten Bereich, wählen Sie eine ATEX-Ausführung.", stofex: "Staub von {m} kann explosionsfähig sein. Befindet sich der Sensor in einem explosionsgefährdeten Bereich, wählen Sie eine ATEX-Ausführung.",
       controle: "Bitte beachten: Dinel stuft diese Elektrode für {m} als {n} ein. Wir beraten Sie gerne.", nietGeschikt: "nicht geeignet", voorwaarden: "nur bedingt geeignet", bron: "Eignung gemäß der Anwendungstabelle von Dinel. Medieneigenschaften sind Richtwerte.", voeding: "Versorgung und Anzeige", montage: "Montage und Anschluss", exzone: "Nur ATEX", geenSerie: "Keine Serie passt zu dieser Auswahl. Schalten Sie einen Filter aus oder mailen Sie uns.",
@@ -211,7 +211,7 @@
     tekenCode(); tekenHeld();
     $("terug").hidden = stap === "branche";
     $("stap-uitleg").hidden = true;
-    $("stap-titel").textContent = stap === "branche" ? t("branche") : stap === "medium" ? t("kiesMedium") : stap === "model" ? t(med() && sit.doel !== "overig" ? "onsAdvies" : "kiesSerie") : stapTitel(stap);
+    $("stap-titel").textContent = stap === "branche" || stap === "medium" ? t("kiesMedium") : stap === "model" ? t(med() && sit.doel !== "overig" ? "onsAdvies" : "kiesSerie") : stapTitel(stap);
     const doos = $("opties");
     doos.textContent = ""; doos.className = "opties";
     ({ branche: tekenBranches, medium: tekenMedia, situatie: tekenSituatie, model: tekenSeries, E: tekenLengte, R: tekenBereik, K: tekenKabel, toebehoren: tekenToebehoren, klaar: tekenKlaar }[stap] || tekenSegment)(doos);
@@ -367,37 +367,38 @@
   }
   function kiesBranche(b) { if (branche !== b) { branche = b; medium = null; nieuwBegin(); } volgendeStart(); }
   function kiesMedium(m) { if (medium !== m) { medium = m; nieuwBegin(); } volgendeStart(); }
-  function nieuwBegin() { model = null; k = {}; toe = new Set(); toeGezien = false; adviesX = null; laatsteAdvies = null; sit = legeSituatie(); sitGezien = false; if (medium) sit.eig = new Set(med().vooraf); }
+  function nieuwBegin() { model = null; k = {}; toe = new Set(); toeGezien = false; adviesX = null; laatsteAdvies = null; antwoorden = {}; antwoordenOpen = false; verwerkt = ""; voorAanpassing = null; sit = legeSituatie(); sitGezien = false; if (medium) sit.eig = new Set(med().vooraf); }
   function volgendeStart() { const l = stappen(); stap = l[l.indexOf(stap) + 1]; teken(); document.querySelector(".configpaneel").scrollTop = 0; }
   const mediumKaart = (m) => kaart(lab(m.naam), m.kenmerken.map(lab).join(" · "), medium === m.id, () => { if (!m.branches.includes(branche)) { branche = m.branches[0]; medium = null; } stap = "medium"; kiesMedium(m.id); });
   function tekenBranches(doos) {
     const rij = el("div", "zoekrij"), i = el("input", "form-invoer"), uit = el("div", "opties raster-2"), tegels = el("div", "opties raster-2");
+    const tk = el("h3", "tussenkop", t("branche"));
     i.type = "search"; i.placeholder = t("zoek"); i.setAttribute("aria-label", t("zoek")); i.value = zoekterm;
     const kaal = (x) => x.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
     const zoeken = () => {
       zoekterm = i.value; uit.textContent = "";
       const q = kaal(zoekterm.trim());
-      tegels.hidden = !!q; if (doos.querySelector(".direct-rij")) doos.querySelector(".direct-rij").hidden = !!q;
+      tegels.hidden = tk.hidden = !!q; if (doos.querySelector(".direct-rij")) doos.querySelector(".direct-rij").hidden = !!q;
       if (!q) return;
-      const l = data.media.filter((m) => TALEN.some(([c]) => kaal(m.naam[c]).includes(q)));
+      const l = data.media.filter((m) => !m.variant && TALEN.some(([c]) => kaal(m.naam[c]).includes(q)));
       l.slice(0, 12).forEach((m) => uit.append(mediumKaart(m)));
       if (!l.length) uit.append(el("p", "prijs-noot", t("zoekLeeg")));
       if (S.intern && q.length > 2) uit.append(zoekAi(zoekterm.trim()));
     };
     i.oninput = zoeken;
     rij.append(i);
-    data.branches.forEach((b) => { const n = data.media.filter((m) => m.branches.includes(b.id)); tegels.append(kaart(lab(b.naam), n.slice(0, 4).map((m) => lab(m.naam)).join(", ") + (n.length > 4 ? " …" : ""), branche === b.id, () => kiesBranche(b.id))); });
+    data.branches.forEach((b) => { const n = data.media.filter((m) => m.branches.includes(b.id) && !m.variant); tegels.append(kaart(lab(b.naam), n.slice(0, 4).map((m) => lab(m.naam)).join(", ") + (n.length > 4 ? " …" : ""), branche === b.id, () => kiesBranche(b.id))); });
     const alle = el("button", "knop-alle", t("alleSeries")); alle.type = "button"; alle.onclick = () => { branche = ""; medium = ""; nieuwBegin(); volgendeStart(); };
     const direct = el("div", "direct-rij"); direct.append(codeVak(), alle);
-    doos.append(rij, uit, direct);
-    const eerder = S.intern ? data.media.filter((m) => m.ai) : [];
+    doos.append(rij, uit);
+    const eerder = S.intern ? data.media.filter((m) => m.ai && !m.variant) : [];
     if (eerder.length) { const e = el("div", "eerder"), r = el("div", "bereik-suggesties"); eerder.forEach((m) => { const b = el("button", "", lab(m.naam)); b.type = "button"; b.onclick = () => { branche = m.branches[0]; medium = null; stap = "medium"; kiesMedium(m.id); }; r.append(b); }); e.append(el("p", "prijs-noot", "Eerder opgezocht met Claude (gegevens en bronnen zijn bewaard):"), r); doos.append(e); }
-    doos.append(tegels);
+    doos.append(direct, tk, tegels);
     zoeken();
   }
   // ── intern: onbekend medium laten opzoeken door Claude (dinel_medium_ai.py) ───────────────────
-  function zoekAi(naam) {
-    const b = el("div", "ai-vak"), k1 = el("button", "knop-verder", "Zoek \"" + naam + "\" op met Claude"), f = el("p", "prijs-noot", "Staat het medium er niet goed bij? Claude zoekt de eigenschappen op. Dat duurt ongeveer een halve minuut en hoeft maar een keer per medium.");
+  function zoekAi(naam, kort) {         // kort = knop bij een andere betekenis
+    const b = el("div", kort ? "ai-anders" : "ai-vak"), k1 = el("button", kort ? "klant-knop" : "knop-verder", kort ? naam : "Zoek \"" + naam + "\" op met Claude"), f = el("p", "prijs-noot", kort ? "" : "Staat het medium er niet goed bij? Claude zoekt de eigenschappen op. Dat duurt ongeveer een halve minuut en hoeft maar een keer per medium.");
     k1.type = "button"; f.setAttribute("role", "status");
     k1.onclick = async () => {
       k1.disabled = true; k1.textContent = "Claude zoekt…"; f.textContent = "Even geduld, dit duurt meestal 20 tot 60 seconden.";
@@ -419,8 +420,20 @@
   }
   function aiBlok(m) {                 // wat Claude vond, met bronnen: de medewerker kan het nakijken
     const a = m.ai, b = el("div", "ai-vak");
-    b.append(el("h4", null, "Opgezocht door Claude op " + a.op + " (zekerheid: " + a.zekerheid + ")"), el("p", null, a.uitleg), el("p", null, "Beoordeeld volgens de Dinel-tabel als: " + a.als.join(", ").toLowerCase() + "." + (a.temperatuur ? " Temperatuur: " + a.temperatuur + "." : "")));
+    b.append(el("h4", null, "Opgezocht door Claude op " + a.op + " (zekerheid: " + a.zekerheid + ")"), ...(a.aanname ? [el("p", "let-op", "Aanname: " + a.aanname + " Klopt dit niet, typ dan een preciezere omschrijving.")] : []), el("p", null, a.uitleg), el("p", null, "Beoordeeld volgens de Dinel-tabel als: " + a.als.join(", ").toLowerCase() + "." + (a.temperatuur ? " Temperatuur: " + a.temperatuur + "." : "")));
     if (a.let_op.length) b.append(...regels("min", "!", a.let_op));
+    if ((a.vragen || []).length) {
+      const v = el("div", "klantvragen"), ol = el("ol"), kn = el("button", "link-knop", "Vragen kopiëren voor een mail");
+      a.vragen.forEach((x) => { const li = el("li"); li.append(el("strong", null, x.vraag)); if (x.waarom) li.append(el("span", "klein", x.waarom)); const i = invoer(antwoorden[x.vraag] || "", (w) => { antwoorden[x.vraag] = w; knopTekst(); }); i.className = "form-invoer antwoord"; i.maxLength = 500; i.placeholder = "Antwoord van de klant"; i.setAttribute("aria-label", "Antwoord op: " + x.vraag); li.append(i); ol.append(li); });
+      kn.type = "button"; kn.onclick = async () => { try { await navigator.clipboard.writeText(tekst); kn.textContent = "Gekopieerd"; } catch (e) { const h = el("textarea"); h.value = tekst; document.body.append(h); h.select(); kn.textContent = document.execCommand("copy") ? "Gekopieerd" : "Kopiëren lukt niet, selecteer de tekst zelf"; h.remove(); } };
+      const tekst = a.vragen.map((x, n) => (n + 1) + ". " + x.vraag).join(String.fromCharCode(10));
+      const inv = el("button", "link-knop"), noot = el("p", "prijs-noot", "Klik onderaan op Advies aanpassen en tonen: Claude verwerkt de antwoorden in het advies. Je ziet daarna wat er is veranderd en kunt het terugdraaien. Vul geen namen van klanten of personen in.");
+      const zetOpen = () => { v.classList.toggle("open", antwoordenOpen); noot.hidden = !antwoordenOpen; inv.setAttribute("aria-expanded", String(antwoordenOpen)); inv.textContent = antwoordenOpen ? "Antwoorden verbergen" : Object.values(antwoorden).some((w) => w.trim()) ? "Antwoorden van de klant bekijken" : "Antwoorden van de klant invullen"; };
+      inv.type = "button"; inv.onclick = () => { antwoordenOpen = !antwoordenOpen; zetOpen(); if (antwoordenOpen) ol.querySelector("input").focus(); };
+      const knoppen = el("div", "vraag-knoppen"); knoppen.append(inv, kn); zetOpen();
+      v.append(el("h4", null, "Vraag dit na bij de klant"), ol, noot, knoppen); b.append(v);
+    }
+    if ((a.anders || []).length) b.append(el("p", null, "Bedoel je iets anders? Klik dan hier:"), ...a.anders.map((x) => zoekAi(x, true)));
     const p = el("p", "prijs-noot", a.bronnen.length ? "Bronnen: " : "Geen bronnen gevonden: controleer dit zelf.");
     a.bronnen.forEach((x, n) => { const l = el("a", null, x.titel); l.href = x.url; l.target = "_blank"; l.rel = "noopener noreferrer"; p.append(n ? ", " : "", l); });
     const o = el("button", "link-knop", "Klopt dit niet? Opnieuw opzoeken"); o.type = "button";
@@ -434,7 +447,7 @@
   }
   function tekenMedia(doos) {
     doos.classList.add("raster-2");
-    data.media.filter((m) => m.branches.includes(branche)).forEach((m) => doos.append(mediumKaart(m)));
+    data.media.filter((m) => m.branches.includes(branche) && !m.variant).forEach((m) => doos.append(mediumKaart(m)));
     doos.append(kaart(t("anders"), t("alleSeries"), medium === "", () => kiesMedium("")));
   }
   function uitklap(titel, open, vul) { const d = el("details", "uitklap"), s = el("summary", null, titel); d.open = open; d.append(s); vul(d); return d; }
@@ -531,9 +544,19 @@
       }
     }
     const k2 = el("button", "knop-verder", t(mm && sit.doel !== "overig" ? "toonAdvies" : "verder")); k2.type = "button"; k2.disabled = !sit.doel;
-    k2.onclick = () => { sitGezien = true; volgendeStart(); };
-    doos.append(k2);
+    k2.onclick = async () => {
+      if (antwoordSleutel() && antwoordSleutel() !== verwerkt && sit.doel !== "overig") {      // eerst de antwoorden van de klant verwerken
+        k2.disabled = true; k2.textContent = "Antwoorden verwerken…"; melding.textContent = "Dit duurt meestal 10 tot 20 seconden.";
+        try { await verwerkAntwoorden(); } catch (e) { verwerkt = antwoordSleutel(); k2.disabled = false; k2.textContent = "Toon advies zonder de antwoorden"; melding.textContent = "Antwoorden verwerken is niet gelukt: " + e.message; return; }
+      }
+      sitGezien = true; volgendeStart();
+    };
+    const melding = el("p", "prijs-noot"); melding.setAttribute("role", "status");
+    knopTekst = () => { k2.textContent = antwoordSleutel() && antwoordSleutel() !== verwerkt && sit.doel !== "overig" ? "Advies aanpassen en tonen" : t(mm && sit.doel !== "overig" ? "toonAdvies" : "verder"); };
+    knopTekst();
+    doos.append(k2, melding);
   }
+  let knopTekst = () => {};
   function sitTekst() {
     const r = [];
     if (sit.doel) r.push(lab(data.doelen.find((d) => d.id === sit.doel).naam));
@@ -546,10 +569,11 @@
     if (e.length) r.push(eigNamen(e));
     return r.join(", ");
   }
+  let antwoorden = {}, antwoordenOpen = false;      // intern, optie: wat de klant antwoordde op de vragen bij een opgezocht medium (vraag -> antwoord)
   let laatsteAdvies = null;            // intern: wat er geadviseerd is, voor het logboek
   function adviesInfo(gekozen) {
     let wie = ""; try { wie = localStorage.getItem("dinel-medewerker") || ""; } catch (e) { /* geen opslag */ }
-    return { medium: medium || "", situatie: Object.assign({}, sit, { eig: [...sit.eig] }), situatie_tekst: sitTekst(), advies: laatsteAdvies || [], gekozen, medewerker: wie };
+    return { medium: medium || "", situatie: Object.assign({}, sit, { eig: [...sit.eig] }), situatie_tekst: sitTekst(), advies: laatsteAdvies || [], gekozen, medewerker: wie, antwoorden: Object.keys(antwoorden).filter((v) => antwoorden[v].trim()).map((v) => ({ vraag: v, antwoord: antwoorden[v].trim() })) };
   }
   function kiesSerie(m, x) {
     if (S.intern && laatsteAdvies && med()) vraagServer("api/advies-gekozen", { advies: adviesInfo(m.id) }).catch(() => { /* logboek mag nooit in de weg zitten */ }); if (model !== m) { model = m; k = {}; toe = new Set(); toeGezien = false; opschonen(); } adviesX = x || null; volgende(); }
@@ -585,12 +609,35 @@
     return { ja, let_ };
   }
   const regels = (cls, teken, l) => l.map((x) => { const r = el("span", "pm-regel pm-" + cls); r.append(el("span", "pm-teken", teken), el("span", null, x)); return r; });
+  // ── antwoorden van de klant verwerken: Claude vertaalt ze naar eigenschappen en situatie, het advies blijft vaste logica ──
+  const gevuld = () => Object.keys(antwoorden).filter((v) => antwoorden[v].trim()).map((v) => ({ vraag: v, antwoord: antwoorden[v].trim() }));
+  const antwoordSleutel = () => { const m = med(); return S.intern && m && m.ai && gevuld().length ? JSON.stringify(gevuld()) : ""; };
+  let verwerkt = "", voorAanpassing = null;
+  async function verwerkAntwoorden() {
+    const oud = { medium, temp: sit.temp, eig: new Set(sit.eig) }, begin = voorAanpassing || oud;
+    const d = await vraagServer("api/antwoorden", { medium: begin.medium, antwoorden: gevuld(), situatie: Object.assign({}, sit, { temp: begin.temp, eig: [...begin.eig] }) });
+    if (medium !== oud.medium) return;             // intussen een ander medium gekozen
+    if (!data.media.some((m) => m.id === d.medium.id)) data.media.push(d.medium);
+    voorAanpassing = begin; medium = d.medium.id; sit.temp = d.temp; sit.eig = new Set(d.eig); verwerkt = antwoordSleutel(); model = null; k = {}; adviesX = null;
+  }
+  function aangepastBlok() {
+    const x = med() && med().ai && med().ai.aangepast;
+    if (!S.intern || !x) return null;
+    const b = el("div", "aangepast"), o = el("button", "link-knop", "Aanpassing terugdraaien");
+    b.append(el("h4", null, x.echt.length ? "Advies aangepast aan de antwoorden van de klant" : "De antwoorden veranderen niets aan het advies"));
+    if (x.echt.length) b.append(...regels("plus", "✓", x.echt));
+    x.uitleg.forEach((u) => b.append(el("p", "klein", u.wat + ": " + u.waarom)));
+    if (x.onduidelijk.length) b.append(el("span", "voorwaarde-kop", "Nog onduidelijk:"), ...regels("min", "!", x.onduidelijk));
+    if (voorAanpassing) { o.type = "button"; o.onclick = () => { medium = voorAanpassing.medium; sit.temp = voorAanpassing.temp; sit.eig = new Set(voorAanpassing.eig); voorAanpassing = null; verwerkt = antwoordSleutel(); teken(); }; b.append(o); }
+    return b;
+  }
   function tekenAdvies(doos) {
     const alle = rangschik(sit), top = alle[0];
     if (S.intern) laatsteAdvies = alle.map((c, n) => ({ serie: c.m.id, waarom: redenen(c, n === 0, alle).ja, uitvoering: codeVan(c.m, c.x), prijs: c.prijs == null ? null : Math.round(c.prijs), let_op: redenen(c, false, alle).let_.map((x) => x.kop + ": " + x.tekst + " (" + t("bron" + x.bron) + ")") }));
     uitleg(lab(med().naam) + ". " + sitTekst() + ".");
     const w = el("button", "link-knop", t("wijzig")); w.type = "button"; w.onclick = () => { stap = "situatie"; teken(); };
     doos.append(w);
+    const ab = aangepastBlok(); if (ab) doos.append(ab);
     if (!top) {
       doos.append(el("p", "let-op", t("geenSerie")));
       const opties = data.eigenschappen.filter((e) => sit.eig.has(e.id)).map((e) => [lab(e.naam), { eig: new Set([...sit.eig].filter((i) => i !== e.id)) }, () => sit.eig.delete(e.id)]);

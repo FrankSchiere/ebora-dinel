@@ -367,6 +367,10 @@ textarea.form-invoer { min-height: 140px; resize: vertical; }
 .uitleg-lijst { margin: 0 0 8px; padding-left: 18px; font-size: .85rem; line-height: 1.5; }
 .uitleg-lijst li { margin-bottom: 3px; }
 .let-op { grid-column: 1 / -1; background: #fef3c7; color: #78350f; border-radius: 10px; padding: 10px 14px; font-size: .88rem; margin: 0; }
+/* Uw situatie: alle vragen op een scherm, zelfde uiterlijk als bij Dinel en ACI (Frank 27-12-2026) */
+.situatie { display: flex; flex-direction: column; gap: 22px; margin-top: 14px; } .situatie-uitleg { color: var(--zacht); font-size: .92rem; margin: 0; }
+.vraag h4 { margin: 0; font-size: 1rem; color: var(--donker); } .vraag-waarom { margin: 3px 0 0; color: var(--zacht); font-size: .88rem; } .vraag-tip { margin: 3px 0 0; color: #92400e; font-size: .88rem; } .vraag .bereik-suggesties { margin: 10px 0 0; } .vraag .form-select { max-width: 320px; margin-top: 10px; }
+.vraag .eigen-waarde { margin-top: 10px; gap: 8px; } .vraag .eigen-waarde .form-invoer { flex: 0 1 210px; padding: 9px 13px; } .vraag .eigen-waarde .hulp-eenheid { flex: 0 0 105px; } .vraag .eigen-waarde .knop-verder { padding: 9px 16px; } .hulp-balk .let-op { flex-basis: 100%; margin: 0; }
 
 /* Dinel-configurator: toevoegingen op de gedeelde opmaak */
 .filterrij { grid-column: 1 / -1; align-items: center; margin-bottom: 4px; }
@@ -499,3 +503,4 @@ textarea.form-invoer { min-height: 140px; resize: vertical; }
 
 .serielijst { padding: 6px 0 14px; }
 @media (max-width: 760px) { .beeldpaneel.met-lijst .serielijst { max-height: 260px; overflow-y: auto; } }
+.kaart .keus-achter { display: block; margin: 8px 0; }

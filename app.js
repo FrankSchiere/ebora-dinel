@@ -6,7 +6,9 @@
 (function () {
   "use strict";
   const S = window.DINEL || {};
-  const TALEN = [["nl", "Nederlands"], ["en", "English"], ["de", "Deutsch"]];
+  // extra talen (Frans, Spaans, Italiaans, Pools): configurator_samen/talen.js; zonder dat bestand blijft het bij Nederlands, Engels en Duits
+  const TL = window.EBORA_TALEN || { LIJST: {}, is: () => false, laad: () => Promise.resolve(), scherm: (T, x) => T[x] || T.nl, label: (o, x) => (o && (o[x] || o.nl || o.en)) || "", tekst: (x) => x, begin: (x) => (["nl", "en", "de"].includes(x) ? x : "en"), noot() {}, bel: () => "" };
+  const TALEN = [["nl", "Nederlands"], ["en", "English"], ["de", "Deutsch"]].concat(Object.entries(TL.LIJST));
   const T = {
     nl: {
       situatie: "Uw situatie", situatieUitleg: "Met deze antwoorden bepalen wij welke sensor het beste past. Alleen de eerste vraag is verplicht.", vDoel: "Wat wilt u weten?", vHoog: "Hoe hoog is de tank of silo?", vHoogStort: "Hoe hoog is de silo?", vTemp: "Hoe warm wordt het product, ook bij reiniging?", vEx: "Hangt de sensor in een explosiegevaarlijke zone (ATEX)?", vContact: "Mag de sensor het product raken?", vEig: "Wat geldt voor uw tank of product?",
@@ -84,8 +86,8 @@
   let sit = legeSituatie(), sitGezien = false, adviesX = null;      // adviesX = de uitvoering achter het gekozen advies
   const $ = (id) => document.getElementById(id);
   const el = (tag, cls, tekst) => { const e = document.createElement(tag); if (cls) e.className = cls; if (tekst != null) e.textContent = tekst; return e; };
-  const t = (s, v) => { let x = (T[taal] || T.nl)[s]; if (typeof x === "string" && v) Object.keys(v).forEach((n) => { x = x.replace("{" + n + "}", v[n]); }); return x; };
-  const lab = (o) => (o && (o[taal] || o.nl)) || "";
+  const t = (s, v) => { let x = TL.scherm(T, taal)[s]; if (typeof x === "string" && v) Object.keys(v).forEach((n) => { x = x.replace("{" + n + "}", v[n]); }); return x; };
+  const lab = (o) => TL.label(o, taal);
   const euro = (x) => "€ " + x.toLocaleString(taal === "en" ? "en-GB" : "nl-NL", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const getal = (x) => String(x).replace(".", taal === "en" ? "." : ",");
   const rond = (x) => Math.round((x + 1e-9) * 100) / 100;
@@ -1139,11 +1141,12 @@
     document.querySelectorAll("[data-t]").forEach((e) => { e.textContent = t(e.getAttribute("data-t"), { j: data ? data.prijsjaar : "" }); });
     $("taal-code").textContent = taal.toUpperCase();
     const m = $("taal-menu"); m.textContent = "";
-    TALEN.forEach(([c, n]) => { const b = el("button", c === taal ? "actief" : ""); b.type = "button"; b.append(el("span", "taal-code", c.toUpperCase()), n); b.onclick = () => { taal = c; m.hidden = true; $("taal-knop").setAttribute("aria-expanded", "false"); vasteTeksten(); teken(); }; m.append(b); });
+    TALEN.forEach(([c, n]) => { const b = el("button", c === taal ? "actief" : ""); b.type = "button"; b.append(el("span", "taal-code", c.toUpperCase()), n); b.onclick = async () => { m.hidden = true; $("taal-knop").setAttribute("aria-expanded", "false"); await TL.laad(c); taal = c; vasteTeksten(); teken(); }; m.append(b); });
+    TL.noot(taal);
   }
   async function start() {
-    const q = new URLSearchParams(location.search), w = q.get("taal") || q.get("lang") || (navigator.language || "nl").slice(0, 2);
-    taal = T[w] ? w : "en";
+    const q = new URLSearchParams(location.search), w = TL.begin(q.get("taal") || q.get("lang"));
+    await TL.laad(w); taal = w;
     vasteTeksten();
     $("taal-knop").onclick = () => { const m = $("taal-menu"); m.hidden = !m.hidden; $("taal-knop").setAttribute("aria-expanded", String(!m.hidden)); };
     document.addEventListener("click", (ev) => { if (!$("taal-menu").hidden && !ev.target.closest(".taal-keuze")) { $("taal-menu").hidden = true; $("taal-knop").setAttribute("aria-expanded", "false"); } });      // ernaast tikken sluit het menu

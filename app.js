@@ -387,7 +387,16 @@
     return true;
   }
   // antwoord van de klant (of een klik van de medewerker) verwerken in de situatie
-  function pasVraagToe(id, w) {        // antwoord van de klant (of een klik van de medewerker) verwerken in de situatie
+  let wensDoel = "";                   // meten of schakelen, al beantwoord voordat het medium gekozen is
+  const isHoog = (id) => id === "hoog" || id === "hoogsilo";
+  function vraagTerug(id) {            // 'wijzig' bij een beantwoorde vraag: keuze ongedaan, dan komt de vraag terug
+    if (id === "plek" || id === "plekmeten") sit.plek = ""; else if (isHoog(id)) sit.hoog = null; else if (id === "ex") sit.ex = false; else if (id === "los") sit.contactloos = false; else if (id === "wand") sit.wand = ""; else if (id === "doel" && !model) sit.doel = wensDoel = "";
+    else if (med() && data.eigenschappen.some((e) => e.id === id)) { if (med().vooraf.includes(id)) sit.eig.add(id); else sit.eig.delete(id); }
+    teken();
+  }
+  function pasVraagToe(id, w) {
+    if (id === "doel" && ["branche", "medium"].includes(stap)) { wensDoel = w; return teken(); }
+    if (isHoog(id)) { const h = +String(w).slice(1); if (HOOGTES.includes(h)) { sit.hoog = h; teken(); } return; }
     if ((id === "plek" || id === "plekmeten") && ["boven", "zij"].includes(w)) sit.plek = w;
     else if (id === "doel" && doelen().some((d) => d.id === w)) sit.doel = w;
     else if (id === "ex") sit.ex = w === "ja";
@@ -400,23 +409,23 @@
     teken();
   }
   const segKeuzes = () => { const s = model && segm(model, stap); return s ? s.opties.filter((x) => mogelijk(model, s.key, x, eerder(s.key)) && plekMag(model, sit.plek, s.key, x.code) && !(s.key === "perf" && (sit.ex && x.code[0] !== "X" || sit.temp > model.tmax && !x.code.includes("T")))).map((x) => x.code) : []; };
-  const VRAAG_KNOPPEN = (id) => (id.startsWith("k-") ? (id === "k-" + stap ? segKeuzes() : []) : id === "plek" || id === "plekmeten" ? ["boven", "zij"] : id === "doel" ? (sit.doel ? [] : doelen().map((d) => d.id).filter((x) => x !== "overig")) : ["ex", "los", "warm", "wand"].includes(id) || data.eigenschappen.some((e) => e.id === id) ? ["ja", "nee"] : []);
+  const VRAAG_KNOPPEN = (id) => (isHoog(id) ? HOOGTES.map((h) => "h" + h) : id.startsWith("k-") ? (id === "k-" + stap ? segKeuzes() : []) : id === "plek" || id === "plekmeten" ? ["boven", "zij"] : id === "doel" ? (sit.doel ? [] : doelen().map((d) => d.id).filter((x) => x !== "overig")) : ["ex", "los", "warm", "wand"].includes(id) || data.eigenschappen.some((e) => e.id === id) ? ["ja", "nee"] : []);
   // verder in gesprek na de configuratie: productgroepen die bij de branche horen; stortgoed heeft eigen vragen
   const VERDER = { voeding: ["afsluiter", "druktemp", "kijkglas"], water: ["flow", "analyse", "leiding"], chemie: ["leiding", "afsluiter", "veilig"], petro: ["slang", "veilig", "filter"], farma: ["afsluiter", "kijkglas", "druktemp"], verwarming: ["stoom", "druktemp", "veilig"], transport: ["slang", "filter", "flow"], bouw: ["slangafsluiter", "perslucht", "afsluiter"], machine: ["perslucht", "druktemp", "filter"], kunststof: ["perslucht", "slangafsluiter", "filter"] };
   function slimmeVragen() {            // [{id, controle, knoppen: [antwoord], doe}], belangrijkste eerst
     const uit = [], mm = med(), vast = (...l) => l.map((id) => ({ id }));
-    if (stap === "branche" || stap === "medium") return vast("puur", "doel", "vervang");
+    if (stap === "branche" || stap === "medium") return [{ id: "puur" }, { id: "doel", knoppen: ["meten", "schakelen"], gekozen: (w) => wensDoel === w }, { id: "vervang" }];
     if ((stap === "situatie" || stap === "model") && mm) {
       if (!sit.doel) return [{ id: "doel", knoppen: VRAAG_KNOPPEN("doel") }];
       if (sit.doel === "overig") return [];
       const nu = rangschik(sit), top = nu[0] && nu[0].m.id, ids = nu.map((c) => c.m.id);
       if (!sit.plek && sit.doel === "meten" && wandMeten()) uit.push({ id: "plekmeten", gewicht: 900, knoppen: ["boven", "zij"], label: (w) => (w === "boven" ? "Van bovenaf" : "Onderin de wand") });
       if (!sit.plek && sit.doel === "schakelen") uit.push({ id: "plek", gewicht: 2000, knoppen: ["boven", "zij"], label: (w) => (w === "boven" ? "Van bovenaf" : "Zijkant") });
-      if (sit.doel === "meten" && !sit.hoog) uit.push({ id: mm.stort ? "hoogsilo" : "hoog", gewicht: 1000, naar: stap === "model" ? () => { stap = "situatie"; teken(); } : null });
+      if (sit.doel === "meten" && !sit.hoog) uit.push({ id: mm.stort ? "hoogsilo" : "hoog", gewicht: 1000, knoppen: VRAAG_KNOPPEN("hoog") });
       const proef = (id, anders, w, factor, controle) => {      // alleen vragen wat het advies kan veranderen; het scherm laat zien wat er verandert
         const dan = rangschik(Object.assign({}, sit, anders)), t2 = dan[0] && dan[0].m.id, weg = ids.filter((i) => !dan.some((c) => c.m.id === i));
         if (t2 === top && !weg.length) return;
-        uit.push({ id, controle, n: sit.temp, label: controle ? () => "Nee, klopt niet" : null, extra: t2 ? "" : "Let op: dan past geen enkele serie en is overleg met Dinel nodig.", gewicht: ((t2 !== top ? 100 : 0) + weg.length) * factor, knoppen: [w] });
+        uit.push({ id, controle, n: sit.temp, extra: t2 ? "" : "Let op: bij " + (controle ? "Nee" : "Ja") + " past geen enkele serie en is overleg met Dinel nodig.", gewicht: ((t2 !== top ? 100 : 0) + weg.length) * factor, knoppen: ["ja", "nee"] });
       };
       if (!sit.ex) proef("ex", { ex: true }, "ja", mm.brandbaar || mm.stofex ? 5 : 1);
       const warm = KM_TEMP[KM_TEMP.indexOf(sit.temp) + 1];
@@ -429,7 +438,7 @@
         else { eig.add(e.id); proef(e.id, { eig }, "ja", e.id.startsWith("liquid-gases") || e.id.startsWith("aggressive") ? 0.2 : 1); }
       });
       // wat de klant al beantwoordde niet nog eens vragen
-      return uit.filter((v) => !["nee", "ja"].includes(samen && samen.beantwoord(v.id))).sort((a, b) => b.gewicht - a.gewicht).slice(0, 5);
+      return uit.filter((v) => { const al = samen && samen.beantwoord(v.id); return !al || v.id === "warm" && al.n !== v.n; }).sort((a, b) => b.gewicht - a.gewicht).slice(0, 5);
     }
     if (stap === "klaar") return vast("stuks", "wanneer", "mail").map((v) => (v.id === "wanneer" ? Object.assign(v, { extra: "De levertijd is " + lab(S.levertijd) + "." }) : v));
     return [{ id: "k-" + stap, knoppen: VRAAG_KNOPPEN("k-" + stap), gekozen: (w) => k[stap] === w }];
@@ -448,7 +457,8 @@
     staat: staatNu, zet: zetStaat, begin: (d) => d.b === null && !d.o, stap: () => stap, teken: () => teken(), tweede: tweedeTaal,
     teksten: window.DINEL_VRAGENLIJST, sleutel: (id, L) => (data.eigenschappen.some((e) => e.id === id) ? Object.keys(L).sort((x, y) => y.length - x.length).find((x) => id.startsWith(x)) : null),
     vragen: slimmeVragen, verder: () => (stap !== "klaar" ? [] : (med() && med().stort ? ["slangafsluiter", "perslucht", "filter"] : VERDER[branche] || ["afsluiter", "flow", "druktemp"]).map((x) => "v-" + x)),
-    knoppen: VRAAG_KNOPPEN, antwoord: pasVraagToe, antwoordTekst: (w, id) => (id && id.startsWith("k-") && model && segm(model, stap) ? lab((optie(model, stap, w) || {}).label) || w : KM_PLEK.includes(w) && w ? plekTekst(w) : lab((data.doelen.find((d) => d.id === w) || {}).naam)),
+    knoppen: VRAAG_KNOPPEN, antwoord: pasVraagToe, terug: vraagTerug, naAntwoord: (id, w) => { if (id === "doel" && ["branche", "medium"].includes(stap)) wensDoel = w; },
+    antwoordTekst: (w, id) => (isHoog(id) ? hoogteTekst(+String(w).slice(1)) : id && id.startsWith("k-") && model && segm(model, stap) ? lab((optie(model, stap, w) || {}).label) || w : KM_PLEK.includes(w) && w ? plekTekst(w) : lab((data.doelen.find((d) => d.id === w) || {}).naam)),
     notitie: () => [(med() ? "Medium: " + med().naam.nl + ". " : "") + (model ? "Bestelcode: " + codeVan(model, k) : "")],
     eigen: () => (eigenMedium() ? "Dit medium is met Claude opgezocht en staat niet op de website. De klant ziet dit scherm daarom niet. Kies samen het medium uit de lijst dat er het meest op lijkt." : ""),
     anders: (w) => { const r = leesKenmerk(w); if (!r) return "Dit klopt niet. Een Meekijk-ID heeft 4 cijfers."; openKenmerk(r); return ""; }, bijFout: () => kenmerkRegel(),
@@ -559,9 +569,11 @@
   }
   function kiesBranche(b) { if (branche !== b) { branche = b; medium = null; nieuwBegin(); } volgendeStart(); }
   function kiesMedium(m) { if (medium !== m) { medium = m; nieuwBegin(); } volgendeStart(); }
-  function nieuwBegin() { model = null; k = {}; toe = new Set(); toeGezien = false; adviesX = null; laatsteAdvies = null; if (samen) samen.wisAntwoorden(); antwoorden = {}; antwoordenOpen = false; verwerkt = ""; voorAanpassing = null; sit = legeSituatie(); sitGezien = false; if (medium) sit.eig = new Set(med().vooraf); }
+  function nieuwBegin() { model = null; k = {}; toe = new Set(); toeGezien = false; adviesX = null; laatsteAdvies = null; if (samen) samen.wisAntwoorden(true); antwoorden = {}; antwoordenOpen = false; verwerkt = ""; voorAanpassing = null; sit = legeSituatie(); sitGezien = false; if (medium) sit.eig = new Set(med().vooraf); }
   function volgendeStart() { const l = stappen(); stap = l[l.indexOf(stap) + 1]; teken(); document.querySelector(".configpaneel").scrollTop = 0; }
   const mediumKaart = (m) => kaart(lab(m.naam), m.kenmerken.map(lab).join(" · "), medium === m.id, () => { if (!m.branches.includes(branche)) { branche = m.branches[0]; medium = null; } stap = "medium"; kiesMedium(m.id); });
+  // 'saus' vindt ook 'sauzen', 'druif' ook 'druiven': z/v tussen klinkers telt als s/f, meervoud op -en valt weg
+  const stam = (x) => x.split(/([^a-z0-9]+)/).map((w) => (w.length < 4 ? w : w.replace(/(sen|zen)$/, "s").replace(/ven$/, "f").replace(/([^aeiou])en$/, "$1"))).join("");
   function tekenBranches(doos) {
     const rij = el("div", "zoekrij"), i = el("input", "form-invoer"), uit = el("div", "opties raster-2"), tegels = el("div", "opties raster-2");
     const tk = el("h3", "tussenkop", t("branche"));
@@ -572,7 +584,7 @@
       const q = kaal(zoekterm.trim());
       tegels.hidden = tk.hidden = !!q; if (doos.querySelector(".direct-rij")) doos.querySelector(".direct-rij").hidden = !!q;
       if (!q) return;
-      const l = data.media.filter((m) => !m.variant && TALEN.some(([c]) => kaal(m.naam[c]).includes(q)));
+      const l = data.media.filter((m) => !m.variant && TALEN.some(([c]) => kaal(m.naam[c]).includes(q) || stam(kaal(m.naam[c])).includes(stam(q))));
       l.slice(0, 12).forEach((m) => uit.append(mediumKaart(m)));
       if (!l.length) uit.append(el("p", "prijs-noot", t("zoekLeeg")));
       if (S.intern && q.length > 2) uit.append(zoekAi(zoekterm.trim()));
@@ -720,6 +732,8 @@
   function tekenSituatie(doos) {
     const mm = med(), ds = doelen();
     if (ds.length === 1) sit.doel = ds[0].id;
+    if (!sit.doel && ds.some((d) => d.id === wensDoel)) sit.doel = wensDoel;
+    wensDoel = "";
     uitleg((mm ? lab(mm.naam) + ": " + mm.kenmerken.map(lab).join(", ") + ". " : "") + t("situatieUitleg"));
     if (S.intern && mm && mm.ai) doos.append(aiBlok(mm));
     const vraag = (tekst, opties, nu, zet) => {
@@ -1011,7 +1025,7 @@
     if (S.intern && p != null && S.lijstFactor > 0 && S.inkoopFactor > 0) { const lijst = rond(p * S.lijstFactor); ks.append(el("p", "prijs-noot", "Alleen intern zichtbaar, zonder toebehoren: onze inkoopprijs " + euro(rond(lijst * S.inkoopFactor)) + ", brutoprijs Dinel " + euro(lijst) + ".")); }
     const ouder = new URLSearchParams(location.search).get("ouder") || "";      // contactformulier alvast laden
     if (window.parent !== window && (S.ouderOrigins || []).includes(ouder)) window.parent.postMessage({ type: "ebora-dinel-laatste-stap" }, ouder);
-    doos.append(ks, S.intern ? l4.kaart() : aanvraagKaart(c));
+    doos.append(ks, S.intern && l4 ? l4.kaart() : aanvraagKaart(c));
   }
 
   // ── interne versie (dinel_dashboard.py): artikel direct in Logic4 aanmaken ─────────────────────
@@ -1105,7 +1119,7 @@
     vasteTeksten();
     $("taal-knop").onclick = () => { const m = $("taal-menu"); m.hidden = !m.hidden; $("taal-knop").setAttribute("aria-expanded", String(!m.hidden)); };
     document.addEventListener("click", (ev) => { if (!$("taal-menu").hidden && !ev.target.closest(".taal-keuze")) { $("taal-menu").hidden = true; $("taal-knop").setAttribute("aria-expanded", "false"); } });      // ernaast tikken sluit het menu
-    $("opnieuw").onclick = () => { if (l4) l4.opnieuw(); model = null; k = {}; toe = new Set(); toeGezien = false; branche = medium = null; zoekterm = ""; nieuwBegin(); stap = "branche"; teken(); };
+    $("opnieuw").onclick = () => { if (l4) l4.opnieuw(); if (samen) samen.wisAntwoorden(); wensDoel = ""; model = null; k = {}; toe = new Set(); toeGezien = false; branche = medium = null; zoekterm = ""; nieuwBegin(); stap = "branche"; teken(); };
     $("terug").onclick = () => { if (branche === "" && stap === "model") { branche = medium = null; nieuwBegin(); stap = "branche"; return teken(); } const l = stappen(); stap = l[Math.max(0, l.indexOf(stap) - 1)]; teken(); };
     $("zij-mail").href = "mailto:" + S.contactEmail;
     try { const r = await fetch(S.dataUrl, { cache: "no-cache" }); if (!r.ok) throw new Error(String(r.status)); data = await r.json(); }

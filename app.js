@@ -186,11 +186,44 @@
     toe.forEach((c) => { if (!geldig.has(c)) toe.delete(c); });
   }
   function bereikGrens(x) { const b = model.bereik; return b.per ? b.per[x[b.per.seg]] || [1, 1000] : [b.min, b.max]; }
+  // Aanpassen mag geen andere keuzes kosten (Frank 26-12): alleen wat niet meer kan vervalt, en wie al bij het einde was komt daar meteen terug
+  let compleet = false, bericht = "", vorige = null, adviesTop = "", voorafNu = []; const gezien = new Set();
+  const bewaar = () => { if (model || sit.doel) vorige = { model, k: Object.assign({}, k), toe: [...toe], toeGezien, sit, vooraf: voorafNu }; };
+  function neemOver(x) {               // keuzes uit een andere serie: zelfde onderdeel met dezelfde omschrijving; ons advies gaat voor
+    if (!vorige || !vorige.model) return;
+    model.segmenten.forEach((s) => { const w = vorige.model.segmenten.some((q) => q.key === s.key) && optie(vorige.model, s.key, vorige.k[s.key]), o = w && s.opties.find((q) => q.label.nl === w.label.nl);
+      if (o && (vorige.model === model || !x || x[s.key] == null || x[s.key] === o.code) && !nietMogelijk(model, sit, s.key, o.code)) k[s.key] = o.code; });
+    ["E", "R", "K"].forEach((n) => { if (vorige.k[n] != null) k[n] = vorige.k[n]; });
+    toe = new Set(vorige.toe); toeGezien = vorige.toeGezien;
+  }
+  function meldVerlies(oud) {
+    const l = Object.keys(oud).filter((q) => oud[q] != null && k[q] !== oud[q] && stappen().includes(q));
+    if (l.length) bericht = (bericht ? bericht + " " : "") + C.t("veranderd", { x: l.map(stapTitel).join(", ") });
+  }
+  function naSituatie(blijf) {         // blijf = beantwoord vanuit de eindcontrole: dan ook op dezelfde plek blijven
+    const paneel = document.querySelector(".configpaneel"), plek = [paneel.scrollTop, window.scrollY], l = med() && sit.doel !== "overig" ? rangschik(sit) : null; sitGezien = true; stap = "model";
+    if (model) {
+      const nu = l && l.find((c) => c.m === model);
+      if (l ? nu : geschiktVoor(model, sit)) {
+        const oud = Object.assign({}, k), veto = () => model.segmenten.forEach((s) => { if (k[s.key] != null && nietMogelijk(model, sit, s.key, k[s.key])) delete k[s.key]; });
+        veto(); opschonen(); veto(); meldVerlies(oud);
+        if (nu) { if (adviesX) adviesX = nu.x; if (adviesTop && l[0].m.id !== adviesTop && !evenGoed(nu, l[0])) bericht = C.t("ander_advies", { x: "Dinel " + model.id, b: "Dinel " + l[0].m.id }) + (bericht ? " " + bericht : ""); adviesTop = l[0].m.id; }
+        stap = stappen().find((q) => !gekozen(q));
+      } else { bewaar(); bericht = C.t("past_niet", { x: "Dinel " + model.id }); model = null; k = {}; toe = new Set(); toeGezien = false; adviesX = null; }
+    }
+    teken(); if (blijf && stap === "klaar") { paneel.scrollTop = plek[0]; window.scrollTo(0, plek[1]); } else paneel.scrollTop = 0;
+  }
+  // een vraag uit 'Uw situatie' op het eindscherm beantwoorden
+  const kortVraag = (tekst, opties, nu, zet) => () => {
+    const v = el("div", "vraag"), r = el("div", "bereik-suggesties"); v.setAttribute("role", "group"); v.setAttribute("aria-label", tekst);
+    opties.forEach(([w, n]) => { const b = el("button", nu === w ? "actief" : "", n); b.type = "button"; b.setAttribute("aria-pressed", String(nu === w)); b.onclick = () => { zet(w); naSituatie(true); }; r.append(b); });
+    v.append(el("h4", null, tekst), r); return v;
+  };
   function volgende() {
-    const l = stappen();
+    const l = stappen(); gezien.add(stap);
     let i = l.indexOf(stap) + 1;
-    while (i < l.length - 1 && !["E", "R", "K", "toebehoren"].includes(l[i]) && gekozen(l[i]) && segm(model, l[i]).opties.filter((o) => mogelijk(model, l[i], o, k)).length === 1) i++;
-    if (l[i] === "E" && lengteVan(model, k) && lengteVan(model, k).vast && lengteVan(model, k).vast.length === 1) i++;
+    if (compleet) i = l.findIndex((q) => !gekozen(q)); else while (i < l.length - 1 && gekozen(l[i]) && gezien.has(l[i]) || i < l.length - 1 && !["E", "R", "K", "toebehoren"].includes(l[i]) && gekozen(l[i]) && segm(model, l[i]).opties.filter((o) => mogelijk(model, l[i], o, k)).length === 1) i++;
+    if (!compleet && l[i] === "E" && lengteVan(model, k) && lengteVan(model, k).vast && lengteVan(model, k).vast.length === 1) i++;
     stap = l[Math.min(i, l.length - 1)];
     teken();
     document.querySelector(".configpaneel").scrollTop = 0;
@@ -219,7 +252,7 @@
     $("stap-titel").textContent = stapKop();
     const doos = $("opties");
     doos.textContent = ""; doos.className = "opties";
-    tekenStap(doos); if (samen) samen.naTeken();
+    tekenStap(doos); if (bericht) { doos.prepend(el("p", "let-op", bericht)); bericht = ""; } if (samen) samen.naTeken();
   }
   function uitleg(tekst) { const u = $("stap-uitleg"); u.hidden = false; u.textContent = tekst; }
   function tekenCode() {
@@ -346,7 +379,7 @@
   }
   function openKenmerk(r) {            // zelfde scherm als bij de klant
     const m = data.media.find((y) => y.id === r.medium);
-    branche = m ? m.branches[0] : ""; medium = r.medium; nieuwBegin(); sit = r.sit; sitGezien = r.sitGezien; model = r.model; k = Object.assign({}, r.k);
+    branche = m ? m.branches[0] : ""; medium = r.medium; nieuwBegin(); vorige = null; compleet = false; sit = r.sit; sitGezien = r.sitGezien; model = r.model; k = Object.assign({}, r.k);
     let mist = r.mist;
     if (model) { opschonen(); mist = mist || Object.keys(r.k).some((g) => k[g] !== r.k[g]); r.toe.forEach((c) => { if (toebehorenLijst().some((a) => a.code === c)) toe.add(c); else mist = true; }); toeGezien = r.toeGezien; }
     stap = model ? stappen().slice(0, -1).find((q) => !gekozen(q)) || "klaar" : sitGezien ? "model" : "situatie";
@@ -371,7 +404,7 @@
     const m = o.o == null ? null : data.modellen.find((q) => q.id === o.o), nl = (x) => x === null || x === "";
     if (m === undefined || !(nl(o.b) || data.branches.some((q) => q.id === o.b)) || !(nl(o.m) || data.media.some((q) => q.id === o.m))) return false;
     const s = o.s, lijst = (x) => (Array.isArray(x) ? x.slice(0, 40) : []);
-    if (medium !== o.m || branche !== o.b) { branche = o.b; medium = o.m; nieuwBegin(); }
+    if (medium !== o.m || branche !== o.b) { branche = o.b; medium = o.m; nieuwBegin(); } vorige = null;
     sit = { doel: data.doelen.some((d) => d.id === s.d) ? s.d : "", plek: ["boven", "zij"].includes(s.q) ? s.q : "", ex: s.x === true, temp: KM_TEMP.includes(s.t) ? s.t : 60, druk: DRUKKEN.includes(s.r) ? s.r : null, hoog: HOOGTES.includes(s.h) ? s.h : null, contactloos: s.c === true, wand: ["metaal", "kunststof"].includes(s.w) ? s.w : "", eig: new Set(lijst(s.e).filter((i) => data.eigenschappen.some((e) => e.id === i))) };
     wensDoel = "";                     // een oude wens uit het zoekveld mag de overgenomen situatie niet aanvullen (samen kijken)
     if (model !== m) adviesX = null;
@@ -575,8 +608,18 @@
     return b;
   }
   function kiesBranche(b) { if (branche !== b) { branche = b; medium = null; nieuwBegin(); } volgendeStart(); }
-  function kiesMedium(m) { if (medium !== m) { medium = m; nieuwBegin(); } volgendeStart(); }
-  function nieuwBegin() { model = null; k = {}; toe = new Set(); toeGezien = false; adviesX = null; laatsteAdvies = null; if (samen) samen.wisAntwoorden(true); antwoorden = {}; antwoordenOpen = false; verwerkt = ""; voorAanpassing = null; sit = legeSituatie(); sitGezien = false; if (medium) sit.eig = new Set(med().vooraf); }
+  function kiesMedium(m) {
+    if (medium !== m) {
+      medium = m; nieuwBegin();
+      if (vorige) {                    // ander medium: antwoorden en keuzes blijven staan, alleen de bijzonderheden van het vorige medium vervallen
+        const mag = new Set(eigLijst().map((e) => e.id)), oud = vorige;
+        sit = Object.assign({}, oud.sit, { doel: doelen().some((d) => d.id === oud.sit.doel) ? oud.sit.doel : "", eig: new Set([...sit.eig, ...[...oud.sit.eig].filter((e) => mag.has(e) && !oud.vooraf.includes(e))]) });
+        if (oud.model) { model = oud.model; k = Object.assign({}, oud.k); toe = new Set(oud.toe); toeGezien = oud.toeGezien; }
+      }
+    }
+    volgendeStart();
+  }
+  function nieuwBegin() { bewaar(); model = null; k = {}; toe = new Set(); toeGezien = false; adviesX = null; laatsteAdvies = null; if (samen) samen.wisAntwoorden(true); antwoorden = {}; antwoordenOpen = false; verwerkt = ""; voorAanpassing = null; sit = legeSituatie(); sitGezien = false; voorafNu = medium ? med().vooraf : []; sit.eig = new Set(voorafNu); }
   function volgendeStart() { const l = stappen(); stap = l[l.indexOf(stap) + 1]; teken(); document.querySelector(".configpaneel").scrollTop = 0; }
   const mediumKaart = (m) => kaart(lab(m.naam), m.kenmerken.map(lab).join(" · "), medium === m.id, () => { if (!m.branches.includes(branche)) { branche = m.branches[0]; medium = null; } stap = "medium"; kiesMedium(m.id); });
   // 'saus' vindt ook 'sauzen', 'druif' ook 'druiven': z/v tussen klinkers telt als s/f, meervoud op -en valt weg
@@ -849,7 +892,7 @@
         k2.disabled = true; k2.textContent = "Antwoorden verwerken…"; melding.textContent = "Dit duurt meestal 10 tot 20 seconden.";
         try { await verwerkAntwoorden(); } catch (e) { verwerkt = antwoordSleutel(); k2.disabled = false; k2.textContent = "Toon advies zonder de antwoorden"; melding.textContent = "Antwoorden verwerken is niet gelukt: " + e.message; return; }
       }
-      sitGezien = true; volgendeStart();
+      naSituatie();
     };
     const melding = el("p", "prijs-noot"); melding.setAttribute("role", "status");
     knopTekst = () => { k2.textContent = antwoordSleutel() && antwoordSleutel() !== verwerkt && sit.doel !== "overig" ? "Advies aanpassen en tonen" : t(mm && sit.doel !== "overig" ? "toonAdvies" : "verder"); };
@@ -878,7 +921,8 @@
     return { medium: medium || "", situatie: Object.assign({}, sit, { eig: [...sit.eig] }), situatie_tekst: sitTekst(), advies: laatsteAdvies || [], gekozen, medewerker: wie, kenmerk: maakKenmerk(), antwoorden: Object.keys(antwoorden).filter((v) => antwoorden[v].trim()).map((v) => ({ vraag: v, antwoord: antwoorden[v].trim() })) };
   }
   function kiesSerie(m, x) {
-    if (S.intern && laatsteAdvies && med()) vraagServer("api/advies-gekozen", { advies: adviesInfo(m.id) }).catch(() => { /* logboek mag nooit in de weg zitten */ }); if (model !== m) { model = m; k = {}; toe = new Set(); toeGezien = false; opschonen(); } adviesX = x || null; volgende(); }
+    if (S.intern && laatsteAdvies && med()) vraagServer("api/advies-gekozen", { advies: adviesInfo(m.id) }).catch(() => { /* logboek mag nooit in de weg zitten */ }); if (model !== m) { if (model) bewaar(); model = m; k = {}; toe = new Set(); toeGezien = false; neemOver(x); const oud = Object.assign({}, k); opschonen(); meldVerlies(oud); }
+    if (med() && sit.doel !== "overig") { const l = rangschik(sit); adviesTop = l.length ? l[0].m.id : ""; } adviesX = x || null; volgende(); }
   const prijsMeta = (c) => (S.toonPrijs && c.prijs != null ? " · " + t("richt", { p: euro(verkoop(Math.round(c.prijs))).replace(/[.,]00$/, "").replace(" ", "\u00a0") }) : "");
   // ── wat betekent "onder voorwaarden"? uitleg per medium, elektrode en bijzonderheid (dinel_voorwaarden.py) ──
   function voorwaarden(m, elCode) {
@@ -923,7 +967,7 @@
     const d = await vraagServer("api/antwoorden", { medium: begin.medium, antwoorden: gevuld(), situatie: Object.assign({}, sit, { temp: begin.temp, eig: [...begin.eig] }) });
     if (medium !== oud.medium) return;             // intussen een ander medium gekozen
     if (!data.media.some((m) => m.id === d.medium.id)) data.media.push(d.medium);
-    voorAanpassing = begin; medium = d.medium.id; sit.temp = d.temp; sit.eig = new Set(d.eig); verwerkt = antwoordSleutel(); model = null; k = {}; adviesX = null;
+    voorAanpassing = begin; medium = d.medium.id; sit.temp = d.temp; sit.eig = new Set(d.eig); verwerkt = antwoordSleutel(); bewaar(); model = null; k = {}; adviesX = null;
   }
   function aangepastBlok() {
     const x = med() && med().ai && med().ai.aangepast;
@@ -1023,7 +1067,7 @@
       const advies = !!adviesX && ["perf", "el", "bereikmax"].includes(s.key) && adviesX[s.key] === o.code && vrij.length > 1;
       const veto = nietMogelijk(model, sit, s.key, o.code);
       const kan = vrij.includes(o) && !veto, d = optiePrijs(o, Object.assign({}, k, { [s.key]: o.code })) - laagst;
-      const kt = kaart(lab(o.label), advies ? t("adviesKeuze") : w == null ? "" : t(["nietVoor", "mits", "voor"][w], { m: medNaam() }), k[s.key] === o.code, () => { k[s.key] = o.code; k = Object.assign(eerder(s.key), { [s.key]: o.code }, later(s.key)); opschonen(); volgende(); },
+      const kt = kaart(lab(o.label), advies ? t("adviesKeuze") : w == null ? "" : t(["nietVoor", "mits", "voor"][w], { m: medNaam() }), k[s.key] === o.code, () => { const oud = Object.assign({}, k, { [s.key]: null }); k = Object.assign(eerder(s.key), { [s.key]: o.code }, later(s.key)); opschonen(); meldVerlies(oud); volgende(); },
         { code: o.code, omsKlasse: advies ? "oordeel-advies" : w == null ? "" : "oordeel-" + w, blok: kan ? "" : veto || t("nietMogelijk"), prijs: !S.toonPrijs || !kan || !verschil ? "" : d < 0.005 ? t("geenMeerprijs") : "+ " + euro(verkoop(d)) });
       if (w === 1 && kan) { const n = oordeel(model) === 1 ? (data.voorwaarden.medium[model.id] || {})[mm.rij] : ((data.voorwaarden.el[model.id] || {})[mm.rij] || {})[o.code]; if (n != null) { const [bron, x] = data.voorwaarden.tekst[tekstNr(model, n, o.code)]; kt.querySelector(".details").append(...voorwaardeRegels([{ kop: t("kopVoorwaarden"), tekst: lab(x), bron }])); } }
       doos.append(kt);
@@ -1112,7 +1156,7 @@
   // ── technische eindcontrole (Frank 26-12): alles nog een keer uit de regels van Dinel en de situatie ──
   const C = window.EBORA_CONTROLE({ taal: () => taal });
   function controle() {
-    const m = model, uit = [], mis = [], add = (soort, q, v, ga) => uit.push(C.punt(soort, q, v, ga)), naar = (q) => () => { stap = q; teken(); }, naarSit = () => { stap = med() ? "situatie" : "medium"; teken(); };
+    const m = model, uit = [], mis = [], add = (soort, q, v, ga, vraag) => uit.push(C.punt(soort, q, v, ga, vraag)), naar = (q) => () => { stap = q; teken(); }, naarSit = () => { stap = med() ? "situatie" : "medium"; teken(); };
     m.segmenten.forEach((s) => { const o = optie(m, s.key, k[s.key]); if (!o) add("fout", "openStap", { x: lab(s.titel) }, naar(s.key)); else if (!mogelijk(m, s.key, o, k)) mis.push([s.key, lab(s.titel) + " (" + lab(o.label) + ")"]); });
     mis.forEach(([q, x]) => add("fout", "combiFout", { x }, naar(q))); if (!mis.length) add("ok", "combi");
     if (m.doel !== "overig" && !med()) add("let", "productOpen", {}, naarSit);
@@ -1125,13 +1169,13 @@
       if (sit.plek) { const ok = plekMag(m, sit.plek) && m.segmenten.every((s) => k[s.key] == null || plekMag(m, sit.plek, s.key, k[s.key])); add(ok ? "ok" : "fout", ok ? "montage" : "montageFout", {}, naarSit); }
       if (m.doel === "meten") {        // hoogte is een klasse ("tot 6 m"): onder de vorige klasse is het zeker te kort, ertussen nakijken
         const heeft = k.R != null ? k.R * 100 : k.E != null ? k.E : k.bereikmax ? parseInt(k.bereikmax, 10) * 1000 : null, vorige = (HOOGTES[HOOGTES.indexOf(sit.hoog) - 1] || 0) * 1000;
-        if (!sit.hoog) add("let", "hoogteOpen", {}, naarSit);
+        if (!sit.hoog) add("let", "hoogteOpen", {}, naarSit, kortVraag(t(med().stort ? "vHoogStort" : "vHoog"), HOOGTES.map((h) => [h, hoogteTekst(h)]), sit.hoog, (h) => { sit.hoog = h; }));
         else if (heeft != null) { const s = heeft >= sit.hoog * 1000 ? ["ok", "lengte"] : heeft <= vorige ? ["fout", "lengteFout"] : ["let", "lengteKrap"]; add(s[0], s[1], { b: hoogteTekst(sit.hoog) }, naar(stappen().find((q) => ["lengte", "E", "R", "bereik", "bereikmax"].includes(q)) || "situatie")); }
       }
     }
     if (m.doel !== "overig") {
-      const b = drukMax(m, k, sit.temp), w = sit.druk, v = { a: w == null ? "" : drukTekst(w), b: b + " bar" };
-      if (b === 0) add(w > 0 ? "fout" : w === 0 ? "ok" : "let", "drukLoos", {}, naarSit); else if (b !== Infinity) { if (w == null) add("let", b == null ? "drukVraag" : "drukOpen", v, naarSit); else if (w === 0) add("ok", "drukGeen"); else if (b == null) add("let", "drukNavraag", v); else add(b < w ? "fout" : "ok", b < w ? "drukFout" : "druk", v, segm(m, "el") ? naar("el") : naarSit); }
+      const vraagD = kortVraag(t("vDruk"), DRUKKEN.map((q) => [q, drukTekst(q)]), sit.druk, zetDruk), b = drukMax(m, k, sit.temp), w = sit.druk, v = { a: w == null ? "" : drukTekst(w), b: b + " bar" };
+      if (b === 0) add(w > 0 ? "fout" : w === 0 ? "ok" : "let", "drukLoos", {}, naarSit, med() ? vraagD : null); else if (b !== Infinity) { if (w == null) add("let", b == null ? "drukVraag" : "drukOpen", v, naarSit, med() ? vraagD : null); else if (w === 0) add("ok", "drukGeen"); else if (b == null) add("let", "drukNavraag", v); else add(b < w ? "fout" : "ok", b < w ? "drukFout" : "druk", v, segm(m, "el") ? naar("el") : naarSit); }
       const z = afdMax(m, k, sit.temp); if (w > 0 && z != null && z < w) add("let", z < 0 ? "afdVraag" : "afdLaag", { a: w + " bar", b: Math.max(z, 0) + " bar", m: medNaam() });
       if (sit.ex && w > 0 && b !== Infinity) add("let", "exDruk");
     }
@@ -1139,6 +1183,7 @@
   }
   const controleNl = () => { const oud = taal; taal = "nl"; try { return C.regels(controle()); } finally { taal = oud; } };
   function tekenKlaar(doos) {
+    compleet = true;
     doos.className = "laatste-stap";
     const c = codeVan(model, k), ks = el("div", "samenvatting-kaart"), kop = el("h3", null, t("bestelcode") + ": " + c), kn = el("button", "link-knop", t("kopieer"));
     kn.type = "button";
@@ -1256,7 +1301,7 @@
     vasteTeksten();
     $("taal-knop").onclick = () => { const m = $("taal-menu"); m.hidden = !m.hidden; $("taal-knop").setAttribute("aria-expanded", String(!m.hidden)); };
     document.addEventListener("click", (ev) => { if (!$("taal-menu").hidden && !ev.target.closest(".taal-keuze")) { $("taal-menu").hidden = true; $("taal-knop").setAttribute("aria-expanded", "false"); } });      // ernaast tikken sluit het menu
-    $("opnieuw").onclick = () => { if (l4) l4.opnieuw(); if (samen) samen.wisAntwoorden(); wensDoel = ""; model = null; k = {}; toe = new Set(); toeGezien = false; branche = medium = null; zoekterm = ""; nieuwBegin(); stap = "branche"; teken(); };
+    $("opnieuw").onclick = () => { if (l4) l4.opnieuw(); if (samen) samen.wisAntwoorden(); wensDoel = ""; model = null; k = {}; toe = new Set(); toeGezien = false; branche = medium = null; zoekterm = ""; nieuwBegin(); vorige = null; compleet = false; adviesTop = ""; gezien.clear(); stap = "branche"; teken(); };
     $("terug").onclick = () => { if (branche === "" && stap === "model") { branche = medium = null; nieuwBegin(); stap = "branche"; return teken(); } const l = stappen(); stap = l[Math.max(0, l.indexOf(stap) - 1)]; teken(); };
     $("zij-mail").href = "mailto:" + S.contactEmail;
     try { const r = await fetch(S.dataUrl, { cache: "no-cache" }); if (!r.ok) throw new Error(String(r.status)); data = await r.json(); }

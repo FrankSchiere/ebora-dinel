@@ -25,7 +25,10 @@
       lengteUitleg: "Vul de lengte in, van {a} tot {b} mm.", lengteVast: "Kies een lengte.", bereikUitleg: "Vul het meetbereik in, van {a} tot {b} meter.",
       bereikStap: "Kies een standaardbereik, of vul een ander bereik in (van {a} tot {b} meter, meerprijs {p}).", bereikFabriek: "Zonder instelmogelijkheid ligt het bereik af fabriek vast. Vul de maximale afstand in, van {a} tot {b} meter.",
       kabelUitleg: "{n} m kabel is inbegrepen.", kabelMeter: "De kabel wordt per meter berekend ({p} per meter).", kabelExtra: "Extra kabel: {p} per meter.", buiten: "Vul een waarde in tussen {a} en {b}.",
-      toebehoren: "Toebehoren", toebehorenUitleg: "Passend bij uw keuze. U kunt er meerdere aanvinken.", geenToebehoren: "Geen toebehoren", configuratie: "Uw configuratie", serie: "Serie",
+      toebehoren: "Toebehoren", tweeKaart: "Hiervoor zijn altijd twee sensoren nodig", tweeKop: "Twee sensoren: minimum en maximum", tweeUitleg: "De pompregeling schakelt tussen een laag en een hoog niveau. Wij rekenen daarom twee sensoren, en montagedelen ook dubbel.", tweeCode: "De tweede sensor krijgt bestelcode {c}, omdat voor het minimum en het maximum een ander contact nodig is.", tweeLengte: "Lengte van de tweede sensor", tweeLengteUitleg: "Zelfde lengte als de eerste sensor? Dan hoeft u niets te wijzigen. Bij montage van bovenaf is de sensor voor het minimum langer.",
+      sensorMin: "Sensor voor het minimum", sensorMax: "Sensor voor het maximum", sensorTwee: "Tweede sensor", sensorBeide: "Sensoren voor het minimum en het maximum", aantalSets: "Aantal sets", setUitleg: "Een set is twee sensoren met de gekozen toebehoren.",
+      cTweeO: "Twee sensoren: maakcontact (O) voor het minimum en verbreekcontact (C) voor het maximum", cTweeStel: "Stel bij de montage de sensor voor het minimum in als maakcontact (O) en die voor het maximum als verbreekcontact (C)", cTweeLengte: "Beide sensoren zijn {n} mm lang. Bij montage van bovenaf hoort de sensor voor het minimum langer te zijn", cTweeOm: "De sensor voor het minimum (O) is korter dan die voor het maximum (C). Bij montage van bovenaf hoort dat andersom",
+      toebehorenUitleg: "Passend bij uw keuze. U kunt er meerdere aanvinken.", geenToebehoren: "Geen toebehoren", configuratie: "Uw configuratie", serie: "Serie",
       prijsNoot: "Ebora-prijs {j}, excl. btw en verzending. Levertijd {l}.", aanvraagNoot: "Voor deze uitvoering ontvangt u een offerte op maat.", kopieer: "Kopieer bestelcode", gekopieerd: "Gekopieerd",
       direct: "Deze uitvoering staat in onze webshop", directKnop: "Direct bestellen", datablad: "Productinformatie", kenmerken: "Kenmerken", totaal: "Totaal",
       aanvraagTitel: "Offerte aanvragen", aanvraagIntro: "Vul uw gegevens in; u ontvangt zo snel mogelijk een offerte van Ebora.", aanhef: "Aanhef", aanhefOpties: ["Dhr.", "Mevr.", "-"], voornaam: "Voornaam", achternaam: "Achternaam",
@@ -48,7 +51,10 @@
       lengteUitleg: "Enter the length, from {a} to {b} mm.", lengteVast: "Choose a length.", bereikUitleg: "Enter the measuring range, from {a} to {b} metres.",
       bereikStap: "Choose a standard range, or enter another range (from {a} to {b} metres, surcharge {p}).", bereikFabriek: "Without set-up controls the range is fixed at the factory. Enter the maximum distance, from {a} to {b} metres.",
       kabelUitleg: "{n} m cable is included.", kabelMeter: "The cable is charged per metre ({p} per metre).", kabelExtra: "Extra cable: {p} per metre.", buiten: "Enter a value between {a} and {b}.",
-      toebehoren: "Accessories", toebehorenUitleg: "Matching your choice. You can tick several.", geenToebehoren: "No accessories", configuratie: "Your configuration", serie: "Series",
+      toebehoren: "Accessories", tweeKaart: "This always needs two sensors", tweeKop: "Two sensors: minimum and maximum", tweeUitleg: "The pump control switches between a low and a high level. We therefore include two sensors, and mounting parts twice as well.", tweeCode: "The second sensor gets order code {c}, because the minimum and the maximum need a different contact.", tweeLengte: "Length of the second sensor", tweeLengteUitleg: "Same length as the first sensor? Then there is nothing to change. When mounted from above, the sensor for the minimum is longer.",
+      sensorMin: "Sensor for the minimum", sensorMax: "Sensor for the maximum", sensorTwee: "Second sensor", sensorBeide: "Sensors for the minimum and the maximum", aantalSets: "Number of sets", setUitleg: "One set is two sensors with the chosen accessories.",
+      cTweeO: "Two sensors: normally open (O) for the minimum and normally closed (C) for the maximum", cTweeStel: "During installation, set the sensor for the minimum to normally open (O) and the one for the maximum to normally closed (C)", cTweeLengte: "Both sensors are {n} mm long. When mounted from above, the sensor for the minimum should be longer", cTweeOm: "The sensor for the minimum (O) is shorter than the one for the maximum (C). When mounted from above, it should be the other way round",
+      toebehorenUitleg: "Matching your choice. You can tick several.", geenToebehoren: "No accessories", configuratie: "Your configuration", serie: "Series",
       prijsNoot: "Ebora price {j}, excl. VAT and shipping. Delivery time {l}.", aanvraagNoot: "You will receive a tailored quotation for this version.", kopieer: "Copy order code", gekopieerd: "Copied",
       direct: "This version is available in our web shop", directKnop: "Order directly", datablad: "Product information", kenmerken: "Specifications", totaal: "Total",
       aanvraagTitel: "Request a quotation", aanvraagIntro: "Enter your details; you will receive a quotation from Ebora as soon as possible.", aanhef: "Salutation", aanhefOpties: ["Mr", "Ms", "-"], voornaam: "First name", achternaam: "Last name",
@@ -71,7 +77,10 @@
       lengteUitleg: "Geben Sie die Länge ein, von {a} bis {b} mm.", lengteVast: "Wählen Sie eine Länge.", bereikUitleg: "Geben Sie den Messbereich ein, von {a} bis {b} Meter.",
       bereikStap: "Wählen Sie einen Standardbereich oder geben Sie einen anderen ein (von {a} bis {b} Meter, Aufpreis {p}).", bereikFabriek: "Ohne Einstellelemente ist der Bereich ab Werk fest. Geben Sie den maximalen Abstand ein, von {a} bis {b} Meter.",
       kabelUitleg: "{n} m Kabel sind inbegriffen.", kabelMeter: "Das Kabel wird pro Meter berechnet ({p} pro Meter).", kabelExtra: "Zusätzliches Kabel: {p} pro Meter.", buiten: "Geben Sie einen Wert zwischen {a} und {b} ein.",
-      toebehoren: "Zubehör", toebehorenUitleg: "Passend zu Ihrer Auswahl. Mehrere möglich.", geenToebehoren: "Kein Zubehör", configuratie: "Ihre Konfiguration", serie: "Serie",
+      toebehoren: "Zubehör", tweeKaart: "Hierfür sind immer zwei Sensoren nötig", tweeKop: "Zwei Sensoren: Minimum und Maximum", tweeUitleg: "Die Pumpensteuerung schaltet zwischen einem niedrigen und einem hohen Füllstand. Wir rechnen deshalb zwei Sensoren und auch die Montageteile doppelt.", tweeCode: "Der zweite Sensor erhält den Bestellcode {c}, weil Minimum und Maximum einen anderen Kontakt brauchen.", tweeLengte: "Länge des zweiten Sensors", tweeLengteUitleg: "Gleiche Länge wie der erste Sensor? Dann müssen Sie nichts ändern. Bei Montage von oben ist der Sensor für das Minimum länger.",
+      sensorMin: "Sensor für das Minimum", sensorMax: "Sensor für das Maximum", sensorTwee: "Zweiter Sensor", sensorBeide: "Sensoren für Minimum und Maximum", aantalSets: "Anzahl Sets", setUitleg: "Ein Set besteht aus zwei Sensoren mit dem gewählten Zubehör.",
+      cTweeO: "Zwei Sensoren: Schließer (O) für das Minimum und Öffner (C) für das Maximum", cTweeStel: "Stellen Sie bei der Montage den Sensor für das Minimum als Schließer (O) und den für das Maximum als Öffner (C) ein", cTweeLengte: "Beide Sensoren sind {n} mm lang. Bei Montage von oben sollte der Sensor für das Minimum länger sein", cTweeOm: "Der Sensor für das Minimum (O) ist kürzer als der für das Maximum (C). Bei Montage von oben sollte es umgekehrt sein",
+      toebehorenUitleg: "Passend zu Ihrer Auswahl. Mehrere möglich.", geenToebehoren: "Kein Zubehör", configuratie: "Ihre Konfiguration", serie: "Serie",
       prijsNoot: "Ebora-Preis {j}, zzgl. MwSt. und Versand. Lieferzeit {l}.", aanvraagNoot: "Für diese Ausführung erhalten Sie ein individuelles Angebot.", kopieer: "Bestellcode kopieren", gekopieerd: "Kopiert",
       direct: "Diese Ausführung ist in unserem Webshop erhältlich", directKnop: "Direkt bestellen", datablad: "Produktinformation", kenmerken: "Technische Daten", totaal: "Gesamt",
       aanvraagTitel: "Angebot anfordern", aanvraagIntro: "Geben Sie Ihre Daten ein; Sie erhalten schnellstmöglich ein Angebot von Ebora.", aanhef: "Anrede", aanhefOpties: ["Herr", "Frau", "-"], voornaam: "Vorname", achternaam: "Nachname",
@@ -80,7 +89,7 @@
       bedanktTekst: "Ihre Anfrage wurde gesendet (Referenz {r}). Sie erhalten schnellstmöglich ein Angebot von uns.", mislukt: "Senden fehlgeschlagen",
     },
   };
-  let data = null, taal = "nl", model = null, k = {}, toe = new Set(), toeGezien = false, stap = "branche";
+  let data = null, taal = "nl", model = null, k = {}, toe = new Set(), e2 = null, toeGezien = false, stap = "branche";
   let branche = null, medium = null, zoekterm = "";      // null = nog niet gekozen, "" = alle / staat er niet bij
   const legeSituatie = () => ({ doel: "", plek: "", ex: false, temp: 60, tv: false, druk: null, hoog: null, contactloos: false, wand: "", vorm: "", buiten: false, damp: false, direct: false, zonder: false, soort: "", eig: new Set() });      // zonder = begonnen met de situatie, medium nog niet bekend (Frank 27-12)
   // direct = de klant koos zelf een serie: alleen vragen wat voor die serie telt
@@ -216,13 +225,13 @@
   function bereikGrens(x) { const b = model.bereik; return b.per ? b.per[x[b.per.seg]] || [1, 1000] : [b.min, b.max]; }
   // Aanpassen mag geen andere keuzes kosten (Frank 26-12): alleen wat niet meer kan vervalt, en wie al bij het einde was komt daar meteen terug
   let compleet = false, bericht = "", vorige = null, adviesTop = "", voorafNu = []; const gezien = new Set();
-  const bewaar = () => { if (model || sit.doel) vorige = { model, k: Object.assign({}, k), toe: [...toe], toeGezien, sit, vooraf: voorafNu }; };
+  const bewaar = () => { if (model || sit.doel) vorige = { model, k: Object.assign({}, k), toe: [...toe], e2, toeGezien, sit, vooraf: voorafNu }; };
   function neemOver(x) {               // keuzes uit een andere serie: zelfde onderdeel met dezelfde omschrijving; ons advies gaat voor
     if (!vorige || !vorige.model) return;
     model.segmenten.forEach((s) => { const w = vorige.model.segmenten.some((q) => q.key === s.key) && optie(vorige.model, s.key, vorige.k[s.key]), o = w && s.opties.find((q) => q.label.nl === w.label.nl);
       if (o && (vorige.model === model || !x || x[s.key] == null || x[s.key] === o.code) && !nietMogelijk(model, sit, s.key, o.code)) k[s.key] = o.code; });
     ["E", "R", "K"].forEach((n) => { if (vorige.k[n] != null) k[n] = vorige.k[n]; });
-    toe = new Set(vorige.toe); toeGezien = vorige.toeGezien;
+    toe = new Set(vorige.toe); e2 = vorige.e2; toeGezien = vorige.toeGezien;
   }
   function meldVerlies(oud) {
     const l = Object.keys(oud).filter((q) => oud[q] != null && k[q] !== oud[q] && stappen().includes(q));
@@ -237,7 +246,7 @@
         veto(); opschonen(); veto(); meldVerlies(oud);
         if (nu) { if (adviesX) adviesX = nu.x; if (adviesTop && l[0].m.id !== adviesTop && !evenGoed(nu, l[0])) bericht = C.t("ander_advies", { x: "Dinel " + model.id, b: "Dinel " + l[0].m.id }) + (bericht ? " " + bericht : ""); adviesTop = l[0].m.id; }
         stap = stappen().find((q) => !gekozen(q));
-      } else { const waarom = model.doel === "overig" ? waaromNiet(model) : ""; bewaar(); bericht = (waarom ? waarom.replace(/\.$/, "") + ". " : "") + C.t("past_niet", { x: "Dinel " + model.id }); model = null; k = {}; toe = new Set(); toeGezien = false; adviesX = null; sit.direct = false; }
+      } else { const waarom = model.doel === "overig" ? waaromNiet(model) : ""; bewaar(); bericht = (waarom ? waarom.replace(/\.$/, "") + ". " : "") + C.t("past_niet", { x: "Dinel " + model.id }); model = null; k = {}; toe = new Set(); e2 = null; toeGezien = false; adviesX = null; sit.direct = false; }
     }
     teken(); if (blijf && stap === "klaar") { paneel.scrollTop = plek[0]; window.scrollTo(0, plek[1]); } else paneel.scrollTop = 0;
   }
@@ -377,8 +386,8 @@
       zet(k.E == null ? 0 : 1, 1); if (k.E != null) { const t10 = k.E % 10 === 0; zet(t10 ? 1 : 0, 1); zet(t10 ? k.E / 10 : k.E, t10 ? 12 : 16); }
       zet(k.R == null ? 0 : 1, 1); if (k.R != null) zet(k.R, 10);
       zet(k.K == null ? 0 : 1, 1); if (k.K != null) zet(k.K, 9);
-      const lijst = [...toe].map((c) => tb.toe[model.id].indexOf(c)).filter((n) => n >= 0).sort((x, y) => x - y).slice(0, 15);
-      zet(lijst.length ? 1 : 0, 1); if (lijst.length) { zet(lijst.length, 4); lijst.forEach((n) => zet(n, 6)); }
+      const lijst = [...toe].map((c) => tb.toe[model.id].indexOf(c)).filter((n) => n >= 0).sort((x, y) => x - y).slice(0, 14), l2 = lengte2(); if (l2 != null) lijst.push(63);
+      zet(lijst.length ? 1 : 0, 1); if (lijst.length) { zet(lijst.length, 4); lijst.forEach((n) => zet(n, 6)); if (l2 != null) zet(l2, 16); }
       zet(toeGezien && stap !== "toebehoren" ? 1 : 0, 1);
     }
     const tank = m && (sit.vorm || sit.buiten || sit.damp);
@@ -416,7 +425,7 @@
         if (lees(1)) r.k.E = lees(1) ? lees(12) * 10 : lees(16);
         if (lees(1)) r.k.R = lees(10);
         if (lees(1)) r.k.K = lees(9);
-        if (lees(1)) { const n = lees(4); for (let i = 0; i < n; i++) r.toe.push(tb.toe[r.model.id][lees(6)]); }
+        if (lees(1)) { const n = lees(4); for (let i = 0; i < n; i++) { const c = lees(6); if (c === 63) r.e2 = lees(16); else r.toe.push(tb.toe[r.model.id][c]); } }
         r.toeGezien = !!lees(1);
       }
       if (r.medium && b.length - p >= 2) r.sit.plek = KM_PLEK[lees(2)] || "";
@@ -432,7 +441,7 @@
     const m = data.media.find((y) => y.id === r.medium);
     branche = m ? m.branches[0] : ""; medium = r.medium; nieuwBegin(); vorige = null; compleet = false; sit = Object.assign(legeSituatie(), r.sit, { tv: !!r.sit.tv }); sitGezien = r.sitGezien; model = r.model; if (!medium && model) { sit.doel = model.doel; sitGezien = true; sit.direct = !sit.zonder; } k = Object.assign({}, r.k);
     let mist = r.mist;
-    if (model) { opschonen(); mist = mist || Object.keys(r.k).some((g) => k[g] !== r.k[g]); r.toe.forEach((c) => { if (toebehorenLijst().some((a) => a.code === c)) toe.add(c); else mist = true; }); toeGezien = r.toeGezien; }
+    if (model) { opschonen(); mist = mist || Object.keys(r.k).some((g) => k[g] !== r.k[g]); r.toe.forEach((c) => { if (toebehorenLijst().some((a) => a.code === c)) toe.add(c); else mist = true; }); if (r.e2 != null) { if (lengteKan(r.e2)) e2 = r.e2; else mist = true; } toeGezien = r.toeGezien; }
     stap = model ? stappen().slice(0, -1).find((q) => !gekozen(q)) || "klaar" : sitGezien ? "model" : "situatie";
     teken(); document.querySelector(".configpaneel").scrollTop = 0;
     if (mist) uitleg(t("kenmerkOud"));
@@ -445,11 +454,11 @@
     b.append(t("kenmerk") + ": ", c, " ", kp, el("span", "klein", t("kenmerkUitleg")));
     return b;
   }
-  window.DINEL_KENMERK = { maak: maakKenmerk, lees: leesKenmerk, open: openKenmerk, toestand: () => ({ medium: medium || "", sit: Object.assign({}, sit, { eig: [...sit.eig].sort() }), sitGezien, model: model && model.id, k: Object.assign({}, k), toe: [...toe].sort(), toeGezien, stap }) };
+  window.DINEL_KENMERK = { maak: maakKenmerk, lees: leesKenmerk, open: openKenmerk, toestand: () => ({ medium: medium || "", sit: Object.assign({}, sit, { eig: [...sit.eig].sort() }), sitGezien, model: model && model.id, k: Object.assign({}, k), toe: [...toe].sort(), e2: lengte2(), toeGezien, stap }) };
 
   // ── samen kijken en vragen voor de klant: gedeelde kern in configurator_samen/ (Frank 26-12) ──
   const eigenMedium = () => !!med() && !data.kenmerk.media.includes(medium);      // intern met Claude opgezocht: de website kent het niet
-  const staatNu = () => ({ b: branche, m: medium, s: { tv: sit.tv, d: sit.doel, q: sit.plek, x: sit.ex, t: sit.temp, r: sit.druk, h: sit.hoog, c: sit.contactloos, w: sit.wand, vo: sit.vorm, bu: sit.buiten, da: sit.damp, di: sit.direct, zo: sit.zonder, so: sit.soort, e: [...sit.eig].sort() }, g: sitGezien, o: model ? model.id : null, k: Object.keys(k).sort().map((q) => [q, k[q]]), a: [...toe].sort(), z: toeGezien, p: stap });
+  const staatNu = () => ({ b: branche, m: medium, s: { tv: sit.tv, d: sit.doel, q: sit.plek, x: sit.ex, t: sit.temp, r: sit.druk, h: sit.hoog, c: sit.contactloos, w: sit.wand, vo: sit.vorm, bu: sit.buiten, da: sit.damp, di: sit.direct, zo: sit.zonder, so: sit.soort, e: [...sit.eig].sort() }, g: sitGezien, o: model ? model.id : null, k: Object.keys(k).sort().map((q) => [q, k[q]]), a: [...toe].sort(), l2: lengte2(), z: toeGezien, p: stap });
   function zetStaat(o) {               // alleen waarden die in de configurator bestaan; al het andere wordt geweigerd
     if (!o || typeof o !== "object" || !o.s || typeof o.s !== "object") return false;
     const m = o.o == null ? null : data.modellen.find((q) => q.id === o.o), nl = (x) => x === null || x === "";
@@ -459,7 +468,7 @@
     sit = { doel: data.doelen.some((d) => d.id === s.d) ? s.d : "", plek: ["boven", "zij"].includes(s.q) ? s.q : "", ex: s.x === true, tv: s.tv === true, temp: KM_TEMP.includes(s.t) ? s.t : 60, druk: DRUKKEN.includes(s.r) ? s.r : null, hoog: HOOGTES.includes(s.h) ? s.h : null, contactloos: s.c === true, wand: KM_WAND.includes(s.w) ? s.w : "", vorm: s.vo === "liggend" ? "liggend" : "", buiten: s.bu === true, damp: s.da === true, direct: s.di === true, zonder: s.zo === true, soort: s.so === "stort" ? "stort" : "", eig: new Set(lijst(s.e).filter((i) => data.eigenschappen.some((e) => e.id === i))) };
     wensDoel = "";                     // een oude wens uit het zoekveld mag de overgenomen situatie niet aanvullen (samen kijken)
     if (model !== m) adviesX = null;
-    sitGezien = o.g === true; model = m; k = {}; toe = new Set(); toeGezien = false;
+    sitGezien = o.g === true; model = m; k = {}; toe = new Set(); e2 = null; toeGezien = false;
     if (m) {
       lijst(o.k).forEach((q) => {
         if (!Array.isArray(q)) return;
@@ -469,6 +478,7 @@
       opschonen();
       const kan = new Set(toebehorenLijst().map((a) => a.code));
       lijst(o.a).forEach((c) => { if (kan.has(c)) toe.add(c); });
+      if (Number.isInteger(o.l2) && lengteKan(o.l2)) e2 = o.l2;
       toeGezien = o.z === true;
     }
     const l = stappen();
@@ -666,12 +676,12 @@
       if (vorige) {                    // ander medium: antwoorden en keuzes blijven staan, alleen de bijzonderheden van het vorige medium vervallen
         const mag = new Set(eigLijst().map((e) => e.id)), oud = vorige;
         sit = Object.assign({}, oud.sit, { doel: doelen().some((d) => d.id === oud.sit.doel) ? oud.sit.doel : "", eig: new Set([...sit.eig, ...[...oud.sit.eig].filter((e) => mag.has(e) && !oud.vooraf.includes(e))]) });
-        if (oud.model) { model = oud.model; k = Object.assign({}, oud.k); toe = new Set(oud.toe); toeGezien = oud.toeGezien; }
+        if (oud.model) { model = oud.model; k = Object.assign({}, oud.k); toe = new Set(oud.toe); e2 = oud.e2; toeGezien = oud.toeGezien; }
       }
     }
     volgendeStart();
   }
-  function nieuwBegin() { bewaar(); model = null; k = {}; toe = new Set(); toeGezien = false; adviesX = null; laatsteAdvies = null; if (samen) samen.wisAntwoorden(true); antwoorden = {}; antwoordenOpen = false; verwerkt = ""; voorAanpassing = null; sit = legeSituatie(); sitGezien = false; voorafNu = medium ? med().vooraf : []; sit.eig = new Set(voorafNu); }
+  function nieuwBegin() { bewaar(); model = null; k = {}; toe = new Set(); e2 = null; toeGezien = false; adviesX = null; laatsteAdvies = null; if (samen) samen.wisAntwoorden(true); antwoorden = {}; antwoordenOpen = false; verwerkt = ""; voorAanpassing = null; sit = legeSituatie(); sitGezien = false; voorafNu = medium ? med().vooraf : []; sit.eig = new Set(voorafNu); }
   function volgendeStart() { const l = stappen(); stap = l[l.indexOf(stap) + 1]; teken(); document.querySelector(".configpaneel").scrollTop = 0; }
   const mediumKaart = (m) => kaart(lab(m.naam), m.kenmerken.map(lab).join(" · "), medium === m.id, () => { if (!m.branches.includes(branche)) { branche = m.branches[0]; medium = null; } stap = "medium"; kiesMedium(m.id); });
   // 'saus' vindt ook 'sauzen', 'druif' ook 'druiven': z/v tussen klinkers telt als s/f, meervoud op -en valt weg
@@ -1027,7 +1037,7 @@
       if (sit.doel !== m.doel) Object.assign(sit, { doel: m.doel, plek: "", hoog: null, wand: "", contactloos: false });
       if (!sitGezien) sit.tv = true; sit.direct = true;
     }
-    if (S.intern && laatsteAdvies && med()) vraagServer("api/advies-gekozen", { advies: adviesInfo(m.id) }).catch(() => { /* logboek mag nooit in de weg zitten */ }); if (model !== m) { if (model) bewaar(); model = m; k = {}; toe = new Set(); toeGezien = false; neemOver(x); const oud = Object.assign({}, k); opschonen(); meldVerlies(oud); }
+    if (S.intern && laatsteAdvies && med()) vraagServer("api/advies-gekozen", { advies: adviesInfo(m.id) }).catch(() => { /* logboek mag nooit in de weg zitten */ }); if (model !== m) { if (model) bewaar(); model = m; k = {}; toe = new Set(); e2 = null; toeGezien = false; neemOver(x); const oud = Object.assign({}, k); opschonen(); meldVerlies(oud); }
     if (adviesKan()) { const l = rangschik(sit); adviesTop = l.length ? l[0].m.id : ""; } adviesX = x || null; volgende(); }
   const prijsMeta = (c) => (S.toonPrijs && c.prijs != null ? " · " + t("richt", { p: euro(verkoop(Math.round(c.prijs))).replace(/[.,]00$/, "").replace(" ", "\u00a0") }) : "");
   // ── wat betekent "onder voorwaarden"? uitleg per medium, elektrode en bijzonderheid (dinel_voorwaarden.py) ──
@@ -1119,7 +1129,7 @@
     return uit;
   }
   function voorraadKies(a) {           // uitvoering overnemen, medium en situatie blijven staan
-    model = data.modellen.find((x) => x.id === a.model); k = Object.assign({}, a.keuzes); toe = new Set(); adviesX = null; opschonen(); toeGezien = true;
+    model = data.modellen.find((x) => x.id === a.model); k = Object.assign({}, a.keuzes); toe = new Set(); e2 = null; adviesX = null; opschonen(); toeGezien = true;
     stap = stappen().slice(0, -1).find((q) => !gekozen(q)) || "klaar"; teken(); document.querySelector(".configpaneel").scrollTop = 0;
   }
   function tekenAdvies(doos) {
@@ -1255,11 +1265,43 @@
     const draad = model.segmenten.map((s) => (optie(model, s.key, k[s.key]) || {}).draad).find(Boolean) || model.draad || "";
     return (data.toebehoren || []).filter((a) => a.series.includes(model.id) && (!a.draad || a.draad === draad) && (!a.als || past(a.als, k)));
   }
+  // Pompregeling tussen minimum en maximum: altijd twee sensoren (Frank 27-12, datablad LCU-1221: minimum = O, maximum = C). Zit het contact in
+  // de bestelcode, dan is de tweede sensor een andere uitvoering; bij de andere series stelt de klant het in met de magneetpen.
+  const TWEE = /^N?LCU-/, paar = () => !!model && gekozenToe().some((a) => TWEE.test(a.code));
+  const lengteKan = (mm) => { const p = lengteVan(model, k); return !!p && (p.vast ? p.vast.some((v) => v.mm === mm) : mm >= p.min && mm <= p.max); };
+  const lengte2 = () => (e2 != null && e2 !== k.E && paar() && lengteKan(e2) ? e2 : null);
+  function tweede() {                  // keuzes van de tweede sensor, of null
+    if (!paar()) return null;
+    const x = Object.assign({}, k), l = lengte2(), o = k.state && optie(model, "state", k.state === "O" ? "C" : "O");
+    if (l != null) x.E = l;
+    if (o && mogelijk(model, "state", o, x)) x.state = o.code;
+    return x;
+  }
+  function sensoren() {                // [{ x, code, aantal, naam }] zoals ze op de offerte komen
+    const x2 = tweede(), c = codeVan(model, k); if (!x2) return [{ x: k, code: c, aantal: 1, naam: t("bestelcode") }];
+    const c2 = codeVan(model, x2); if (c2 === c) return [{ x: k, code: c, aantal: 2, naam: t("sensorBeide") }];
+    const min = k.state ? k.state === "O" : sit.plek === "zij" ? null : k.E > x2.E;      // van bovenaf reikt de langste tot het minimum
+    return [{ x: k, code: c, aantal: 1, naam: min == null ? t("bestelcode") : t(min ? "sensorMin" : "sensorMax") }, { x: x2, code: c2, aantal: 1, naam: min == null ? t("sensorTwee") : t(min ? "sensorMax" : "sensorMin") }];
+  }
+  const aantalToe = (a) => (a.groep === "montage" && paar() ? 2 : 1), keer = (n) => (n > 1 ? n + " × " : "");
+  function tweeVak() {
+    const v = el("div", "let-op twee-vak"), x2 = tweede(), c2 = codeVan(model, x2), p = lengteVan(model, k);
+    v.append(el("strong", null, t("tweeKop")), el("p", null, t("tweeUitleg")));
+    if (x2.state !== k.state) v.append(el("p", null, t("tweeCode", { c: c2 })));
+    if (p && k.E != null && !(p.vast && p.vast.length < 2)) {
+      const i = el(p.vast ? "select" : "input", "form-invoer"), l = el("label", null, t("tweeLengte") + " (mm)"), f = el("p", "uitkomst"); i.id = l.htmlFor = "lengte-twee"; f.setAttribute("role", "alert");
+      if (p.vast) p.vast.forEach((q) => i.append(new Option(String(q.mm), q.mm))); else { i.type = "text"; i.inputMode = "numeric"; }
+      i.value = x2.E;
+      i.onchange = () => { const w = Math.round(parseFloat(i.value.trim().replace(",", "."))); if (!lengteKan(w)) { f.textContent = t("buiten", { a: getal(p.min), b: getal(p.max) }); return; } e2 = w === k.E ? null : w; teken(); };
+      v.append(l, i, f, el("p", "klein", t("tweeLengteUitleg")));
+    }
+    return v;
+  }
   function tekenToebehoren(doos) {
     toeGezien = true;
     uitleg(t("toebehorenUitleg"));
     let g = "";
-    toebehorenLijst().forEach((a) => { if (a.groep !== g) { g = a.groep; doos.append(el("div", "groep", t(g))); } doos.append(kaart(lab(a.label), "", toe.has(a.code), () => { if (toe.has(a.code)) toe.delete(a.code); else toe.add(a.code); teken(); }, { meer: true, media: a.foto, prijs: S.toonPrijs ? euro(verkoop(a.prijs)) : "" })); });
+    toebehorenLijst().forEach((a) => { if (a.groep !== g) { g = a.groep; doos.append(el("div", "groep", t(g))); } const twee = TWEE.test(a.code); doos.append(kaart(lab(a.label), twee ? t("tweeKaart") : "", toe.has(a.code), () => { if (toe.has(a.code)) toe.delete(a.code); else toe.add(a.code); teken(); }, { meer: true, media: a.foto, prijs: S.toonPrijs ? keer(aantalToe(a)) + euro(verkoop(a.prijs)) : "" })); if (twee && toe.has(a.code)) doos.append(tweeVak()); });
     const v = el("button", "knop-verder", t("verder")); v.type = "button"; v.onclick = volgende;
     doos.append(v);
   }
@@ -1273,14 +1315,15 @@
     if (k.E != null) r.push([lab(model.lengte.titel), k.E + " mm"]);
     if (k.R != null) r.push([lab(model.bereik.titel), getal(k.R / 10) + " m"]);
     if (k.K != null) r.push([lab(model.kabel.titel), k.K + " m"]);
+    if (paar()) sensoren().forEach((q) => { const p = S.toonPrijs ? bereken(model, q.x) : null; r.push([q.naam, keer(q.aantal) + q.code + (p == null ? "" : " (" + euro(rond(q.aantal * verkoop(p))) + ")")]); });
     return r;
   }
   const gekozenToe = () => toebehorenLijst().filter((a) => toe.has(a.code));
-  function prijsTotaal() { const p = bereken(model, k); return p == null ? null : rond(verkoop(p) + gekozenToe().reduce((s, a) => s + verkoop(a.prijs), 0)); }
+  function prijsTotaal() { const l = sensoren().map((q) => [q.aantal, bereken(model, q.x)]); return l.some((q) => q[1] == null) ? null : rond(l.reduce((s, q) => s + q[0] * verkoop(q[1]), 0) + gekozenToe().reduce((s, a) => s + aantalToe(a) * verkoop(a.prijs), 0)); }
   function lijstItems(rijen) { const ul = el("ul", "samenvatting-lijst"); rijen.forEach(([a, b]) => { const li = el("li", "samenvatting-item"); li.append(el("span", "samenvatting-label", a), el("span", "samenvatting-waarde", b)); ul.append(li); }); return ul; }
   function toeLijst(l) {              // gekozen toebehoren met een klein fotootje
     const ul = el("ul", "samenvatting-lijst toe-lijst");
-    l.forEach((a) => { const li = el("li", "samenvatting-item"), f = el("span", "toe-foto"); if (a.foto) { const i = el("img"); i.src = a.foto; i.alt = ""; f.append(i); } li.append(f, el("span", "toe-naam", lab(a.label)), el("span", "toe-prijs", S.toonPrijs ? euro(verkoop(a.prijs)) : "")); ul.append(li); });
+    l.forEach((a) => { const li = el("li", "samenvatting-item"), f = el("span", "toe-foto"); if (a.foto) { const i = el("img"); i.src = a.foto; i.alt = ""; f.append(i); } li.append(f, el("span", "toe-naam", keer(aantalToe(a)) + lab(a.label)), el("span", "toe-prijs", S.toonPrijs ? euro(rond(aantalToe(a) * verkoop(a.prijs))) : "")); ul.append(li); });
     return ul;
   }
   // ── technische eindcontrole (Frank 26-12): alles nog een keer uit de regels van Dinel en de situatie ──
@@ -1302,6 +1345,11 @@
       const w = k.el != null ? oordeel(m, k.el) : oordeel(m), x = k.el != null ? lab(segm(m, "el").titel) + " " + k.el : "Dinel " + m.id, md = { x, m: medNaam() }, vw = voorwaarden(m, k.el);
       if (w === 0) add("fout", "productFout", md, segm(m, "el") ? naar("el") : naarSit); else if (w === 1 && !vw.length) add("let", "productMits", md); else if (w === 2) add("ok", "product", md);
       vw.forEach((q) => uit.push({ soort: "let", tekst: q.kop + ": " + q.tekst.trim().replace(/\.$/, "") }));
+    }
+    if (paar()) {
+      if (k.state) uit.push({ soort: "ok", tekst: t("cTweeO") }); else uit.push({ soort: "let", tekst: t("cTweeStel") });
+      if (k.E != null && lengte2() == null && sit.plek !== "zij" && lengteVan(m, k) && !((lengteVan(m, k).vast || [0, 0]).length < 2)) uit.push({ soort: "let", tekst: t("cTweeLengte", { n: k.E }), ga: naar("toebehoren") });
+      if (k.state && lengte2() != null && sit.plek !== "zij" && (k.state === "O") !== (k.E > lengte2())) uit.push({ soort: "let", tekst: t("cTweeOm"), ga: naar("toebehoren") });
     }
     if (raakt(m) && (med() || m.doel !== "overig")) {
       const perf = k.perf || "", naarPerf = segm(m, "perf") ? naar("perf") : naarSit;
@@ -1336,9 +1384,9 @@
     const anr = (data.artikelnr || {})[c];
     const kr = kenmerkRegel(); if (kr) kn.after(kr);
     if (anr) kn.after(el("p", "prijs-noot", t("artikelnr") + ": " + anr + (S.intern ? " (staat klaar om te importeren in Logic4)" : "")));
-    const p = bereken(model, k), extra = gekozenToe(), pt = el("div", "prijs-totaal");
+    const p = prijsTotaal(), extra = gekozenToe(), pt = el("div", "prijs-totaal");
     if (extra.length) ks.append(el("div", "groep", t("toebehoren")), toeLijst(extra));
-    if (S.toonPrijs && p != null) { const b = el("span", "prijs-vast", euro(prijsTotaal())); b.append(el("small", null, " " + t("exBtw"))); pt.append(b); ks.append(pt, el("p", "prijs-noot", t("prijsNoot", { j: data.prijsjaar, l: lab(S.levertijd) }))); }
+    if (S.toonPrijs && p != null) { const b = el("span", "prijs-vast", euro(p)); b.append(el("small", null, " " + t("exBtw"))); pt.append(b); ks.append(pt, el("p", "prijs-noot", t("prijsNoot", { j: data.prijsjaar, l: lab(S.levertijd) }))); }
     else { pt.append(el("span", "prijs-aanvraag", t("opAanvraag"))); ks.append(pt, el("p", "prijs-noot", t("aanvraagNoot"))); }
     const ws = data.webshop[c];
     if (ws && S.artikelUrl) { const b = el("div", "webshop-blok"), a = el("a", "knop-bestellen", t("directKnop")); a.href = S.artikelUrl.replace("{id}", ws.id); a.target = "_top"; b.append(el("p", null, t("direct") + " (" + ws.code + ")."), a); ks.append(b); }
@@ -1346,7 +1394,7 @@
     ks.append(el("div", "groep", t("plus") + " / " + t("min").toLowerCase()), plusMin(model.plusmin));
     if (pr) ks.append(uitklap(lab(pr.naam), false, (d) => d.append(plusMin(pr))));
     if (model.specs.length) ks.append(el("div", "groep", t("kenmerken")), lijstItems(model.specs.map((s) => [lab(s[0]), lab(s[1])])));
-    if (S.intern && p != null && S.lijstFactor > 0 && S.inkoopFactor > 0) { const lijst = rond(p * S.lijstFactor); ks.append(el("p", "prijs-noot", "Alleen intern zichtbaar, zonder toebehoren: onze inkoopprijs " + euro(rond(lijst * S.inkoopFactor)) + ", brutoprijs Dinel " + euro(lijst) + ".")); }
+    if (S.intern && p != null && S.lijstFactor > 0 && S.inkoopFactor > 0) { const lijst = rond(sensoren().reduce((x, q) => x + q.aantal * bereken(model, q.x), 0) * S.lijstFactor); ks.append(el("p", "prijs-noot", "Alleen intern zichtbaar, " + (paar() ? "beide sensoren " : "") + "zonder toebehoren: onze inkoopprijs " + euro(rond(lijst * S.inkoopFactor)) + ", brutoprijs Dinel " + euro(lijst) + ".")); }
     const ouder = new URLSearchParams(location.search).get("ouder") || "";      // contactformulier alvast laden
     if (window.parent !== window && (S.ouderOrigins || []).includes(ouder)) window.parent.postMessage({ type: "ebora-dinel-laatste-stap" }, ouder);
     doos.append(ks, S.intern && l4 ? l4.kaart() : aanvraagKaart(c));
@@ -1355,8 +1403,10 @@
   // ── interne versie (dinel_dashboard.py): artikel direct in Logic4 aanmaken ─────────────────────
   function invoer(waarde, zet, soort) { const i = el(soort === "vak" ? "textarea" : "input"); if (soort !== "vak") i.type = "text"; if (soort === "getal") i.inputMode = "decimal"; i.value = waarde; i.oninput = () => zet(i.value); return i; }
   const l4 = window.EBORA_LOGIC4 ? window.EBORA_LOGIC4({      // scherm en offerte: configurator_samen/intern.js
-    S, lab, extra: gekozenToe, sleutel: () => codeVan(model, k) + "|" + gekozenToe().map((a) => a.code).join("|"),
+    S, lab, extra: gekozenToe, sleutel: () => sensoren().map((q) => q.code).join("+") + "|" + gekozenToe().map((a) => a.code).join("|"),
     body: () => ({ advies: adviesInfo(model.id), model: model.id, keuzes: k, toebehoren: gekozenToe().map((a) => a.code) }),
+    aantal: () => sensoren()[0].aantal, aantalExtra: aantalToe,
+    tweede: () => { const q = sensoren()[1]; return q ? { code: q.code, body: { advies: adviesInfo(model.id), model: model.id, keuzes: q.x, toebehoren: [] } } : null; },
     offerte: () => ({ advies: adviesInfo(model.id), code: codeVan(model, k), samenvatting: samenvatting().filter(([a]) => a !== t("medium") && a !== t("situatie")).concat(controleNl().map((x) => ["Technische controle", x])) }),
     uitleg: (extra) => "Maakt deze uitvoering aan met het eerste vrije artikelnummer: prijs " + data.prijsjaar + ", leverancier Dinel, foto, teksten NL/EN/DE en kenmerken. " + (extra.length ? "Elk gekozen toebehoren wordt een apart artikel; wat al in Logic4 staat, wordt niet opnieuw aangemaakt." : "Gekozen toebehoren worden aparte artikelen als ze nog niet bestaan."),
     pdfNaam: "Adviesrapport", pdfMap: "Dashboard\\Dinel\\Adviezen bij offertes",
@@ -1374,14 +1424,14 @@
     const oud = taal; taal = "nl";
     const p = prijsTotaal(), r = ["Dinel-configurator, aanvraag " + ref, "", "Bestelcode: " + codeVan(model, k)].concat(maakKenmerk() ? ["Kenmerk: " + maakKenmerk()] : []);
     samenvatting().forEach(([a, b]) => r.push(a + ": " + b));
-    gekozenToe().forEach((a) => r.push("Toebehoren: " + a.code + " (" + lab(a.label) + ")"));
+    gekozenToe().forEach((a) => r.push("Toebehoren: " + keer(aantalToe(a)) + a.code + " (" + lab(a.label) + ")"));
     if (med()) voorwaarden(model, k.el).forEach((x) => r.push("Voorwaarde " + x.kop + ": " + x.tekst + " (" + t("bron" + x.bron) + ")"));
     r.push("", "Technische controle:", ...controleNl().map((x) => "- " + x), "");
     r.push("Prijs " + data.prijsjaar + ": " + (p == null ? "op aanvraag" : euro(p) + " excl. btw (Ebora-verkoopprijs)"));
     if ((data.artikelnr || {})[codeVan(model, k)]) r.push("Ebora-artikelnummer: " + data.artikelnr[codeVan(model, k)] + " (kan nog te importeren zijn in Logic4)");
     if (data.webshop[codeVan(model, k)]) r.push("Staat in de webshop: artikel " + data.webshop[codeVan(model, k)].code);
     taal = oud;
-    r.push("", "Aantal: " + (c.aantal || "1"), "Aanhef: " + (c.aanhef || "-"), "Naam: " + [c.voornaam, c.achternaam].filter(Boolean).join(" "), "Land: " + (c.land || "-"), "Taal klant: " + taal.toUpperCase(), "Privacy-akkoord: " + (c.akkoord === "ja" ? "ja" : "nee"));
+    r.push("", "Aantal: " + (c.aantal || "1") + (paar() ? " (sets van twee sensoren met toebehoren)" : ""), "Aanhef: " + (c.aanhef || "-"), "Naam: " + [c.voornaam, c.achternaam].filter(Boolean).join(" "), "Land: " + (c.land || "-"), "Taal klant: " + taal.toUpperCase(), "Privacy-akkoord: " + (c.akkoord === "ja" ? "ja" : "nee"));
     const q = new URLSearchParams(location.search);
     if (q.get("artikel") || q.get("pagina")) r.push("", "Vanaf artikel: " + [q.get("artikel"), q.get("artikelnaam"), q.get("pagina")].filter(Boolean).join(", "));
     if (c.bericht) r.push("", "Bericht van de klant:", c.bericht);
@@ -1410,7 +1460,7 @@
     const kk = el("div", "aanvraag-kaart"), f = el("form", "aanvraag-form");
     const g = el("div", "form-groep"), sel = el("select", "form-invoer"), gl = el("label", null, t("aanhef")); sel.name = "aanhef"; sel.id = gl.htmlFor = "f-aanhef";
     t("aanhefOpties").forEach((o) => sel.append(el("option", null, o))); g.append(gl, sel);
-    const r1 = el("div", "form-rij"), r2 = el("div", "form-rij"), aantal = veld("aantal", "number", true); aantal.invoer.min = "1"; aantal.invoer.value = "1";
+    const r1 = el("div", "form-rij"), r2 = el("div", "form-rij"), aantal = veld(paar() ? "aantalSets" : "aantal", "number", true); aantal.invoer.name = "aantal"; if (paar()) aantal.append(el("p", "prijs-noot", t("setUitleg"))); aantal.invoer.min = "1"; aantal.invoer.value = "1";
     r1.append(veld("voornaam", "text", true), veld("achternaam", "text", true)); r2.append(veld("telefoon", "tel", false, t("optioneel")), aantal);
     const akk = el("div", "form-akkoord"), v = el("input"), l = el("label"), [a1, a2, a3] = t("akkoord"), pa = el("a", null, a2);
     v.type = "checkbox"; v.name = "akkoord"; v.value = "ja"; v.required = true; v.id = l.htmlFor = "f-akkoord"; pa.href = S.privacyUrl; pa.target = "_blank"; pa.rel = "noopener noreferrer"; l.append(a1, pa, a3); akk.append(v, l);
@@ -1445,7 +1495,7 @@
     vasteTeksten();
     $("taal-knop").onclick = () => { const m = $("taal-menu"); m.hidden = !m.hidden; $("taal-knop").setAttribute("aria-expanded", String(!m.hidden)); };
     document.addEventListener("click", (ev) => { if (!$("taal-menu").hidden && !ev.target.closest(".taal-keuze")) { $("taal-menu").hidden = true; $("taal-knop").setAttribute("aria-expanded", "false"); } });      // ernaast tikken sluit het menu
-    $("opnieuw").onclick = () => { if (l4) l4.opnieuw(); if (samen) samen.wisAntwoorden(); wensDoel = ""; model = null; k = {}; toe = new Set(); toeGezien = false; branche = medium = null; zoekterm = ""; nieuwBegin(); vorige = null; compleet = false; adviesTop = ""; gezien.clear(); stap = "branche"; teken(); };
+    $("opnieuw").onclick = () => { if (l4) l4.opnieuw(); if (samen) samen.wisAntwoorden(); wensDoel = ""; model = null; k = {}; toe = new Set(); e2 = null; toeGezien = false; branche = medium = null; zoekterm = ""; nieuwBegin(); vorige = null; compleet = false; adviesTop = ""; gezien.clear(); stap = "branche"; teken(); };
     $("terug").onclick = () => { if (branche === "" && stap === "model") { branche = medium = null; nieuwBegin(); stap = "branche"; return teken(); } const l = stappen(); stap = l[Math.max(0, l.indexOf(stap) - 1)]; teken(); };
     $("zij-mail").href = "mailto:" + S.contactEmail;
     try { const r = await fetch(S.dataUrl, { cache: "no-cache" }); if (!r.ok) throw new Error(String(r.status)); data = await r.json(); }

@@ -505,3 +505,6 @@ textarea.form-invoer { min-height: 140px; resize: vertical; }
 .serielijst { padding: 6px 0 14px; }
 @media (max-width: 760px) { .beeldpaneel.met-lijst .serielijst { max-height: 260px; overflow-y: auto; } }
 .kaart .keus-achter { display: block; margin: 8px 0; }
+/* beginnen met de situatie (Frank 27-12) */
+.begin-sit { border: 1px solid var(--primair); background: #eff6ff; border-radius: 16px; padding: 18px 20px; } .begin-sit[hidden] { display: none; } .begin-sit .tussenkop { margin-top: 0; } .begin-sit .knop-verder { margin-top: 14px; }
+.vraag .prijs-noot + .form-invoer { margin-top: 10px; }

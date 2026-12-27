@@ -82,7 +82,7 @@
   };
   let data = null, taal = "nl", model = null, k = {}, toe = new Set(), toeGezien = false, stap = "branche";
   let branche = null, medium = null, zoekterm = "";      // null = nog niet gekozen, "" = alle / staat er niet bij
-  const legeSituatie = () => ({ doel: "", plek: "", ex: false, temp: 60, tv: false, druk: null, hoog: null, contactloos: false, wand: "", vorm: "", buiten: false, damp: false, eig: new Set() });
+  const legeSituatie = () => ({ doel: "", plek: "", ex: false, temp: 60, tv: false, druk: null, hoog: null, contactloos: false, wand: "", vorm: "", buiten: false, damp: false, direct: false, eig: new Set() });      // direct = de klant koos zelf een serie: alleen vragen wat voor die serie telt
   let sit = legeSituatie(), sitGezien = false, adviesX = null;      // adviesX = de uitvoering achter het gekozen advies
   const $ = (id) => document.getElementById(id);
   const el = (tag, cls, tekst) => { const e = document.createElement(tag); if (cls) e.className = cls; if (tekst != null) e.textContent = tekst; return e; };
@@ -227,7 +227,7 @@
         veto(); opschonen(); veto(); meldVerlies(oud);
         if (nu) { if (adviesX) adviesX = nu.x; if (adviesTop && l[0].m.id !== adviesTop && !evenGoed(nu, l[0])) bericht = C.t("ander_advies", { x: "Dinel " + model.id, b: "Dinel " + l[0].m.id }) + (bericht ? " " + bericht : ""); adviesTop = l[0].m.id; }
         stap = stappen().find((q) => !gekozen(q));
-      } else { const waarom = model.doel === "overig" ? waaromNiet(model) : ""; bewaar(); bericht = (waarom ? waarom.replace(/\.$/, "") + ". " : "") + C.t("past_niet", { x: "Dinel " + model.id }); model = null; k = {}; toe = new Set(); toeGezien = false; adviesX = null; }
+      } else { const waarom = model.doel === "overig" ? waaromNiet(model) : ""; bewaar(); bericht = (waarom ? waarom.replace(/\.$/, "") + ". " : "") + C.t("past_niet", { x: "Dinel " + model.id }); model = null; k = {}; toe = new Set(); toeGezien = false; adviesX = null; sit.direct = false; }
     }
     teken(); if (blijf && stap === "klaar") { paneel.scrollTop = plek[0]; window.scrollTo(0, plek[1]); } else paneel.scrollTop = 0;
   }
@@ -415,7 +415,7 @@
   }
   function openKenmerk(r) {            // zelfde scherm als bij de klant
     const m = data.media.find((y) => y.id === r.medium);
-    branche = m ? m.branches[0] : ""; medium = r.medium; nieuwBegin(); vorige = null; compleet = false; sit = Object.assign(legeSituatie(), r.sit, { tv: !!r.sit.tv }); sitGezien = r.sitGezien; model = r.model; if (!medium && model) { sit.doel = model.doel; sitGezien = true; } k = Object.assign({}, r.k);
+    branche = m ? m.branches[0] : ""; medium = r.medium; nieuwBegin(); vorige = null; compleet = false; sit = Object.assign(legeSituatie(), r.sit, { tv: !!r.sit.tv }); sitGezien = r.sitGezien; model = r.model; if (!medium && model) { sit.doel = model.doel; sitGezien = sit.direct = true; } k = Object.assign({}, r.k);
     let mist = r.mist;
     if (model) { opschonen(); mist = mist || Object.keys(r.k).some((g) => k[g] !== r.k[g]); r.toe.forEach((c) => { if (toebehorenLijst().some((a) => a.code === c)) toe.add(c); else mist = true; }); toeGezien = r.toeGezien; }
     stap = model ? stappen().slice(0, -1).find((q) => !gekozen(q)) || "klaar" : sitGezien ? "model" : "situatie";
@@ -434,14 +434,14 @@
 
   // ── samen kijken en vragen voor de klant: gedeelde kern in configurator_samen/ (Frank 26-12) ──
   const eigenMedium = () => !!med() && !data.kenmerk.media.includes(medium);      // intern met Claude opgezocht: de website kent het niet
-  const staatNu = () => ({ b: branche, m: medium, s: { tv: sit.tv, d: sit.doel, q: sit.plek, x: sit.ex, t: sit.temp, r: sit.druk, h: sit.hoog, c: sit.contactloos, w: sit.wand, vo: sit.vorm, bu: sit.buiten, da: sit.damp, e: [...sit.eig].sort() }, g: sitGezien, o: model ? model.id : null, k: Object.keys(k).sort().map((q) => [q, k[q]]), a: [...toe].sort(), z: toeGezien, p: stap });
+  const staatNu = () => ({ b: branche, m: medium, s: { tv: sit.tv, d: sit.doel, q: sit.plek, x: sit.ex, t: sit.temp, r: sit.druk, h: sit.hoog, c: sit.contactloos, w: sit.wand, vo: sit.vorm, bu: sit.buiten, da: sit.damp, di: sit.direct, e: [...sit.eig].sort() }, g: sitGezien, o: model ? model.id : null, k: Object.keys(k).sort().map((q) => [q, k[q]]), a: [...toe].sort(), z: toeGezien, p: stap });
   function zetStaat(o) {               // alleen waarden die in de configurator bestaan; al het andere wordt geweigerd
     if (!o || typeof o !== "object" || !o.s || typeof o.s !== "object") return false;
     const m = o.o == null ? null : data.modellen.find((q) => q.id === o.o), nl = (x) => x === null || x === "";
     if (m === undefined || !(nl(o.b) || data.branches.some((q) => q.id === o.b)) || !(nl(o.m) || data.media.some((q) => q.id === o.m))) return false;
     const s = o.s, lijst = (x) => (Array.isArray(x) ? x.slice(0, 40) : []);
     if (medium !== o.m || branche !== o.b) { branche = o.b; medium = o.m; nieuwBegin(); } vorige = null;
-    sit = { doel: data.doelen.some((d) => d.id === s.d) ? s.d : "", plek: ["boven", "zij"].includes(s.q) ? s.q : "", ex: s.x === true, tv: s.tv === true, temp: KM_TEMP.includes(s.t) ? s.t : 60, druk: DRUKKEN.includes(s.r) ? s.r : null, hoog: HOOGTES.includes(s.h) ? s.h : null, contactloos: s.c === true, wand: KM_WAND.includes(s.w) ? s.w : "", vorm: s.vo === "liggend" ? "liggend" : "", buiten: s.bu === true, damp: s.da === true, eig: new Set(lijst(s.e).filter((i) => data.eigenschappen.some((e) => e.id === i))) };
+    sit = { doel: data.doelen.some((d) => d.id === s.d) ? s.d : "", plek: ["boven", "zij"].includes(s.q) ? s.q : "", ex: s.x === true, tv: s.tv === true, temp: KM_TEMP.includes(s.t) ? s.t : 60, druk: DRUKKEN.includes(s.r) ? s.r : null, hoog: HOOGTES.includes(s.h) ? s.h : null, contactloos: s.c === true, wand: KM_WAND.includes(s.w) ? s.w : "", vorm: s.vo === "liggend" ? "liggend" : "", buiten: s.bu === true, damp: s.da === true, direct: s.di === true, eig: new Set(lijst(s.e).filter((i) => data.eigenschappen.some((e) => e.id === i))) };
     wensDoel = "";                     // een oude wens uit het zoekveld mag de overgenomen situatie niet aanvullen (samen kijken)
     if (model !== m) adviesX = null;
     sitGezien = o.g === true; model = m; k = {}; toe = new Set(); toeGezien = false;
@@ -583,7 +583,7 @@
   }
   window.DINEL_REKEN.leesCode = leesCode;
   function openCode(m, x, toeCodes) {            // naar het overzicht, of naar de eerste keuze die nog ontbreekt
-    branche = medium = ""; nieuwBegin(); model = m; k = Object.assign({}, x); opschonen(); toeGezien = true; sit.doel = m.doel; sit.tv = sitGezien = true;      // de eindcontrole vraagt naar medium, temperatuur en druk
+    branche = medium = ""; nieuwBegin(); model = m; k = Object.assign({}, x); opschonen(); toeGezien = true; sit.doel = m.doel; sit.tv = sit.direct = sitGezien = true;      // de eindcontrole vraagt naar medium, temperatuur en druk
     (toeCodes || []).forEach((c) => { if (toebehorenLijst().some((a) => a.code === c)) toe.add(c); });
     stap = stappen().slice(0, -1).find((q) => !gekozen(q)) || "klaar";
     teken(); document.querySelector(".configpaneel").scrollTop = 0;
@@ -897,12 +897,12 @@
   const wandMeten = () => { const s = Object.assign({}, sit, { plek: "zij" }); return sit.doel === "meten" && data.modellen.some((m) => m.doel === "meten" && geschiktVoor(m, s) && voorbeeld(m, s)); };
   const plekTekst = (c) => (c === "zij" && sit.doel === "meten" ? t("plekMeten") : t("plekken")[KM_PLEK.indexOf(c)]);
   function tekenSituatie(doos) {
-    const mm = med(), ds = doelen(), los = !branche && !!model;      // los = de serie is al gekozen, het medium nog niet
+    const mm = med(), ds = doelen(), los = sit.direct && !!model, telt = (doe) => !los || doe(model);      // los = de klant koos zelf deze serie
     if (los) sit.doel = model.doel; else if (ds.length === 1) sit.doel = ds[0].id;
     if (!sit.doel && ds.some((d) => d.id === wensDoel)) sit.doel = wensDoel;
     wensDoel = "";
     uitleg((mm ? lab(mm.naam) + ": " + mm.kenmerken.map(lab).join(", ") + ". " : "") + t(los ? "situatieLos" : "situatieUitleg"));
-    if (los) doos.append(mediumZoek(() => { sitGezien = false; teken(); }));
+    if (los && !mm) doos.append(mediumZoek(() => { sitGezien = false; teken(); }));
     if (S.intern && mm && mm.ai) doos.append(aiBlok(mm));
     const vraag = (tekst, opties, nu, zet) => {
       const v = el("div", "vraag"), r = el("div", "bereik-suggesties");
@@ -914,7 +914,9 @@
     if (!los) vraag(t("vDoel"), ds.map((d) => [d.id, lab(d.naam)]), sit.doel, (w) => { sit.doel = w; });
     if (sit.doel) {
       if (sit.doel === "meten" && sit.plek === "zij" && !wandMeten()) sit.plek = "";
-      if (sit.doel === "schakelen" || wandMeten()) { const v = vraag(t("vPlek"), KM_PLEK.map((c) => [c, plekTekst(c)]), sit.plek, (w) => { sit.plek = w; }); if (sit.doel === "meten") v.append(el("p", "prijs-noot", t("plekUitleg"))); }
+      const plekken = KM_PLEK.filter((c) => !c || telt((m) => plekMag(m, c)));      // sommige series kunnen maar op een plek
+      if (los && plekken.length === 2) sit.plek = plekken[1];
+      else if (sit.doel === "schakelen" || !los && wandMeten()) { const v = vraag(t("vPlek"), plekken.map((c) => [c, plekTekst(c)]), sit.plek, (w) => { sit.plek = w; }); if (sit.doel === "meten") v.append(el("p", "prijs-noot", t("plekUitleg"))); }
       if (sit.doel === "meten") vraag(t(mm && mm.stort ? "vHoogStort" : "vHoog"), HOOGTES.map((h) => [h, hoogteTekst(h)]), sit.hoog, (w) => { sit.hoog = sit.hoog === w ? null : w; });
       const vt = vraag(t("vTemp"), [[60, t("tot", { n: "60 °C" })], [85, t("van85")], [100, t("van100")], [150, t("boven100")]], sit.tv ? null : sit.temp, (w) => { sit.temp = w; sit.tv = false; });
       if (sit.temp === 60 && [...sit.eig].some((i) => i.startsWith("hygienic"))) vt.append(el("p", "let-op", t("cipWarm")));
@@ -922,18 +924,19 @@
       const ex = vraag(t("vEx"), [[false, t("nee")], [true, t("ja")]], sit.ex, (w) => { sit.ex = w; });
       if (mm && (mm.brandbaar || mm.stofex)) ex.append(el("p", "let-op", t(mm.brandbaar ? "brandbaar" : "stofex", { m: mm.brandbaar ? lab(mm.naam) : medNaam() })));
       if (sit.doel !== "overig") {
-        if (data.modellen.some((m) => m.doel === sit.doel && wandTelt(m) && (!mm || oordeel(m) > 0))) vraag(t("vWand"), KM_WAND.map((c, i) => [c, t("wand")[i]]), sit.wand, (w) => { sit.wand = w; }).append(el("p", "prijs-noot", t("wandUitleg")));
+        if (los ? wandTelt(model) : data.modellen.some((m) => m.doel === sit.doel && wandTelt(m) && (!mm || oordeel(m) > 0))) vraag(t("vWand"), KM_WAND.map((c, i) => [c, t("wand")[i]]), sit.wand, (w) => { sit.wand = w; }).append(el("p", "prijs-noot", t("wandUitleg")));
         const jaNee = [[false, t("nee")], [true, t("ja")]];
-        if (sit.doel === "meten" && mm && !mm.stort && !leidt(mm)) vraag(t("vVorm"), jaNee, sit.vorm === "liggend", (w) => { sit.vorm = w ? "liggend" : ""; });
-        if (sit.doel === "schakelen" && mm && !mm.stort) vraag(t("vDamp"), jaNee, sit.damp, (w) => { sit.damp = w; });
-        vraag(t("vBuiten"), jaNee, sit.buiten, (w) => { sit.buiten = w; });
-        vraag(t("vContact"), [[false, t("maaktNiet")], [true, t("contactloos")]], sit.contactloos, (w) => { sit.contactloos = w; });
-        const v = vraag(t("vEig"), eigLijst().filter((e) => !e.id.startsWith("higher-pressure")).map((e) => [e.id, lab(e.naam)]), sit.eig, (w) => { if (sit.eig.has(w)) sit.eig.delete(w); else sit.eig.add(w); });
+        if (sit.doel === "meten" && mm && !mm.stort && !leidt(mm) && telt((m) => data.montage.liggend.includes(m.id))) vraag(t("vVorm"), jaNee, sit.vorm === "liggend", (w) => { sit.vorm = w ? "liggend" : ""; });
+        if (sit.doel === "schakelen" && mm && !mm.stort && telt((m) => !!data.montage.damp[m.id])) vraag(t("vDamp"), jaNee, sit.damp, (w) => { sit.damp = w; });
+        if (telt((m) => data.montage.zon.includes(m.id) || !!data.montage.weer[m.id])) vraag(t("vBuiten"), jaNee, sit.buiten, (w) => { sit.buiten = w; });
+        if (telt((m) => !m.contactloos)) vraag(t("vContact"), [[false, t("maaktNiet")], [true, t("contactloos")]], sit.contactloos, (w) => { sit.contactloos = w; });
+        const el_ = eigLijst().filter((e) => !e.id.startsWith("higher-pressure") && telt((m) => [0, 1].includes(e.series[m.id])));
+        const v = !el_.length ? el("div") : vraag(t("vEig"), el_.map((e) => [e.id, lab(e.naam)]), sit.eig, (w) => { if (sit.eig.has(w)) sit.eig.delete(w); else sit.eig.add(w); });
         if (mm && mm.kleeft && !mm.stort && !mm.vooraf.some((i) => i.startsWith("sticking"))) v.append(el("p", "prijs-noot", t("kleeftNiet", { m: lab(mm.naam) })));
         if (mm && mm.vooraf.length) v.append(el("p", "prijs-noot", t("vooraf", { m: medNaam() })));
       }
     }
-    const k2 = el("button", "knop-verder", t(mm && sit.doel !== "overig" ? "toonAdvies" : "verder")); k2.type = "button"; k2.disabled = !sit.doel;
+    const k2 = el("button", "knop-verder", t(mm && !los && sit.doel !== "overig" ? "toonAdvies" : "verder")); k2.type = "button"; k2.disabled = !sit.doel;
     k2.onclick = async () => {
       if (antwoordSleutel() && antwoordSleutel() !== verwerkt && sit.doel !== "overig") {      // eerst de antwoorden van de klant verwerken
         k2.disabled = true; k2.textContent = "Antwoorden verwerken…"; melding.textContent = "Dit duurt meestal 10 tot 20 seconden.";
@@ -942,7 +945,7 @@
       naSituatie();
     };
     const melding = el("p", "prijs-noot"); melding.setAttribute("role", "status");
-    knopTekst = () => { k2.textContent = antwoordSleutel() && antwoordSleutel() !== verwerkt && sit.doel !== "overig" ? "Advies aanpassen en tonen" : t(mm && sit.doel !== "overig" ? "toonAdvies" : "verder"); };
+    knopTekst = () => { k2.textContent = antwoordSleutel() && antwoordSleutel() !== verwerkt && sit.doel !== "overig" ? "Advies aanpassen en tonen" : t(mm && !los && sit.doel !== "overig" ? "toonAdvies" : "verder"); };
     knopTekst();
     doos.append(k2, melding);
   }
@@ -973,7 +976,7 @@
   function kiesSerie(m, x) {
     if (!branche) {                    // via alle series: het doel volgt uit de serie, de temperatuur is nog niet gevraagd
       if (sit.doel !== m.doel) Object.assign(sit, { doel: m.doel, plek: "", hoog: null, wand: "", contactloos: false });
-      if (!sitGezien) sit.tv = true;
+      if (!sitGezien) sit.tv = true; sit.direct = true;
     }
     if (S.intern && laatsteAdvies && med()) vraagServer("api/advies-gekozen", { advies: adviesInfo(m.id) }).catch(() => { /* logboek mag nooit in de weg zitten */ }); if (model !== m) { if (model) bewaar(); model = m; k = {}; toe = new Set(); toeGezien = false; neemOver(x); const oud = Object.assign({}, k); opschonen(); meldVerlies(oud); }
     if (med() && sit.doel !== "overig") { const l = rangschik(sit); adviesTop = l.length ? l[0].m.id : ""; } adviesX = x || null; volgende(); }
@@ -1403,7 +1406,7 @@
       } catch (e) { /* onleesbare link: gewoon bij de situatie beginnen */ }
     } else if (bq) { branche = bq.id; stap = "medium"; }
     const m = data.modellen.find((x) => x.id === q.get("model"));
-    if (m) { if (!mq) { branche = medium = ""; sit.doel = m.doel; sit.tv = true; } sitGezien = !!mq; model = m; opschonen(); stap = "model"; volgende(); }
+    if (m) { if (!mq) { branche = medium = ""; sit.doel = m.doel; sit.tv = sit.direct = true; } sitGezien = !!mq; model = m; opschonen(); stap = "model"; volgende(); }
     $("app").hidden = false;
     const km = q.get("kenmerk") && leesKenmerk(q.get("kenmerk"));      // link met kenmerk
     if (km) openKenmerk(km); else teken();

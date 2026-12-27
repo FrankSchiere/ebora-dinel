@@ -508,3 +508,6 @@ textarea.form-invoer { min-height: 140px; resize: vertical; }
 /* beginnen met de situatie (Frank 27-12) */
 .begin-sit { border: 1px solid var(--primair); background: #eff6ff; border-radius: 16px; padding: 18px 20px; } .begin-sit[hidden] { display: none; } .begin-sit .tussenkop { margin-top: 0; } .begin-sit .knop-verder { margin-top: 14px; }
 .vraag .prijs-noot + .form-invoer { margin-top: 10px; }
+/* verplichte vraag die nog open staat (Frank 27-12: "Moet duidelijker verplicht zijn") */
+.vraag.verplicht { border: 2px solid var(--primair); background: #eff6ff; border-radius: 16px; padding: 16px 18px; } .verplicht-merk { display: inline-block; margin-left: 6px; padding: 3px 10px; border-radius: 999px; background: #b4233c; color: #fff; font-size: .75rem; font-weight: 700; vertical-align: middle; white-space: nowrap; }
+.vraag.verplicht.mist { border-color: #b4233c; background: #fef2f2; }

@@ -43,9 +43,9 @@ window.DINEL_VRAGENLIJST = {
     en: ["Must the sensor stay clear of the product?", "That may be necessary with aggressive, sticky or abrasive products."],
     de: ["Darf der Sensor das Produkt nicht berühren?", "Das kann bei aggressiven, klebrigen oder scheuernden Produkten nötig sein."] },
   "wand": {
-    nl: ["Is de tankwand van metaal?", "Door metaal heen meten kan niet. Bij kunststof of glas kan dat soms wel, en dan is er geen gat in de tank nodig."],
-    en: ["Is the tank wall made of metal?", "Measuring through metal is not possible. With plastic or glass it sometimes is, and then no hole in the tank is needed."],
-    de: ["Ist die Behälterwand aus Metall?", "Durch Metall hindurch kann man nicht messen. Bei Kunststoff oder Glas geht das manchmal, dann ist kein Loch im Behälter nötig."] },
+    nl: ["Waarvan is de tankwand?", "Capacitieve en geleidende sensoren gebruiken een metalen wand als tweede elektrode. Door kunststof of glas heen meten kan soms ook."],
+    en: ["What is the tank wall made of?", "Capacitive and conductive sensors use a metal wall as second electrode. Measuring through plastic or glass is sometimes possible too."],
+    de: ["Woraus besteht die Behälterwand?", "Kapazitive und konduktive Sensoren nutzen eine Metallwand als zweite Elektrode. Durch Kunststoff oder Glas hindurch messen geht manchmal auch."] },
 
   "foam-continuous": {
     nl: ["Staat er dik, blijvend schuim op het product?", "Dik schuim dempt het signaal van een sensor die van boven kijkt, en een andere sensor kan het voor vloeistof aanzien."],

@@ -1424,6 +1424,7 @@
   const l4 = window.EBORA_LOGIC4 ? window.EBORA_LOGIC4({      // scherm en offerte: configurator_samen/intern.js
     S, lab, extra: gekozenToe, sleutel: () => sensoren().map((q) => q.code).join("+") + "|" + gekozenToe().map((a) => a.code).join("|"),
     body: () => ({ advies: adviesInfo(model.id), model: model.id, keuzes: k, toebehoren: gekozenToe().map((a) => a.code) }),
+    ligt: () => (data.webshop[codeVan(model, k)] || {}).id,
     aantal: () => sensoren()[0].aantal, aantalExtra: aantalToe,
     tweede: () => { const q = sensoren()[1]; return q ? { code: q.code, body: { advies: adviesInfo(model.id), model: model.id, keuzes: q.x, toebehoren: [] } } : null; },
     offerte: () => ({ advies: adviesInfo(model.id), code: codeVan(model, k), samenvatting: samenvatting().filter(([a]) => a !== t("medium") && a !== t("situatie")).concat(controleNl().map((x) => ["Technische controle", x])) }),

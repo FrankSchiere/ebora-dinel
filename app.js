@@ -25,7 +25,7 @@
       lengteUitleg: "Vul de lengte in, van {a} tot {b} mm.", lengteVast: "Kies een lengte.", bereikUitleg: "Vul het meetbereik in, van {a} tot {b} meter.",
       bereikStap: "Kies een standaardbereik, of vul een ander bereik in (van {a} tot {b} meter, meerprijs {p}).", bereikFabriek: "Zonder instelmogelijkheid ligt het bereik af fabriek vast. Vul de maximale afstand in, van {a} tot {b} meter.",
       kabelUitleg: "{n} m kabel is inbegrepen.", kabelMeter: "De kabel wordt per meter berekend ({p} per meter).", kabelExtra: "Extra kabel: {p} per meter.", buiten: "Vul een waarde in tussen {a} en {b}.",
-      toebehoren: "Toebehoren", mediumOpen: "Nog niet opgegeven", tweeKaart: "Hiervoor zijn altijd twee sensoren nodig", tweeKop: "Twee sensoren: minimum en maximum", tweeUitleg: "De pompregeling schakelt tussen een laag en een hoog niveau. Wij rekenen daarom twee sensoren, en montagedelen ook dubbel.", tweeCode: "De tweede sensor krijgt bestelcode {c}, omdat voor het minimum en het maximum een ander contact nodig is.", tweeLengte: "Lengte van de tweede sensor", tweeLengteUitleg: "Zelfde lengte als de eerste sensor? Dan hoeft u niets te wijzigen. Bij montage van bovenaf is de sensor voor het minimum langer.",
+      toebehoren: "Toebehoren", mediumOpen: "Nog niet opgegeven", oudType: "{x} wordt niet meer gemaakt", oudOpvolger: "Volgens Dinel is dit de opvolger. Kijk of lengte en aansluiting hetzelfde zijn.", oudUnit: "De opvolger is {y}. Kies eerst uw sensor, daarna vindt u hem bij Toebehoren.", typeGevonden: "Dinel-types", tweeKaart: "Hiervoor zijn altijd twee sensoren nodig", tweeKop: "Twee sensoren: minimum en maximum", tweeUitleg: "De pompregeling schakelt tussen een laag en een hoog niveau. Wij rekenen daarom twee sensoren, en montagedelen ook dubbel.", tweeCode: "De tweede sensor krijgt bestelcode {c}, omdat voor het minimum en het maximum een ander contact nodig is.", tweeLengte: "Lengte van de tweede sensor", tweeLengteUitleg: "Zelfde lengte als de eerste sensor? Dan hoeft u niets te wijzigen. Bij montage van bovenaf is de sensor voor het minimum langer.",
       sensorMin: "Sensor voor het minimum", sensorMax: "Sensor voor het maximum", sensorTwee: "Tweede sensor", sensorBeide: "Sensoren voor het minimum en het maximum", aantalSets: "Aantal sets", setUitleg: "Een set is twee sensoren met de gekozen toebehoren.",
       cTweeO: "Twee sensoren: maakcontact (O) voor het minimum en verbreekcontact (C) voor het maximum", cTweeStel: "Stel bij de montage de sensor voor het minimum in als maakcontact (O) en die voor het maximum als verbreekcontact (C)", cTweeLengte: "Beide sensoren zijn {n} mm lang. Bij montage van bovenaf hoort de sensor voor het minimum langer te zijn", cTweeOm: "De sensor voor het minimum (O) is korter dan die voor het maximum (C). Bij montage van bovenaf hoort dat andersom",
       toebehorenUitleg: "Passend bij uw keuze. U kunt er meerdere aanvinken.", geenToebehoren: "Geen toebehoren", configuratie: "Uw configuratie", serie: "Serie",
@@ -51,7 +51,7 @@
       lengteUitleg: "Enter the length, from {a} to {b} mm.", lengteVast: "Choose a length.", bereikUitleg: "Enter the measuring range, from {a} to {b} metres.",
       bereikStap: "Choose a standard range, or enter another range (from {a} to {b} metres, surcharge {p}).", bereikFabriek: "Without set-up controls the range is fixed at the factory. Enter the maximum distance, from {a} to {b} metres.",
       kabelUitleg: "{n} m cable is included.", kabelMeter: "The cable is charged per metre ({p} per metre).", kabelExtra: "Extra cable: {p} per metre.", buiten: "Enter a value between {a} and {b}.",
-      toebehoren: "Accessories", mediumOpen: "Not specified yet", tweeKaart: "This always needs two sensors", tweeKop: "Two sensors: minimum and maximum", tweeUitleg: "The pump control switches between a low and a high level. We therefore include two sensors, and mounting parts twice as well.", tweeCode: "The second sensor gets order code {c}, because the minimum and the maximum need a different contact.", tweeLengte: "Length of the second sensor", tweeLengteUitleg: "Same length as the first sensor? Then there is nothing to change. When mounted from above, the sensor for the minimum is longer.",
+      toebehoren: "Accessories", mediumOpen: "Not specified yet", oudType: "{x} is no longer produced", oudOpvolger: "According to Dinel this is the successor. Check that length and connection are the same.", oudUnit: "The successor is {y}. Choose your sensor first, then you will find it under Accessories.", typeGevonden: "Dinel types", tweeKaart: "This always needs two sensors", tweeKop: "Two sensors: minimum and maximum", tweeUitleg: "The pump control switches between a low and a high level. We therefore include two sensors, and mounting parts twice as well.", tweeCode: "The second sensor gets order code {c}, because the minimum and the maximum need a different contact.", tweeLengte: "Length of the second sensor", tweeLengteUitleg: "Same length as the first sensor? Then there is nothing to change. When mounted from above, the sensor for the minimum is longer.",
       sensorMin: "Sensor for the minimum", sensorMax: "Sensor for the maximum", sensorTwee: "Second sensor", sensorBeide: "Sensors for the minimum and the maximum", aantalSets: "Number of sets", setUitleg: "One set is two sensors with the chosen accessories.",
       cTweeO: "Two sensors: normally open (O) for the minimum and normally closed (C) for the maximum", cTweeStel: "During installation, set the sensor for the minimum to normally open (O) and the one for the maximum to normally closed (C)", cTweeLengte: "Both sensors are {n} mm long. When mounted from above, the sensor for the minimum should be longer", cTweeOm: "The sensor for the minimum (O) is shorter than the one for the maximum (C). When mounted from above, it should be the other way round",
       toebehorenUitleg: "Matching your choice. You can tick several.", geenToebehoren: "No accessories", configuratie: "Your configuration", serie: "Series",
@@ -77,7 +77,7 @@
       lengteUitleg: "Geben Sie die Länge ein, von {a} bis {b} mm.", lengteVast: "Wählen Sie eine Länge.", bereikUitleg: "Geben Sie den Messbereich ein, von {a} bis {b} Meter.",
       bereikStap: "Wählen Sie einen Standardbereich oder geben Sie einen anderen ein (von {a} bis {b} Meter, Aufpreis {p}).", bereikFabriek: "Ohne Einstellelemente ist der Bereich ab Werk fest. Geben Sie den maximalen Abstand ein, von {a} bis {b} Meter.",
       kabelUitleg: "{n} m Kabel sind inbegriffen.", kabelMeter: "Das Kabel wird pro Meter berechnet ({p} pro Meter).", kabelExtra: "Zusätzliches Kabel: {p} pro Meter.", buiten: "Geben Sie einen Wert zwischen {a} und {b} ein.",
-      toebehoren: "Zubehör", mediumOpen: "Noch nicht angegeben", tweeKaart: "Hierfür sind immer zwei Sensoren nötig", tweeKop: "Zwei Sensoren: Minimum und Maximum", tweeUitleg: "Die Pumpensteuerung schaltet zwischen einem niedrigen und einem hohen Füllstand. Wir rechnen deshalb zwei Sensoren und auch die Montageteile doppelt.", tweeCode: "Der zweite Sensor erhält den Bestellcode {c}, weil Minimum und Maximum einen anderen Kontakt brauchen.", tweeLengte: "Länge des zweiten Sensors", tweeLengteUitleg: "Gleiche Länge wie der erste Sensor? Dann müssen Sie nichts ändern. Bei Montage von oben ist der Sensor für das Minimum länger.",
+      toebehoren: "Zubehör", mediumOpen: "Noch nicht angegeben", oudType: "{x} wird nicht mehr hergestellt", oudOpvolger: "Laut Dinel ist dies der Nachfolger. Prüfen Sie, ob Länge und Anschluss gleich sind.", oudUnit: "Der Nachfolger ist {y}. Wählen Sie zuerst Ihren Sensor, danach finden Sie ihn unter Zubehör.", typeGevonden: "Dinel-Typen", tweeKaart: "Hierfür sind immer zwei Sensoren nötig", tweeKop: "Zwei Sensoren: Minimum und Maximum", tweeUitleg: "Die Pumpensteuerung schaltet zwischen einem niedrigen und einem hohen Füllstand. Wir rechnen deshalb zwei Sensoren und auch die Montageteile doppelt.", tweeCode: "Der zweite Sensor erhält den Bestellcode {c}, weil Minimum und Maximum einen anderen Kontakt brauchen.", tweeLengte: "Länge des zweiten Sensors", tweeLengteUitleg: "Gleiche Länge wie der erste Sensor? Dann müssen Sie nichts ändern. Bei Montage von oben ist der Sensor für das Minimum länger.",
       sensorMin: "Sensor für das Minimum", sensorMax: "Sensor für das Maximum", sensorTwee: "Zweiter Sensor", sensorBeide: "Sensoren für Minimum und Maximum", aantalSets: "Anzahl Sets", setUitleg: "Ein Set besteht aus zwei Sensoren mit dem gewählten Zubehör.",
       cTweeO: "Zwei Sensoren: Schließer (O) für das Minimum und Öffner (C) für das Maximum", cTweeStel: "Stellen Sie bei der Montage den Sensor für das Minimum als Schließer (O) und den für das Maximum als Öffner (C) ein", cTweeLengte: "Beide Sensoren sind {n} mm lang. Bei Montage von oben sollte der Sensor für das Minimum länger sein", cTweeOm: "Der Sensor für das Minimum (O) ist kürzer als der für das Maximum (C). Bei Montage von oben sollte es umgekehrt sein",
       toebehorenUitleg: "Passend zu Ihrer Auswahl. Mehrere möglich.", geenToebehoren: "Kein Zubehör", configuratie: "Ihre Konfiguration", serie: "Serie",
@@ -614,6 +614,23 @@
     teken(); document.querySelector(".configpaneel").scrollTop = 0;
     if (stap !== "klaar") uitleg(t("codeDeel"));
   }
+  // vervallen types met de opvolger die Dinel noemt (dinel.cz, Product archive, 28-12-2026). Een rij = [herkenning, naam, serie of regelaar]
+  const OUD = [[/^CLM-?40N?-?20/, "CLM-40N-20", "CLM-40"], [/^CLMX-?36/, "CLMX-36", "CLM-36"], [/^CLS-?203/, "CLS-203", "CLS-23"], [/^CLS-?18/, "CLS-18", "CLS-23"], [/^CLS-?53/, "CLS-53", "RFLS-53"], [/^CLS-?([123])(?!\d)/, "CLS-$1", "DLS-27"],
+    [/^FLD-?48/, "FLD-48", "FLD-32"], [/^ULM-?53L/, "ULM-53L", "ULM-53"], [/^ULM-?55/, "ULM-55", "ULM-53"], [/^LCU-?2421/, "LCU-2421", "LCU-1221"], [/^NSU-?911/, "NSU-911", "NSSU-811"], [/^SNSU/, "SNSU", "NSSU-811"], [/^DNSU/, "DNSU", "NDSU-822"], [/^PIU-?420/, "PIU-420", "IRU-420"], [/^PLC-?423/, "PLC-423", "PDU-420"], [/^DMP(?![A-Z])/, "DMP", "PDU-420"]];
+  function startSerie(m) {             // serie kiezen zoals bij "Alle series": medium, temperatuur en druk komen dan nog aan de orde
+    branche = medium = ""; nieuwBegin(); sit.doel = m.doel; sit.tv = sit.direct = true; model = m; opschonen(); stap = "model"; volgende();
+  }
+  function typeKaarten(q) {            // [kaarten] bij een getypt type of een bestelcode; leeg = het is geen type
+    const x = schoonCode(q), z = x.replace(/-/g, ""), o = z.length > 2 && OUD.find(([rx]) => rx.test(x)), g = !o && leesCode(q);
+    const nu = () => data.modellen.filter((m) => { const n = m.id.replace(/-/g, ""); return n.startsWith(z) || z.startsWith(n) && !/^\d/.test(z.slice(n.length)); }).sort((a, b) => Math.abs(a.id.replace(/-/g, "").length - z.length) - Math.abs(b.id.replace(/-/g, "").length - z.length)).slice(0, 6).map((m) => kaart("Dinel " + m.id, lab(m.naam), false, () => startSerie(m), { media: m.foto }));
+    if (o) {
+      const naam = x.match(o[0])[0].replace(o[0], o[1]), kop = t("oudType", { x: naam }), m = data.modellen.find((y) => y.id === o[2]);
+      return m ? [el("p", "let-op", kop + ". " + t("oudOpvolger")), kaart("Dinel " + m.id, lab(m.naam), false, () => startSerie(m), { media: m.foto }), ...(z.length < 5 ? nu() : [])] : [el("p", "let-op", kop + ". " + t("oudUnit", { y: o[2] }))];
+    }
+    if (g) return [kaart("Dinel " + codeVan(g.model, g.keuzes), lab(g.model.naam), false, () => openCode(g.model, g.keuzes), { media: g.model.foto })];
+    if (z.length < 3) return [];
+    return nu();
+  }
   function codeVak() {
     const f = el("form", "code-vak"), l = el("label", null, t("codeVraag")), rij = el("div", "hulp-invoer"), i = el("input", "form-invoer"), b = el("button", "knop-verder", t("codeKnop")), uit = el("div", "code-uit");
     i.type = "text"; i.id = l.htmlFor = "code-invoer"; i.placeholder = t("codePh"); i.autocomplete = "off"; i.spellcheck = false; b.type = "submit"; uit.setAttribute("role", "alert");
@@ -624,13 +641,14 @@
       if (lijktKenmerk(i.value)) { const r = leesKenmerk(i.value); if (r) return openKenmerk(r); uit.append(el("p", null, t("kenmerkFout"))); return; }
       const g = leesCode(i.value);
       if (g) return openCode(g.model, g.keuzes);
+      const tk = typeKaarten(i.value); if (tk.length && (tk[0].tagName === "P" || !S.intern)) { uit.append(...tk); return; }      // vervallen type, of een type zonder volledige code
       if (S.intern) {                  // vrij getypte of oude schrijfwijze: de server leest ruimer (dinel_codes.py)
         b.disabled = true;
         try {
           const d = await vraagServer("api/code", { code: i.value }), m = data.modellen.find((x) => x.id === d.model);
           if (!d.rest) return openCode(m, d.keuzes, d.toebehoren);
           uit.append(el("p", null, t("codeRest", { x: d.rest }))); const o = el("button", "link-knop", t("codeToch")); o.type = "button"; o.onclick = () => openCode(m, d.keuzes, d.toebehoren); uit.append(o);
-        } catch (e) { uit.append(el("p", null, e.message)); }
+        } catch (e) { if (tk.length) uit.append(...tk); else uit.append(el("p", null, e.message)); }
         b.disabled = false; return;
       }
       uit.append(el("p", null, t("codeFout")));
@@ -713,6 +731,7 @@
       tegels.hidden = tk.hidden = !!q; doos.querySelectorAll(".direct-rij, .begin-sit").forEach((x) => { x.hidden = !!q; });
       if (!q) return;
       const l = data.media.filter((m) => !m.variant && TALEN.some(([c]) => { const n = kaal(TL.label(m.naam, c)); return n.includes(q) || stam(n).includes(stam(q)); }));
+      const ty = typeKaarten(zoekterm); if (ty.length) { uit.append(el("div", "groep", t("typeGevonden")), ...ty); return; }
       const sl = situatiesBij(zoekterm);
       if (sl.length) { uit.append(el("div", "groep", t("uwTank"))); sl.forEach(([n, , doe]) => uit.append(kaart(n[0].toUpperCase() + n.slice(1), t("sitKaart"), false, doe))); if (l.length) uit.append(el("div", "groep", t("medium"))); }
       l.slice(0, 12).forEach((m) => uit.append(mediumKaart(m)));

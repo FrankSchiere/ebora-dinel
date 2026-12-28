@@ -512,3 +512,4 @@ textarea.form-invoer { min-height: 140px; resize: vertical; }
 .vraag.verplicht { border: 2px solid var(--primair); background: #eff6ff; border-radius: 16px; padding: 16px 18px; } .verplicht-merk { display: inline-block; margin-left: 6px; padding: 3px 10px; border-radius: 999px; background: #b4233c; color: #fff; font-size: .75rem; font-weight: 700; vertical-align: middle; white-space: nowrap; }
 .vraag.verplicht.mist { border-color: #b4233c; background: #fef2f2; }
 .twee-vak { grid-column: 1 / -1; font-size: .95rem; } .twee-vak p { margin: 6px 0 0; } .twee-vak label { display: block; margin: 12px 0 5px; font-weight: 700; } .twee-vak .form-invoer { width: 100%; max-width: 220px; box-sizing: border-box; background: #fff; color: #122d49; } .twee-vak .uitkomst:empty { display: none; }
+.opties > .let-op { grid-column: 1 / -1; margin: 0; } .code-uit .kaart { width: 100%; margin-top: 8px; }

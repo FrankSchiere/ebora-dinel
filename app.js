@@ -762,6 +762,7 @@
         const d = await vraagServer("api/medium", { naam });
         if (!data.media.some((m) => m.id === d.medium.id)) data.media.push(d.medium);
         branche = d.medium.branches[0]; medium = null; stap = "medium"; kiesMedium(d.medium.id);
+        if (window.EBORA_MEDIUM) window.EBORA_MEDIUM.toon(naam);          // meteen ook voor de andere configuratoren
       } catch (e) { f.textContent = e.message; k1.disabled = false; k1.textContent = "Opnieuw zoeken"; }
     };
     b.append(k1, f);
@@ -1534,6 +1535,7 @@
     $("app").hidden = false;
     const km = q.get("kenmerk") && leesKenmerk(q.get("kenmerk"));      // link met kenmerk
     if (km) openKenmerk(km); else teken();
+    if (window.EBORA_MEDIUM) window.EBORA_MEDIUM.koppel("dinel", (r) => { const m = r.dinel; if (!data.media.some((x) => x.id === m.id)) data.media.push(m); branche = m.branches[0]; medium = null; stap = "medium"; kiesMedium(m.id); });
     if (window.parent !== window) {
       const meld = () => window.parent.postMessage({ type: "ebora-dinel-hoogte", hoogte: document.documentElement.scrollHeight, smal: window.innerWidth <= 760 }, "*");
       document.addEventListener("keydown", (ev) => { if (ev.key === "Escape") window.parent.postMessage({ type: "ebora-dinel-esc" }, "*"); });
